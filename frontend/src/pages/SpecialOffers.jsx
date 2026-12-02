@@ -162,9 +162,9 @@ export default function SpecialOffers() {
             <div className="mt-4 border-t border-[#111]" />
           </Reveal>
 
-          <div ref={gridRef} className="mt-7 grid gap-6 md:grid-cols-[250px_1fr] md:gap-8">
+          <div ref={gridRef} className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-[250px_1fr] md:gap-8">
             {/* ---------- categories ---------- */}
-            <Reveal direction="right" delay={100} className="md:sticky md:top-28 md:self-start">
+            <Reveal direction="right" delay={100} className="min-w-0 md:sticky md:top-28 md:self-start">
               <div className="overflow-hidden bg-[#23252e] shadow-[0_6px_24px_-10px_rgba(0,0,0,0.25)] ring-1 ring-black/5">
                 <div className="hidden items-center gap-2 bg-[#23252e] px-5 py-4 text-xs font-bold tracking-[0.2em] text-white uppercase md:flex">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">

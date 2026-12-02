@@ -45,7 +45,7 @@ const brand = {
     name: 'Foton',
     logo: 'foton.png',
     inquireHref: '/contact-us?brand=FTN&name=Foton',
-    privacyHref: '#', // replace with the real Data Privacy Notice link
+    privacyHref: '/foton-privacy',
     categories: ['Light Duty Trucks', 'Vans', 'SUVs', 'Pick up'],
     // add slug: 'est-m-cargo' to a model once its detail page and data file exist
     models: [

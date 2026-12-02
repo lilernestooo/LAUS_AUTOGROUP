@@ -18,7 +18,7 @@ const brand = {
     name: 'Geely',
     logo: 'Geely-web.png',
     inquireHref: '/contact-us?brand=GLY&name=Geely',
-    privacyHref: '#', // replace with the real Data Privacy Notice link
+    privacyHref: '/chery-privacy', 
     categories: ['Sedan', 'Crossover', 'SUV'],
     // add slug: 'coolray' to a model once its detail page and data file exist
     models: [
