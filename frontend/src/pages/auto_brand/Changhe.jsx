@@ -21,7 +21,7 @@ const getImg = (name) => name && byFile[name.toLowerCase()]
 const changhe = {
   name: 'Changhe',
   logo: 'changhe.png', // wide logo in the banner box
-  inquireHref: '#', // replace with a mailto: or a link
+  inquireHref: '/contact-us?brand=CGH&name=Changhe',
   privacyHref: '#', // replace with the real Data Privacy Notice link
   categories: ['SUV', 'Cabin'],
   models: [
@@ -133,8 +133,8 @@ export default function Changhe() {
             {/* inquire now */}
             <Reveal direction="left" delay={100}>
               <div className="mt-6 flex justify-end">
-                <a
-                  href={changhe.inquireHref}
+                <Link
+                  to={changhe.inquireHref}
                   className="group relative inline-flex items-center gap-2 overflow-hidden border border-lag-red bg-white px-8 py-3 text-base font-bold tracking-wide text-lag-red uppercase transition-colors duration-500 hover:text-white"
                 >
                   <span className="absolute inset-0 -translate-x-full bg-lag-red transition-transform duration-500 ease-out group-hover:translate-x-0" />
@@ -152,7 +152,7 @@ export default function Changhe() {
                   >
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
-                </a>
+                </Link>
               </div>
             </Reveal>
 

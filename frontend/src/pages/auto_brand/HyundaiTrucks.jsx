@@ -18,7 +18,7 @@ const brand = {
     name: 'Hyundai',
     logo: 'hyundai.png',
     website: { label: 'www.hyundai.ph', href: 'https://www.hyundai.ph' },
-    inquireHref: '#', // replace with the real inquire link
+    inquireHref: '/contact-us?brand=HYNT&name=Hyundai%20Trucks%20%26%20Buses',
     privacyHref: '#', // replace with the real Data Privacy Notice link
     // add slug: 'h350' to a model once its detail page and data file exist
     models: [
@@ -188,8 +188,8 @@ export default function HyundaiTrucks() {
                         {/* inquire now */}
                         <Reveal direction="left" delay={100}>
                             <div className="mt-6 flex justify-end">
-                                <a
-                                    href={brand.inquireHref}
+                                <Link
+                                    to={brand.inquireHref}
                                     className="group relative inline-flex items-center gap-2 overflow-hidden border border-lag-red bg-white px-8 py-3 text-base font-bold tracking-wide text-lag-red uppercase transition-colors duration-500 hover:text-white"
                                 >
                                     {/* red fill that slides in from the left */}
@@ -208,7 +208,7 @@ export default function HyundaiTrucks() {
                                     >
                                         <path d="M5 12h14M13 6l6 6-6 6" />
                                     </svg>
-                                </a>
+                                </Link>
                             </div>
                         </Reveal>
 

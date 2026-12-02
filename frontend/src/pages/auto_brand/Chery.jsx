@@ -35,8 +35,8 @@ const getBrandLogo = (name) => brandByFile[name.toLowerCase()]
 const brand = {
   name: 'Chery',
   logo: 'Chery-260x139.png', // from assets/banners/, falls back to assets/brand/
-  inquireHref: '#', // replace with the real inquire link
-  privacyHref: '#', // replace with the real Data Privacy Notice link
+  inquireHref: '/contact-us?brand=CHRY&name=Chery',
+  privacyHref: '/chery-privacy', 
   // add slug: 't2pro' to a model once its detail page and data file exist
   models: [
     { name: 'T2Pro', slug: 't2pro', image: 'T2Pro-Thumbnail.jpg' },
@@ -129,8 +129,8 @@ export default function Chery() {
             {/* inquire now */}
             <Reveal direction="left" delay={100}>
               <div className="mt-6 flex justify-end">
-                <a
-                  href={brand.inquireHref}
+                <Link
+                  to={brand.inquireHref}
                   className="group relative inline-flex items-center gap-2 overflow-hidden border border-lag-red bg-white px-8 py-3 text-base font-bold tracking-wide text-lag-red uppercase transition-colors duration-500 hover:text-white"
                 >
                   {/* red fill that slides in from the left */}
@@ -149,7 +149,7 @@ export default function Chery() {
                   >
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
-                </a>
+                </Link>
               </div>
             </Reveal>
 

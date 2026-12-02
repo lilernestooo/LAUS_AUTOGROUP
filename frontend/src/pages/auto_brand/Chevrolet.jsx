@@ -34,8 +34,8 @@ const brand = {
   name: 'Chevrolet',
   logo: 'chevrolet.png', // from assets/banners/, falls back to assets/brand/chevrolet.png
   website: { label: 'chevrolet.com.ph', href: 'https://www.chevrolet.com.ph' },
-  inquireHref: '#', // replace with the real inquire link
-  privacyHref: '#', // replace with the real Data Privacy Notice link
+  inquireHref: '/contact-us?brand=CHV&name=Chevrolet%20Automobile',
+  privacyHref: '/chev-privacy', 
   categories: ['Suvs and Trucks'],
   // add slug: 'tracker' to a model once its detail page and data file exist
   models: [
@@ -247,8 +247,8 @@ export default function Chevrolet() {
             {/* inquire now */}
             <Reveal direction="left" delay={100}>
               <div className="mt-6 flex justify-end">
-                <a
-                  href={brand.inquireHref}
+                <Link
+                  to={brand.inquireHref}
                   className="group relative inline-flex items-center gap-2 overflow-hidden border border-lag-red bg-white px-8 py-3 text-base font-bold tracking-wide text-lag-red uppercase transition-colors duration-500 hover:text-white"
                 >
                   {/* red fill that slides in from the left */}
@@ -267,7 +267,7 @@ export default function Chevrolet() {
                   >
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
-                </a>
+                </Link>
               </div>
             </Reveal>
 

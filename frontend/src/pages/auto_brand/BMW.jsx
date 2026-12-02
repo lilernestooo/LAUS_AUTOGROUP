@@ -47,6 +47,7 @@ const brands = {
     phoneLabel: 'Sales: +63 918 854 2431',
     phoneHref: 'tel:+639188542431',
     email: 'customercare@premiercarsbmw.com.ph',
+    inquireHref: '/contact-us?brand=BMW&name=Premier%20Cars%20BMW',
     facebook: {
       name: 'Premier Cars BMW',
       followers: '7,539',
@@ -54,7 +55,7 @@ const brands = {
       height: 360,
     },
     website: { label: 'bethefirst.bmw.com.ph', href: 'https://bethefirst.bmw.com.ph' },
-    privacyHref: '#', // replace with the real Data Privacy Notice link
+    privacyHref: '/data-privacy', 
     categories: [
       'Sedan',
       'Hatch',
@@ -158,8 +159,8 @@ function BrandPage({ brand, slug }) {
             {/* inquire now */}
             <Reveal direction="left" delay={100}>
               <div className="mt-6 flex justify-end">
-                <a
-                  href={`mailto:${brand.email}`}
+                <Link
+                  to={brand.inquireHref}
                   className="group relative inline-flex items-center gap-2 overflow-hidden border border-lag-red bg-white px-8 py-3 text-base font-bold tracking-wide text-lag-red uppercase transition-colors duration-500 hover:text-white"
                 >
                   {/* red fill that slides in from the left */}
@@ -178,7 +179,7 @@ function BrandPage({ brand, slug }) {
                   >
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
-                </a>
+                </Link>
               </div>
             </Reveal>
 
