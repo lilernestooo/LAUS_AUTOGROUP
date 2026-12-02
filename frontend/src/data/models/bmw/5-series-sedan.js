@@ -3,7 +3,7 @@ export default {
   backTo: '/brands/bmw',
   name: 'BMW 5 Series Sedan',
   images: ['BMW-5-Series-Sedan_ModelCard.png'],
-  brochure: '#', // replace with the real brochure PDF link
+  hideBrochure: true,
   overview:
     'The BMW 5 Series Sedan is tailor-made to meet the highest requirements. Intelligent networking and the latest technologies from BMW ConnectedDrive pave the way for previously unattainable latitude and flexibility. Perfect for everyone who expects more from a sedan than just a stylish appearance: the most advanced 5 Series Sedan ever.',
   specs: [

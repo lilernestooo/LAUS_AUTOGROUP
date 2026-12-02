@@ -3,7 +3,7 @@ export default {
   backTo: '/brands/bmw',
   name: 'BMW 7 Series Sedan',
   images: ['BMW-7-Series-Sedan_ModelCard.png'],
-  brochure: '#', // replace with the real brochure PDF link
+  hideBrochure: true,
   overview:
     'The BMW Group has a long tradition of creating the automotive future. We believe the best way to predict the future is to create it. With the BMW 7 Series we are creating tomorrow’s luxury today. Thanks to game-changing innovations, benchmarking comfort and contemporary design as well as dynamics that are both impressive and highly efficient.',
   specs: [

@@ -3,7 +3,7 @@ export default {
   backTo: '/brands/bmw',
   name: 'BMW 4 Series Gran Coupé',
   images: ['BMW-4-series-gran-coupe-mini.png'],
-  brochure: '#', // replace with the real brochure PDF link
+  hideBrochure: true,
   overview:
     'Natural elegance: The BMW 4 Series Gran Coupé combines fascinating aesthetics and typical BMW performance with ingenious functionality. Highlights include excellent head room and leg room, a large tailgate and unique design elements. The vehicle’s dynamic driving characteristics are emphasised by the optional Adaptive M suspension and the efficient, high-performance TwinPower Turbo engines. All of this makes the BMW 4 Series Gran Coupé a perfect blend of dynamics, elegance and comfort',
   specs: [

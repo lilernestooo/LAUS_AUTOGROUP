@@ -4,7 +4,7 @@ export default {
   name: 'BMW X3',
   scene: true, // wide scene photo, shown as a framed picture
   images: ['BMW-X3.jpg'],
-  brochure: '#', // replace with the real brochure PDF link
+  hideBrochure: true,
   overview:
     'As the first Sports Activity Vehicle, the BMW X3 was once the founder of its vehicle class. And the current generation of the all-rounder remains faithful to its tradition: exceptionally comfortable and extremely flexible, the BMW X3 is ideally suited to everyday challenges and equally so to lengthy journeys. While the exterior is characterised by the typical BMW X character, the interior inspires thanks to selected materials that convey an impression of especially high quality. The BMW X3 also impresses with its economical BMW TwinPower Turbo diesel and petrol engines.',
   specs: [

@@ -230,20 +230,22 @@ function ModelPage({ data }) {
               </Link>
             </Reveal>
 
-            <Reveal direction="left">
-              <a
-                href={data.brochure}
-                target="_blank"
-                rel="noreferrer"
-                className="group relative inline-flex items-center gap-2 overflow-hidden border-2 border-lag-red bg-white px-5 py-2.5 text-sm font-medium text-lag-red transition-colors duration-500 hover:text-white"
-              >
-                <span className="absolute inset-0 -translate-x-full bg-lag-red transition-transform duration-500 ease-out group-hover:translate-x-0" />
-                <span className="relative">Download Brochure</span>
-                <svg className="relative transition-transform duration-300 group-hover:translate-y-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 4v12M6 12l6 6 6-6M5 21h14" />
-                </svg>
-              </a>
-            </Reveal>
+            {data.brochure && !data.hideBrochure && (
+              <Reveal direction="left">
+                <a
+                  href={data.brochure}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group relative inline-flex items-center gap-2 overflow-hidden border-2 border-lag-red bg-white px-5 py-2.5 text-sm font-medium text-lag-red transition-colors duration-500 hover:text-white"
+                >
+                  <span className="absolute inset-0 -translate-x-full bg-lag-red transition-transform duration-500 ease-out group-hover:translate-x-0" />
+                  <span className="relative">Download Brochure</span>
+                  <svg className="relative transition-transform duration-300 group-hover:translate-y-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 4v12M6 12l6 6 6-6M5 21h14" />
+                  </svg>
+                </a>
+              </Reveal>
+            )}
           </div>
 
           {/* title */}
