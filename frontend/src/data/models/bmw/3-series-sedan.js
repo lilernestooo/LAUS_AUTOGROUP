@@ -3,7 +3,7 @@ export default {
   backTo: '/brands/bmw',
   name: 'BMW 3 Series Sedan',
   images: ['BMW-3-SERIES-SEDAN.png'],
-  brochure: '#', // replace with the real brochure PDF link
+  hideBrochure: true,
   overview:
     'The BMW 3 Series Sedan with the Sport Line exudes unadulterated dynamics. Striking design elements in Black high-gloss underscore the forceful appearance of the exterior. And on the inside, numerous details ensure an even more athletic profile.',
   specs: [

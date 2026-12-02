@@ -3,7 +3,7 @@ export default {
   backTo: '/brands/bmw',
   name: 'BMW X1',
   images: ['BMW-X1_MODELCard.png'],
-  brochure: '#', // replace with the real brochure PDF link
+  hideBrochure: true,
   overview:
     'The BMW X1 is the perfect vehicle for those who want to interpret driving pleasure in line with their own needs and wants. Its SAV proportions demonstrate impressive aplomb, its interior enormous flexibility. Through the BMW xLine and the BMW Sport Line it offers two design worlds that allow you to set particular accents in the exterior and interior. Thanks to a combination of BMW EfficientDynamics measures and efficient BMW TwinPower Turbo petrol and diesel engines, the BMW X1 boasts impressively low consumption and emission values in all engine versions.',
   specs: [

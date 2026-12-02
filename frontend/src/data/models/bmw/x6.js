@@ -3,7 +3,7 @@ export default {
   backTo: '/brands/bmw',
   name: 'BMW X6',
   images: ['BMW-X6_ModelCard.png'],
-  brochure: '#', // replace with the real brochure PDF link
+  hideBrochure: true,
   overview:
     'Powerful and athletic. With the presence of an X model and the sportiness of a coupé, the BMW X6 transcends all limits. Its BMW TwinPower Turbo engines are a potent mixture of dynamics and efficiency, and BMW xDrive helps to bring this power to the street. Outstanding equipment such as the Design Pure Extravagance package as well as top-quality materials characterise a vehicle that is sure to take centre stage – and, at the same time, is astonishingly functional.',
   specs: [

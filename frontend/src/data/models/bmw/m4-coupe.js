@@ -3,7 +3,7 @@ export default {
   backTo: '/brands/bmw',
   name: 'BMW M4 Coupé',
   images: ['BMW-M4-COUPE.png'],
-  brochure: '#', // replace with the real brochure PDF link
+  hideBrochure: true,
   overview:
     'A high-performance athlete for the road and the racetrack, for perfect drifts, high-speed bends and the long straights in between. For adrenalin-steeped driving experiences, when the hands enclose the high-grip steering wheel with fingers at the ready to flick the responsive shift paddles. The driver in the M sport seats becomes one with the vehicle. A sports car destined to set the pulse racing – the BMW M4 Coupé.',
   specs: [

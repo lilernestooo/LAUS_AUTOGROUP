@@ -3,7 +3,7 @@ export default {
   backTo: '/brands/bmw',
   name: 'BMW M3 Sedan',
   images: ['BMW-m3-sedan.png'],
-  brochure: '#', // replace with the real brochure PDF link
+  hideBrochure: true,
   overview:
     'The motorsport DNA of the BMW M3 Sedan is unmistakeable. The dynamic front end with the large air inlets and the double slats of the kidney grille in their high gloss black paint finish signal the outstanding performance potential. In the interior, the driver-oriented cockpit inspires with its perfect ergonomics. Exclusive M seats with their shell shape offer excellent side support. All details enjoy an especially high-quality finish and convey the pure character of motor racing.',
   specs: [

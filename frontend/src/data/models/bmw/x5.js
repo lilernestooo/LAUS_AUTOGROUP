@@ -4,7 +4,7 @@ export default {
   name: 'BMW X5',
   scene: true, // wide scene photo, shown as a framed picture
   images: ['BMW-X5.jpg'],
-  brochure: '#', // replace with the real brochure PDF link
+  hideBrochure: true,
   overview:
     'The boss is there and is putting everyone in their place: the all-new BMW X5. Its presence is clear for all to see – upright, powerful and elegant. The mighty one-piece double kidney grille hints at what will happen when it takes a deep breath. And the honed X design of the headlights leaves no doubt as to who will take the lead. Equipped with new technologies for more safety and maximum driving dynamics on every surface, the new BMW X5 knows where it’s going. And how to get there first.',
   specs: [

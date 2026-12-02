@@ -3,7 +3,7 @@ export default {
   backTo: '/brands/bmw',
   name: 'BMW M2 Coupé',
   images: ['BMW-m2-coupe.png'],
-  brochure: '#', // replace with the real brochure PDF link
+  hideBrochure: true,
   overview:
     'The design and idea behind the first-ever BMW M2 Coupé stem from the historical roots of BMW M GmbH. The vehicle combines top sporting prowess and classic rear-wheel drive with the precision and agility of a modern M automobile. Characteristic front and rear aprons optimise air flow and aerodynamics. The sportily attuned suspension and a powerful M TwinPower Turbo inline 6-cylinder petrol engine ensure breathtaking performance.',
   specs: [

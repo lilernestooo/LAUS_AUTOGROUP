@@ -4,7 +4,7 @@ export default {
   name: 'BMW X5 M Competition',
   scene: true, // wide scene photo, shown as a framed picture
   images: ['BMW-x5m-banner-1024x486-1.jpg'],
-  brochure: '#', // replace with the real brochure PDF link
+  hideBrochure: true,
   overview:
     'The BMW X5 M Competition is taking the Sports Activity Vehicle to lofty new heights with its sublime mix of exclusive M design elements. Add to this the M TwinPower Turbo V8 engine with M xDrive and luxurious interiors, and you have a truly outstanding driving experience that is both flamboyant and dominant.',
   specs: [
