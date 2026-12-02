@@ -25,8 +25,8 @@ const carmix = {
     { label: 'Trunk Line:', numbers: ['+63 45 861 4775', '+63 45 961 7746'] },
     { label: 'Ext Lines-Fax:', numbers: ['+63 45 963 9622', '+63 45 961 3937'] },
   ],
-  inquireHref: '#', // replace with a mailto: or a link
-  privacyHref: '#', // replace with the real Data Privacy Notice link
+    inquireHref: '/contact-us?brand=MIX&name=Carmix', 
+  privacyHref: 'https://carmixlausgroup.com.ph/data-privacy-notice/', 
   facebook: {
     name: 'Carmix Pampanga',
     followers: '13,611',
@@ -56,8 +56,8 @@ export default function Carmix() {
             <Reveal direction="down">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <h2 className="text-3xl font-normal text-[#222] md:text-4xl">{carmix.title}</h2>
-                <a
-                  href={carmix.inquireHref}
+                <Link
+                  to={carmix.inquireHref}
                   className="group relative inline-flex items-center gap-2 overflow-hidden border border-lag-red bg-white px-8 py-3 text-base font-bold tracking-wide text-lag-red uppercase transition-colors duration-500 hover:text-white"
                 >
                   <span className="absolute inset-0 -translate-x-full bg-lag-red transition-transform duration-500 ease-out group-hover:translate-x-0" />
@@ -75,7 +75,7 @@ export default function Carmix() {
                   >
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
-                </a>
+                </Link>
               </div>
               <div className="mt-4 h-1 w-16 rounded bg-lag-red" />
             </Reveal>

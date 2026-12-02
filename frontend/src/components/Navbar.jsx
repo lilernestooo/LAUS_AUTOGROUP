@@ -22,10 +22,11 @@ const links = [
   {
     label: 'News and Events',
     to: '/news',
-    sub: [{ label: 'Latest News', to: '/news' }, 'Special Offers'],
+        sub: [{ label: 'Latest News', to: '/news' }, { label: 'Special Offers', to: '/special-offers' }],
   },
   {
     label: 'Contact Us',
+    to: '/contact-us',
     sub: [
       'Find a Dealer',
       { label: 'Careers', to: 'https://careers.lausgroup.com.ph/', external: true },

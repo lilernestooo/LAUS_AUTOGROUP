@@ -17,7 +17,7 @@ const getGeelyImg = (name) => (name ? geelyByFile[name.toLowerCase()] : undefine
 const brand = {
     name: 'Geely',
     logo: 'Geely-web.png',
-    inquireHref: '#', // replace with the real inquire link
+    inquireHref: '/contact-us?brand=GLY&name=Geely',
     privacyHref: '#', // replace with the real Data Privacy Notice link
     categories: ['Sedan', 'Crossover', 'SUV'],
     // add slug: 'coolray' to a model once its detail page and data file exist
@@ -184,8 +184,8 @@ export default function Geely() {
                         {/* inquire now */}
                         <Reveal direction="left" delay={100}>
                             <div className="mt-6 flex justify-end">
-                                <a
-                                    href={brand.inquireHref}
+                                <Link
+                                    to={brand.inquireHref}
                                     className="group relative inline-flex items-center gap-2 overflow-hidden border border-lag-red bg-white px-8 py-3 text-base font-bold tracking-wide text-lag-red uppercase transition-colors duration-500 hover:text-white"
                                 >
                                     {/* red fill that slides in from the left */}
@@ -204,7 +204,7 @@ export default function Geely() {
                                     >
                                         <path d="M5 12h14M13 6l6 6-6 6" />
                                     </svg>
-                                </a>
+                                </Link>
                             </div>
                         </Reveal>
 

@@ -102,7 +102,6 @@ const bikes = [
   { name: 'Peugeot Motocycles', src: peugeot_motor }, { name: 'CFMOTO', src: cf_moto }, { name: 'Piaggio Ape', src: ape },
 ]
 
-const offerImage = null // e.g. offer1
 const videoId = 'SlZxLW1_GfQ' // YouTube video ID (from https://youtu.be/SlZxLW1_GfQ)
 const partnersBackground = bg_partners // e.g. a garage photo
 
@@ -387,13 +386,9 @@ function Brands() {
   )
 }
 
-/* ---------- NEWS / OFFERS / VIDEOS ---------- */
-// same title style as the News, Auto Partners and About pages
 const titleStyle = 'font-semibold tracking-tight text-[#111]'
 const heading = `${titleStyle} mb-3.5 text-[26px]`
 const lead = 'mb-5 text-sm [&>a]:text-lag-red'
-
-// helpers for the news preview (database text is shown as plain text, never as HTML)
 const plain = (s) => (s || '').replace(/<[^>]*>/g, '')
 const shorten = (s, n = 115) => {
   const t = plain(s).replace(/\s*\[…\]\s*$/, '').trim()
@@ -402,7 +397,6 @@ const shorten = (s, n = 115) => {
 const formatDate = (s) =>
   s ? new Date(s.replace(' ', 'T')).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : ''
 
-/* YouTube player: shows the thumbnail first, loads the video only after the click */
 function VideoPlayer({ id, title = 'LausAutoGroup video' }) {
   const [playing, setPlaying] = useState(false)
 
@@ -452,6 +446,25 @@ function Highlights() {
   useEffect(() => { loadNews() }, [loadNews])
   useAutoRefresh(loadNews)
 
+  // latest posts that have a hero image, shown as the special offer banner (rotates every 4 seconds)
+  const [offers, setOffers] = useState([])
+  const [offerIdx, setOfferIdx] = useState(0)
+
+  const loadOffers = useCallback(() => {
+    fetchPosts({ page: 1, limit: 12 })
+      .then((res) => setOffers(res.data.filter((p) => p.hero_image_link).slice(0, 6)))
+      .catch(() => { /* keep what is shown */ })
+  }, [])
+
+  useEffect(() => { loadOffers() }, [loadOffers])
+  useAutoRefresh(loadOffers)
+
+  useEffect(() => {
+    if (offers.length < 2) return
+    const t = setInterval(() => setOfferIdx((i) => (i + 1) % offers.length), 4000)
+    return () => clearInterval(t)
+  }, [offers.length])
+
   return (
     <section className={`${container} grid items-start gap-10 pt-[60px] pb-[70px] lg:grid-cols-3`}>
       {/* NEWS */}
@@ -483,11 +496,26 @@ function Highlights() {
       <Reveal direction="up" delay={150}>
         <h2 className={heading}>SPECIAL OFFERS</h2>
         <p className={lead}>
-          Check out new car deals and special offers at a dealer near you. <a href="#">View More</a>
+          Check out new car deals and special offers at a dealer near you. <Link to="/special-offers">View More</Link>
         </p>
-        <div className="h-[252px] cursor-pointer overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-          <Photo src={offerImage} label="SPECIAL OFFER BANNER" size="380 x 252 px" />
-        </div>
+        <Link
+          to="/special-offers"
+          aria-label="See all special offers"
+          className="group relative block h-[252px] cursor-pointer overflow-hidden bg-neutral-100 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+        >
+          {offers.length === 0 ? (
+            <Photo src={null} label="SPECIAL OFFER BANNER" size="380 x 252 px" />
+          ) : (
+            offers.map((p, i) => (
+              <img
+                key={p.post_id}
+                src={p.hero_image_link}
+                alt={p.post_title}
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${i === offerIdx ? 'opacity-100' : 'opacity-0'}`}
+              />
+            ))
+          )}
+        </Link>
       </Reveal>
 
       {/* VIDEOS */}
@@ -527,10 +555,13 @@ function Partners() {
             ))}
           </div>
 
-          <button className="group relative mt-12 cursor-pointer overflow-hidden bg-neutral-200 px-[34px] py-3.5 text-sm text-neutral-600 transition-colors duration-300 hover:text-white">
+          <Link
+            to="/auto-partners"
+            className="group relative mt-12 inline-block cursor-pointer overflow-hidden bg-neutral-200 px-[34px] py-3.5 text-sm text-neutral-600 transition-colors duration-300 hover:text-white"
+          >
             <span className="absolute inset-0 -translate-x-full bg-lag-red transition-transform duration-500 ease-out group-hover:translate-x-0" />
             <span className="relative">VIEW MORE</span>
-          </button>
+          </Link>
 
           {!partnersBackground && (
             <p className="mt-6 text-xs text-white/50">[ Section background photo goes here: garage / service center ]</p>

@@ -48,6 +48,11 @@ import Volkswagen from './pages/auto_brand/Volkswagen'
 import VolkswagenModel from './pages/auto_brand/VolkswagenModel'
 import NewsPage from './pages/NewsPage'
 import AdminPage from './pages/AdminPage'
+import SpecialOffers from './pages/SpecialOffers'
+import ContactUs from './pages/ContactUs'
+import DataPrivacy from './pages/DataPrivacy'
+import ChevPrivacy from './pages/ChevPrivacy'
+import CheryPrivacy from './pages/CheryPrivacy'
 
 // Jumps to the top on page change, or to the section if the link has a #hash
 function ScrollToTop() {
@@ -98,6 +103,15 @@ export default function App() {
         <Route path="/about" element={<AboutUs />} />
         <Route path="/awards" element={<Awards />} />
         <Route path="/auto-partners" element={<AutoPartners />} />
+        <Route path="/news" element={<NewsPage />} />
+        <Route path="/special-offers" element={<SpecialOffers />} />
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="/contact-us" element={<ContactUs />} />
+        <Route path="/data-privacy" element={<DataPrivacy />} />
+        <Route path="/chev-privacy" element={<ChevPrivacy />} />
+        <Route path="/chery-privacy" element={<CheryPrivacy />} />
+
+        {/* brands: every specific route stays above /brands/:slug */}
         <Route path="/brands/carmix" element={<Carmix />} />
         <Route path="/brands/changhe" element={<Changhe />} />
         <Route path="/brands/changhe/:model" element={<ChangheModel />} />
@@ -128,16 +142,16 @@ export default function App() {
         <Route path="/brands/mini/:model" element={<MiniModel />} />
         <Route path="/brands/mitsubishi" element={<Mitsubishi />} />
         <Route path="/brands/mitsubishi/:model" element={<MitsubishiModel />} />
-        <Route path="/brands/:slug" element={<Brand />} />
-        <Route path="/brands/:slug/:model" element={<BMWModel />} />
         <Route path="/brands/peugeot" element={<Peugeot />} />
         <Route path="/brands/peugeot/:model" element={<PeugeotModel />} />
         <Route path="/brands/suzuki" element={<Suzuki />} />
         <Route path="/brands/suzuki/:model" element={<SuzukiModel />} />
         <Route path="/brands/volkswagen" element={<Volkswagen />} />
         <Route path="/brands/volkswagen/:model" element={<VolkswagenModel />} />
-        <Route path="/news" element={<NewsPage />} />
-        <Route path="/admin" element={<AdminPage />} />
+
+        {/* BMW and any other brand without its own route */}
+        <Route path="/brands/:slug" element={<Brand />} />
+        <Route path="/brands/:slug/:model" element={<BMWModel />} />
       </Routes>
 
       <Footer />

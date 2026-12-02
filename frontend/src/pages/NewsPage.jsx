@@ -38,7 +38,7 @@ const richText =
     '[&_img]:my-4 [&_img]:h-auto [&_img]:max-w-full [&_h2]:mb-3 [&_h2]:text-xl [&_h3]:mb-3 [&_h3]:text-lg';
 
 /* ---------- Shine: a glare that sweeps across an image on hover (the parent needs "group relative overflow-hidden") ---------- */
-function Shine() {
+export function Shine() {
     return (
         <span
             aria-hidden
@@ -64,7 +64,7 @@ function Zoomable({ onClick, className = 'block w-full', children }) {
 }
 
 /* ---------- Full-screen viewer: zoom (wheel, buttons, click, pinch), drag to move, arrows, swipe, thumbnails ---------- */
-function Lightbox({ images, start = 0, onClose }) {
+export function Lightbox({ images, start = 0, onClose }) {
     const MAX = 5;
     const total = images.length;
     const [i, setI] = useState(start);
