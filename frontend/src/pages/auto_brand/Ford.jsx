@@ -37,7 +37,7 @@ const brand = {
   logo: 'ford.png',
   website: { label: 'www.lausfordgroup.com.ph', href: 'https://www.lausfordgroup.com.ph/' },
   inquireHref: '/contact-us?brand=FRD&name=Ford',
-  privacyHref: '#',
+  privacyHref: 'https://www.lausfordgroup.com.ph/',
   categories: ['Sports Coupe', 'Pick-up', 'Compact SUV', 'Midsize SUV', 'Full size SUV'],
   // add slug: 'ranger' to a model once its detail page and data file exist
   models: [

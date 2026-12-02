@@ -53,6 +53,7 @@ import ContactUs from './pages/ContactUs'
 import DataPrivacy from './pages/DataPrivacy'
 import ChevPrivacy from './pages/ChevPrivacy'
 import CheryPrivacy from './pages/CheryPrivacy'
+import FotonPrivacy from './pages/FotonPrivacy'
 
 // Jumps to the top on page change, or to the section if the link has a #hash
 function ScrollToTop() {
@@ -110,6 +111,7 @@ export default function App() {
         <Route path="/data-privacy" element={<DataPrivacy />} />
         <Route path="/chev-privacy" element={<ChevPrivacy />} />
         <Route path="/chery-privacy" element={<CheryPrivacy />} />
+        <Route path="/foton-privacy" element={<FotonPrivacy />} />
 
         {/* brands: every specific route stays above /brands/:slug */}
         <Route path="/brands/carmix" element={<Carmix />} />

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Shine } from './NewsPage'
 import useAutoRefresh from '../hooks/useAutoRefresh'
 import { Link } from 'react-router-dom'
 import { fetchPosts } from '../api/newsApi'
@@ -328,7 +329,6 @@ function Hero() {
         ))}
       </div>
 
-      {/* progress bar for the autoplay timer */}
       {total > 1 && !reduceMotion && (
         <div className="absolute top-0 left-0 z-10 h-[3px] w-full bg-black/10">
           <div
@@ -371,24 +371,51 @@ function BrandGrid({ items, cols }) {
   )
 }
 
+/* mobile only: one continuous list, 3 per row, even row height, last row centered */
+function MobileBrandList({ items }) {
+  return (
+    <div className="mb-6 flex flex-wrap justify-center last:mb-0">
+      {items.map((b, idx) => (
+        <Reveal
+          key={b.name}
+          direction="zoom"
+          delay={(idx % 3) * 70}
+          className="flex h-[96px] w-1/3 items-center justify-center px-3"
+        >
+          <a href="#" className="block h-[70px] w-full max-w-[110px] transition duration-300 active:scale-95">
+            <Photo src={b.src} alt={b.name} label={`LOGO – ${b.name}`} fit="contain" />
+          </a>
+        </Reveal>
+      ))}
+    </div>
+  )
+}
+
 function Brands() {
   return (
     <section className="bg-lag-gray pt-10 pb-[60px]">
       <div className={container}>
-        <BrandGrid items={cars.slice(0, 5)} cols="grid-cols-3 md:grid-cols-5" />
-        <BrandGrid items={cars.slice(5, 11)} cols="grid-cols-3 md:grid-cols-6" />
-        <BrandGrid items={cars.slice(11, 17)} cols="grid-cols-3 md:grid-cols-6" />
-        <BrandGrid items={cars.slice(17)} cols="grid-cols-3 md:w-3/5" />
-        <BrandGrid items={bikes.slice(0, 5)} cols="grid-cols-3 md:grid-cols-5" />
-        <BrandGrid items={bikes.slice(5)} cols="grid-cols-3 md:w-3/5" />
+        {/* mobile */}
+        <div className="md:hidden">
+          <MobileBrandList items={cars} />
+          <MobileBrandList items={bikes} />
+        </div>
+
+        {/* tablet and desktop: unchanged */}
+        <div className="hidden md:block">
+          <BrandGrid items={cars.slice(0, 5)} cols="grid-cols-3 md:grid-cols-5" />
+          <BrandGrid items={cars.slice(5, 11)} cols="grid-cols-3 md:grid-cols-6" />
+          <BrandGrid items={cars.slice(11, 17)} cols="grid-cols-3 md:grid-cols-6" />
+          <BrandGrid items={cars.slice(17)} cols="grid-cols-3 md:w-3/5" />
+          <BrandGrid items={bikes.slice(0, 5)} cols="grid-cols-3 md:grid-cols-5" />
+          <BrandGrid items={bikes.slice(5)} cols="grid-cols-3 md:w-3/5" />
+        </div>
       </div>
     </section>
   )
 }
 
 const titleStyle = 'font-semibold tracking-tight text-[#111]'
-const heading = `${titleStyle} mb-3.5 text-[26px]`
-const lead = 'mb-5 text-sm [&>a]:text-lag-red'
 const plain = (s) => (s || '').replace(/<[^>]*>/g, '')
 const shorten = (s, n = 115) => {
   const t = plain(s).replace(/\s*\[…\]\s*$/, '').trim()
@@ -400,11 +427,15 @@ const formatDate = (s) =>
 function VideoPlayer({ id, title = 'LausAutoGroup video' }) {
   const [playing, setPlaying] = useState(false)
 
+  // phone: normal 16:9 box. desktop: grows to fill the height the row gives the card
+  const box =
+    'relative w-full overflow-hidden bg-black aspect-video lg:aspect-auto lg:min-h-[210px] lg:flex-1'
+
   if (playing) {
     return (
-      <div className="h-[210px] overflow-hidden rounded bg-black">
+      <div className={box}>
         <iframe
-          className="h-full w-full"
+          className="absolute inset-0 h-full w-full"
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
           title={title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -419,9 +450,11 @@ function VideoPlayer({ id, title = 'LausAutoGroup video' }) {
       type="button"
       onClick={() => setPlaying(true)}
       aria-label={`Play video: ${title}`}
-      className="group relative block h-[210px] w-full cursor-pointer overflow-hidden rounded"
+      className={`group cursor-pointer ${box}`}
     >
-      <Photo src={`https://img.youtube.com/vi/${id}/hqdefault.jpg`} alt={title} label="VIDEO THUMBNAIL" size="372 x 210 px" />
+      <div className="absolute inset-0">
+        <Photo src={`https://img.youtube.com/vi/${id}/hqdefault.jpg`} alt={title} label="VIDEO THUMBNAIL" size="372 x 210 px" />
+      </div>
       <div className="absolute top-1/2 left-1/2 h-12 w-[68px] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-red-600 transition group-hover:scale-115">
         <div className="absolute top-3.5 left-[27px] h-0 w-0 border-y-[10px] border-l-[18px] border-y-transparent border-l-white" />
       </div>
@@ -429,11 +462,39 @@ function VideoPlayer({ id, title = 'LausAutoGroup video' }) {
   )
 }
 
+/* header used by all three cards: title + red accent + "View all" link */
+function ColumnHead({ title, text, to, href }) {
+  const cls = 'group/more inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-lag-red'
+  const arrow = (
+    <svg className="transition-transform duration-300 group-hover/more:translate-x-1" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  )
+  return (
+    <div className="mb-5">
+      <div className="relative flex items-end justify-between gap-3 border-b border-neutral-200 pb-3">
+        <h2 className={`${titleStyle} text-[24px] leading-none`}>{title}</h2>
+        {to && (
+          <Link to={to} className={cls}>View all {arrow}</Link>
+        )}
+        {!to && href && (
+          <a href={href} target="_blank" rel="noreferrer" className={cls}>View all {arrow}</a>
+        )}
+        <span className="absolute -bottom-px left-0 h-[3px] w-14 bg-lag-red" />
+      </div>
+      <p className="mt-3 text-sm leading-6 text-neutral-500">{text}</p>
+    </div>
+  )
+}
+
+const cardClass =
+  'flex h-full flex-col bg-white p-5 shadow-[0_6px_24px_-10px_rgba(0,0,0,0.2)] ring-1 ring-black/5 transition duration-300 hover:shadow-[0_18px_40px_-14px_rgba(0,0,0,0.28)]'
+
 function Highlights() {
   const [news, setNews] = useState([])
   const [newsState, setNewsState] = useState('loading') // loading | ok | error
 
-  // the 3 newest published posts, loaded every time the home page opens
+  // the 3 newest published posts
   const loadNews = useCallback(() => {
     fetchPosts({ page: 1, limit: 3 })
       .then((res) => {
@@ -446,7 +507,7 @@ function Highlights() {
   useEffect(() => { loadNews() }, [loadNews])
   useAutoRefresh(loadNews)
 
-  // latest posts that have a hero image, shown as the special offer banner (rotates every 4 seconds)
+  // latest posts with a hero image, shown as the special offer banner (rotates every 4 seconds)
   const [offers, setOffers] = useState([])
   const [offerIdx, setOfferIdx] = useState(0)
 
@@ -463,67 +524,137 @@ function Highlights() {
     if (offers.length < 2) return
     const t = setInterval(() => setOfferIdx((i) => (i + 1) % offers.length), 4000)
     return () => clearInterval(t)
-  }, [offers.length])
+  }, [offers.length, offerIdx])
+
+  const current = offers[offerIdx]
 
   return (
-    <section className={`${container} grid items-start gap-10 pt-[60px] pb-[70px] lg:grid-cols-3`}>
-      {/* NEWS */}
-      <div>
-        <p className={lead}>Check out the latest news. <Link to="/news">View More</Link></p>
-        <h2 className={heading}>NEWS</h2>
+    <section className="bg-[#fcfcfc] py-14 md:py-20">
+      <div className={`${container} grid items-stretch gap-6 lg:grid-cols-3 lg:gap-7`}>
+        {/* ---------- NEWS ---------- */}
+        <Reveal direction="right" className="h-full">
+          <div className={cardClass}>
+            <ColumnHead title="NEWS" text="Check out the latest news from the LausAutoGroup." to="/news" />
 
-        {newsState === 'loading' && <p className="text-sm text-neutral-400">Loading news…</p>}
-        {newsState === 'error' && <p className="text-sm text-neutral-400">News is unavailable right now.</p>}
-        {newsState === 'ok' && news.length === 0 && <p className="text-sm text-neutral-400">No news yet.</p>}
+            {newsState === 'loading' && <p className="text-sm text-neutral-400">Loading news…</p>}
+            {newsState === 'error' && <p className="text-sm text-neutral-400">News is unavailable right now.</p>}
+            {newsState === 'ok' && news.length === 0 && <p className="text-sm text-neutral-400">No news yet.</p>}
 
-        {news.map((n, idx) => (
-          <Reveal as="article" key={n.post_id} direction="right" delay={idx * 150} className="mb-[30px] grid grid-cols-[115px_1fr] gap-3">
-            <Link to={`/news?post=${n.post_id}`} className="block h-[85px] overflow-hidden border-r-[3px] border-lag-red">
-              <Photo src={n.hero_image_link} alt={n.post_title} label={`NEWS ${idx + 1}`} size="230 x 170" />
-            </Link>
-            <div>
-              <h4 className={`${titleStyle} border-b border-neutral-200 pb-2 text-base leading-normal transition-colors hover:text-lag-red`}>
-                <Link to={`/news?post=${n.post_id}`}>{n.post_title}</Link>
-              </h4>
-              <div className="my-2 text-[13px] text-neutral-400">◔ {formatDate(n.post_date)}</div>
-              <p className="text-sm leading-[1.8] text-neutral-500">{shorten(n.post_excerpt)}</p>
+            <div className="divide-y divide-neutral-100">
+              {news.map((n, idx) => (
+                <Reveal as="article" key={n.post_id} direction="up" delay={idx * 120} className="group grid grid-cols-[120px_1fr] gap-4 py-4 first:pt-0 last:pb-0">
+                  <Link to={`/news?post=${n.post_id}`} className="relative block h-[84px] self-start overflow-hidden bg-neutral-100">
+                    <Photo src={n.hero_image_link} alt={n.post_title} label={`NEWS ${idx + 1}`} size="230 x 170" className="transition duration-500 group-hover:scale-110" />
+                    <span className="absolute inset-y-0 right-0 w-[3px] bg-lag-red" />
+                  </Link>
+                  <div className="min-w-0">
+                    <h4 className={`${titleStyle} line-clamp-2 text-[15px] leading-snug transition-colors group-hover:text-lag-red`}>
+                      <Link to={`/news?post=${n.post_id}`}>{n.post_title}</Link>
+                    </h4>
+                    <div className="mt-1.5 flex items-center gap-1.5 text-xs text-neutral-400">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                      </svg>
+                      {formatDate(n.post_date)}
+                    </div>
+                    <p className="mt-1.5 line-clamp-2 text-[13px] leading-5 text-neutral-500">{shorten(n.post_excerpt, 90)}</p>
+                  </div>
+                </Reveal>
+              ))}
             </div>
-          </Reveal>
-        ))}
+          </div>
+        </Reveal>
+
+        {/* ---------- SPECIAL OFFERS ---------- */}
+        <Reveal direction="up" delay={150} className="h-full">
+          <div className={cardClass}>
+            <ColumnHead title="SPECIAL OFFERS" text="Check out new car deals and special offers at a dealer near you." to="/special-offers" />
+
+            {/* the image area grows to fill the card, so it lines up with the news column */}
+            <div className="group relative min-h-[252px] flex-1 overflow-hidden bg-neutral-900">
+              {offers.length === 0 ? (
+                <Photo src={null} label="SPECIAL OFFER BANNER" size="380 x 252 px" />
+              ) : (
+                <>
+                  {offers.map((p, i) => (
+                    <div key={p.post_id} className={`absolute inset-0 transition-opacity duration-700 ${i === offerIdx ? 'opacity-100' : 'opacity-0'}`}>
+                      {/* blurred copy fills the empty space around the banner */}
+                      <img src={p.hero_image_link} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
+                      <img src={p.hero_image_link} alt={p.post_title} className="relative h-full w-full object-contain" />
+                    </div>
+                  ))}
+
+                  <Link to="/special-offers" aria-label="See all special offers" className="absolute inset-0 z-10">
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-4 pt-12 pb-10 text-white">
+                      <span className="mb-1.5 inline-block bg-lag-red px-2 py-0.5 text-[10px] font-bold tracking-[0.15em] uppercase">
+                        {current?.post_category || 'Special Offer'}
+                      </span>
+                      <span className="line-clamp-2 block text-sm leading-snug font-semibold">{current?.post_title}</span>
+                    </span>
+                  </Link>
+
+                  {/* dots */}
+                  {offers.length > 1 && (
+                    <div className="absolute inset-x-0 bottom-3 z-20 flex justify-center gap-1.5">
+                      {offers.map((p, i) => (
+                        <button
+                          key={p.post_id}
+                          type="button"
+                          onClick={() => setOfferIdx(i)}
+                          aria-label={`Show offer ${i + 1}`}
+                          aria-current={i === offerIdx}
+                          className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${i === offerIdx ? 'w-5 bg-lag-red' : 'w-1.5 bg-white/70 hover:bg-white'}`}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+              <Shine />
+            </div>
+          </div>
+        </Reveal>
+
+        {/* ---------- VIDEOS ---------- */}
+        <Reveal direction="left" delay={300} className="h-full">
+          <div className={cardClass}>
+            <ColumnHead
+              title="VIDEOS"
+              text="Watch all our videos and tvc’s by clicking."
+            />
+              <VideoPlayer id={videoId} title="LausAutoGroup video" />
+
+              <div className="mt-5">
+                <a
+                  href="https://www.youtube.com/channel/UCCGMDt_JtTPbLmJkH5pJrKA/videos"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group/yt relative flex w-full items-center justify-center gap-2 overflow-hidden border-2 border-lag-red px-5 py-3 text-sm font-semibold tracking-wide text-lag-red uppercase transition-colors duration-500 hover:text-white"
+                >
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 -translate-x-full bg-lag-red transition-transform duration-500 ease-out group-hover/yt:translate-x-0"
+                  />
+                  <span className="relative">Visit our YouTube channel</span>
+                  <svg
+                    className="relative transition-transform duration-300 group-hover/yt:translate-x-1"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </div>
+          </div>
+        </Reveal>
       </div>
-
-      {/* OFFERS */}
-      <Reveal direction="up" delay={150}>
-        <h2 className={heading}>SPECIAL OFFERS</h2>
-        <p className={lead}>
-          Check out new car deals and special offers at a dealer near you. <Link to="/special-offers">View More</Link>
-        </p>
-        <Link
-          to="/special-offers"
-          aria-label="See all special offers"
-          className="group relative block h-[252px] cursor-pointer overflow-hidden bg-neutral-100 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
-        >
-          {offers.length === 0 ? (
-            <Photo src={null} label="SPECIAL OFFER BANNER" size="380 x 252 px" />
-          ) : (
-            offers.map((p, i) => (
-              <img
-                key={p.post_id}
-                src={p.hero_image_link}
-                alt={p.post_title}
-                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${i === offerIdx ? 'opacity-100' : 'opacity-0'}`}
-              />
-            ))
-          )}
-        </Link>
-      </Reveal>
-
-      {/* VIDEOS */}
-      <Reveal direction="left" delay={300}>
-        <h2 className={heading}>VIDEOS</h2>
-        <p className={lead}>Watch all our videos and tvc’s by clicking. <a href="https://www.youtube.com/channel/UCCGMDt_JtTPbLmJkH5pJrKA/videos" target="_blank" rel="noreferrer">View More</a></p>
-        <VideoPlayer id={videoId} title="LausAutoGroup video" />
-      </Reveal>
     </section>
   )
 }
