@@ -6,7 +6,7 @@ export default {
     scene: true,
     carTop: 'mt-0',
     carBottom: 'mb-0',
-    brochure: '#',
+    hideBrochure: true,
     overview: `Restart the magic with every drive
 
 Take the wheel of the stylish new Kia Forte and start your day feeling invigorated, relaxed and capable of anything. This remarkable compact sedan delivers inspiring performance, along with the latest entertainment technologies. Life just got more interesting.`,

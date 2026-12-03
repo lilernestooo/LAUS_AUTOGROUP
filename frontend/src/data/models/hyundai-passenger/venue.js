@@ -7,7 +7,6 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
     hideBrochure: true,
     overview: `You’ll be surprised at how much we’ve managed to pack into such a compact package. Connectivity, safety, comfort, style… all the modern-day essentials are included as standard, plus lots more. Scroll through our shortlist of some of the key features you’ll love having in your Hyundai Venue.`,
     specs: [

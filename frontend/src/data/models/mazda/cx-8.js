@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/CX-8-Brochure.pdf'
+
 export default {
     brandName: 'Mazda',
     backTo: '/brands/mazda',
@@ -7,7 +9,7 @@ export default {
     carTop: 'mt-0',
     carBottom: '-mb-12 md:-mb-20',
     noShadow: true, // the photo already has its own ground shadow
-    brochure: '#',
+    brochure: brochurePdf,
     overview: `Mazda CX-8 Diesel brings you all the versatility you expect in a seven-seat SUV
 but with smaller dimensions that don’t compromise on interior space or comfort.`,
     specs: [

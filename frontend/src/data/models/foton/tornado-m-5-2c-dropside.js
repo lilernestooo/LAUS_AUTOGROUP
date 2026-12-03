@@ -12,7 +12,7 @@ export default {
     //shadowShift: '3%',
     //shadowRotate: '-4deg',
     //noBlend: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: '',
     overviewSpecs: [
         {

@@ -7,7 +7,7 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `INTERIOR– A truly supportive driver’s seat
 – Seatback console
 – Bottle storage & door map pocket

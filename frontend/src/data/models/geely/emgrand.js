@@ -8,7 +8,7 @@ export default {
     carBottom: 'mb-4',
     noShadow: true,
     noBlend: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `As dynamic as it is, the Emgrand offers the kind of legroom and comfort you wouldn’t expect from a sub-compact sedan. And yet here it is, ready for you to be enjoyed.`,
     specs: [
         {

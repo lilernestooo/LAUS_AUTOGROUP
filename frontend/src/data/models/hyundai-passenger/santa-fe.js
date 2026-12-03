@@ -7,7 +7,7 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `With plenty of terrain-conquering power along with standard HTRAC AWD and gas-sipping efficiency, our Hybrid and Plug-in Hybrid models are designed for the outdoors—and the environment.`,
     specs: [
         {

@@ -4,7 +4,7 @@ export default {
   name: 'Chevrolet Spark',
   images: ['CHEVROLET-spark.png'],
  carTop: 'mt-6 md:mt-4',
-  brochure: '#',
+  hideBrochure: true,
   overview: `A COOL AND EDGY FINISH TO FIT YOUR LIFESTYLE\n\nThe Chevy Spark was specially designed to raise the bar of the mini passenger car driving experience as it is built to live up to your active lifestyle. The Chevy Spark evokes both coolness and sassiness through its edgy, fun, and stylish design.`,
   specs: [
     {

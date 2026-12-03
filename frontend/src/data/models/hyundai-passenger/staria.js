@@ -7,7 +7,7 @@ export default {
     carTop: '-mt-4 md:-mt-11',
     carBottom: 'mb-6 md:mb-20',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `Prepare to embark on a new journey into the revolutionary space of STARIA,
 where you will travel in maximum comfort,
 enjoy the pleasure of face-to-face conversation, and spend life-enriching moments.

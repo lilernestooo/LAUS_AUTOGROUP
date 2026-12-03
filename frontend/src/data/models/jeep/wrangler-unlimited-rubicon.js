@@ -55,7 +55,7 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overviewSpecs: [
         {
             rows: [

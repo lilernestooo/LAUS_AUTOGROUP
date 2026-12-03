@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/SPORTAGE.pdf'
+
 const rows = [
     [
         'Engine',
@@ -20,7 +22,7 @@ export default {
     carTop: 'mt-0',
     carBottom: '-mb-10 md:-mb-28', // the PNG has white padding under the car: make this more negative to pull the tabs up
     noShadow: true, // the PNG already has its own ground shadow
-    brochure: '#',
+    brochure: brochurePdf,
     overview: `Born into the modern world
 
 The sun rises on a bold, dynamic design, with curves and lines an expression of captivating style and sharp sophistication. The new Sportage, a car that lets you live life to the full.`,

@@ -4,7 +4,7 @@ export default {
     name: 'Hyundai Ioniq',
     images: ['HYUNDAI-ioniq.jpg'],
     scene: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `IONIQ Electric
 
 Innovative dynamics.

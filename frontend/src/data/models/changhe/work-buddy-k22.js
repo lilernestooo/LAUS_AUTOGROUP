@@ -3,7 +3,7 @@ export default {
   backTo: '/brands/changhe',
   name: 'Changhe Work Buddy K22',
   images: ['CHANGHE-k22-work-buddy-model.png'],
-  brochure: '#', // replace with the real brochure PDF link
+  hideBrochure: true,
   overviewSpecs: [
     {
       name: 'Changhe Work Buddy K22',

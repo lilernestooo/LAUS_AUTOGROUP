@@ -3,7 +3,7 @@ export default {
   backTo: '/brands/chevrolet',
   name: 'Chevrolet Trailblazer',
   images: ['CHEVROLET-TRAILBLAZER-gray.png'],
-  brochure: '#',
+  hideBrochure: true,
   overview: `You drive, you decide. Take the wheel and redefine your ride with the All-New 2022 Chevy Trailblazer. Its advanced technology boasts powerfully efficient engine systems, innovative safety features, impressive cargo and passenger space.`,
   specs: [
     {

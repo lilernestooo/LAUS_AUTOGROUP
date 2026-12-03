@@ -75,7 +75,7 @@ export default {
     //shadowRotate: '-5deg',
     //shadowHeight: '4.5rem',
     //noBlend: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: '',
     overviewSpecs: [
         {

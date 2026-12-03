@@ -7,7 +7,7 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `The Hyundai Stargazer shows off a futuristic look that exudes dynamic and expressive characteristics. Its sleek one curve silhouette not only optimizes cabin height but also improves aerodynamics which enable a smoother ride and better fuel efficiency.`,
     specs: [
         {

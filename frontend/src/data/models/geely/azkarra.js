@@ -7,7 +7,7 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `Iteration and innovation have resulted in the Azkarra giving you an elevated driving experience unlike any other. It is for those who know exactly what they want. Your Refined Ride is finally here.`,
     specs: [
         {

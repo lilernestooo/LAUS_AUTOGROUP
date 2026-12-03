@@ -12,7 +12,7 @@ export default {
     //shadowRotate: '-3deg',
     //shadowHeight: '3.5rem',
     //noBlend: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `Looking for a van that can seat more than a dozen? You might want to consider the 15-seater passenger van such as the FOTON Toano.\nThe Toano is specially designed by the original team responsible for the Mercedes-Benz Sprinter. Integrated outside of the vehicle is an automatic, electric footboard, as well as a split vertical rear door, and LED side-mirror signal lights.`,
     specs: [
         {

@@ -7,7 +7,7 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `The Okavango is Geely's seven-seater midsize crossover, named after the Okavango Delta in Botswana. It combines the roomy cabin of an MPV with the confident stance of an SUV, so the whole family can travel in comfort. A turbocharged 1.5L engine with a 48-volt mild-hybrid system and a 7-speed dual clutch transmission power it, and the long list of comfort and safety features makes it a practical choice for everyday driving and long trips.`,
     specs: [
         {

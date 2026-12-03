@@ -7,7 +7,7 @@ export default {
     carTop: '-mt-10 md:-mt-24',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `Explorer features an all-new exterior design that is understated yet impossible to ignore. With bold lines and sweeping contours, Explorer inspires confidence just by looking at it. A striking beltline creates the appearance of moving even when standing still.`,
     specs: [
         {

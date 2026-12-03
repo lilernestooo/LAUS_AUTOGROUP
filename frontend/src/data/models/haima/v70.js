@@ -7,7 +7,7 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `Haima’s competitively priced vehicles give discerning Filipino buyers wider selections to enjoy essential features, latest technology and distinct driving dynamics backed up with excellent safety amenities.`,
     specs: [
         {

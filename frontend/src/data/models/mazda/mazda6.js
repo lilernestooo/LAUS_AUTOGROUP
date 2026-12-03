@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/Mazda6-Brochure.pdf'
+
 export default {
     brandName: 'Mazda',
     backTo: '/brands/mazda',
@@ -7,7 +9,7 @@ export default {
     carTop: 'mt-0',
     carBottom: '-mb-12 md:-mb-20', // the photo is shorter than the viewer box: pulls the buttons up (more negative = smaller gap)
     noShadow: true, // the photo already has its own ground shadow
-    brochure: '#',
+    brochure: brochurePdf,
     overview: `Inspired expression of Mazda’s Soul of Motion design theme achieves a new level of refinement inside and out, in both design and performance.
 The pure form of excitement zooms ahead!`,
     specs: [

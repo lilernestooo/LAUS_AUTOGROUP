@@ -13,7 +13,7 @@ export default {
     //shadowHeight: '3.5rem',
     //noShadow: true,
     //noBlend: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `The View Transvan is Foton’s entry-level model for its diverse model lineup of passenger vans. Aesthetically, it is fitted with large headlights, a wide grille, and a prominent front bumper. It measures 5,050 mm long, 2,030 mm wide, and 1,980 mm tall along with a wheelbase of 2,570 mm. Other than the bold exterior, the Transvan can accommodate up to 15 occupants, making it an ideal family transporter or fleet service vehicle.\nThe Foton View Transvan is powered by a 2.8L turbocharged diesel engine that delivers 90 hp and 225 Nm of torque. It is then mated to a 5-speed manual transmission.`,
     specs: [
         {

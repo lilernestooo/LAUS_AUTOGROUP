@@ -7,7 +7,6 @@ export default {
     carTop: '-mt-10 md:-mt-24',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
     hideBrochure: true,
     overview: `All-New Ford Territory\nDynamically Designed. Efficiently Engineered.\nWith the Ford DNA ingrained in its design, quality, and capability, the Ford Territory is designed and engineered following Ford’s highest global quality standards to deliver an all-in-one SUV package.`,
     specs: [

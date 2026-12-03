@@ -7,7 +7,7 @@ export default {
     carTop: '-mt-10 md:-mt-24',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `Built to perform\nRanger’s cutting-edge 10-speed automatic transmission and refined 2.0L Bi-Turbo diesel engine deliver all the power and torque you need for the biggest jobs, without compromising efficiency.`,
     specs: [
         {

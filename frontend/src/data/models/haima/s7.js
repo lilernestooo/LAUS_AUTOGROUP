@@ -4,7 +4,6 @@ export default {
     name: 'Haima S7',
     images: ['HAIMA-s7_1.jpg'], // change to your real file name in src/assets/haima
     scene: true,
-    brochure: '#',
     hideBrochure: true,
     overview: `The Haima S7 is a compact crossover from the Chinese marque sold in the Philippines. Its latest version was introduced in 2016 featuring an imposing fascia that’s decorated by LED daytime running lights and a huge grille with an intrinsic design. Inside, the Haima S7 is capable of seating five people on board with a lot of room and huge cargo capacity.`,
     specs: [
