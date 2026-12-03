@@ -28,7 +28,7 @@ const links = [
     label: 'Contact Us',
     to: '/contact-us',
     sub: [
-      'Find a Dealer',
+      { label: 'Find a Dealer', to: '/find-a-dealer' },
       { label: 'Careers', to: 'https://careers.lausgroup.com.ph/', external: true },
     ],
   },

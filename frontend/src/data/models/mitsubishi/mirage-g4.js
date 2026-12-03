@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/mirage-g4_brochure.pdf'
+
 export default {
     brandName: 'Mitsubishi',
     backTo: '/brands/mitsubishi',
@@ -7,7 +9,7 @@ export default {
     carTop: 'mt-0',
     carBottom: '-mb-10 md:-mb-24',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     overview:
         'The dynamic new look of the Mirage G4 makes a statement. Its clean lines, keen angles, and subtle curves are hard to miss. Even the smaller details have been refined to be just as easy on the eyes. Get ready to turn heads with every drive.',
     specs: [

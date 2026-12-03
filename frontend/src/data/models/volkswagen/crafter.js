@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/Volkswagen-Crafter-1.pdf'
+
 export default {
     brandName: 'Volkswagen',
     backTo: '/brands/volkswagen',
@@ -7,7 +9,7 @@ export default {
     carTop: '-mt-0',
     carBottom: '-mb-0',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     overview: 'Volkswagen Crafter',
     specs: [
         {

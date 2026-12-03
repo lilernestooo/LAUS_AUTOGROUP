@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/apv.jpg'
+
 export default {
     brandName: 'Suzuki',
     backTo: '/brands/suzuki',
@@ -7,7 +9,7 @@ export default {
     carTop: 'mt-0',
     carBottom: '-mb-0',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     overview:
         'ENJOY LIFE’S PLEASURABLE MOMENTS AS YOU SHARE APV WITH YOUR LOVED ONES.\nRide to your destination in style and comfort with more rooms to spare.\nAPV is also best for business looking for a reliable and cost-effective vehicle that you can always depend on. So whether it’s for business or pleasure, you know you can live life to the fullest and enjoy more ….. the APV way.',
     specs: [

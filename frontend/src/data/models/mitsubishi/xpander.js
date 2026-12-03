@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/Xpander-Adv-Brochure.pdf'
+
 export default {
     brandName: 'Mitsubishi',
     backTo: '/brands/mitsubishi',
@@ -7,7 +9,7 @@ export default {
     carTop: '-mt-0',
     carBottom: '-mb-6 md:-mb-14',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     hideVariants: true,
     overview:
         'The all-new XPANDER is equipped with a host of safety features to keep you and your passengers safe. Drive confidently knowing that features such as Active Stability Control (ASC), Traction Control (TCL), Hill Start Assist (HSA), Emergency Stop Signal (ESS) system, Anti-lock Braking System (ABS), and Mitsubishi’s proprietary Reinforced Impact Safety Evolution (RISE) body are there to protect you.',

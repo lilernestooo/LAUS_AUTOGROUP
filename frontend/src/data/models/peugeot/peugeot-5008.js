@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/PEUGEOT_5008_Brochure-web.pdf'
+
 export default {
     brandName: 'Peugeot',
     backTo: '/brands/peugeot',
@@ -7,7 +9,7 @@ export default {
     carTop: '-mt-0',
     carBottom: '-mb-6 md:-mb-14',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     hideVariants: true,
     overview:
         'New Peugeot 5008 SUV\nThe New Peugeot 5008 SUV drives you to bold new heights: From enhanced design to improved features, Peugeot continues its vision for excellence in manufacturing and innovation—bringing strength and character to the New 5008 SUV with premium sensation down to the details.',

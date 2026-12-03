@@ -7,7 +7,7 @@ export default {
     carTop: '-mt-0',
     carBottom: '-mb-6 md:-mb-14',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview:
         'Mitsubishi L300\n\nMake a wise investment for your business! For many decades, no workhorse has been as reliable and versatile as the Mitsubishi L300.',
     specs: [

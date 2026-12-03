@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/vwph_touran.pdf'
+
 export default {
     brandName: 'Volkswagen',
     backTo: '/brands/volkswagen',
@@ -7,7 +9,7 @@ export default {
     carTop: '-mt-0',
     carBottom: '-mb-6 md:-mb-14',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     overview: 'Volkswagen Touran',
     specs: [
         {
