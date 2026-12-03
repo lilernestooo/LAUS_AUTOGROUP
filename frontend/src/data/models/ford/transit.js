@@ -8,7 +8,7 @@ export default {
     carBottom: '-mb-12 md:-mb-28',
     shadowBottom: 'bottom-[4%]',
     shadowWidth: '80%',
-    brochure: '#',
+    hideBrochure: true,
     overview: `The All-New Transit has put a lot of thought into making your life on the road more convenient. It is built to be comfortable, versatile and, most importantly, reliable. Throughout the vehicle, materials have been selected for their durability and comfort.`,
     specs: [
         {

@@ -7,7 +7,7 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `The all-new KIA Soluto
 #AllKindsOfWow`,
     specs: [

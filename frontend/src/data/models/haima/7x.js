@@ -7,7 +7,7 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     hideBrochure: true,
     overview: `The Haima 7X is the brand’s newest MPV to make its way into the Philippine market. It comes with seating for seven and is equipped with a powerful turbocharged gasoline motor under the hood. It comes well-appointed with leather seats along with captain’s chairs for the second row. As of its initial launch, there is only one variant available for the MPV with four color options to choose from.`,
     specs: [

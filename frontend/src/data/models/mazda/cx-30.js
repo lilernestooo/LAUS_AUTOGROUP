@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/CX-30_Nov-20-2019.pdf'
+
 const common = [
     ['Engine', 'SKYACTIV-G 2.0L'],
     ['Transmission', 'SKYACTIV-DRIVE 6-SPEED with Sport Mode'],
@@ -20,7 +22,7 @@ export default {
     carTop: 'mt-0',
     carBottom: '-mb-12 md:-mb-20', // the photo is shorter than the viewer box: more negative = smaller gap above the buttons
     noShadow: true, // the photo already has its own ground shadow
-    brochure: '#',
+    brochure: brochurePdf,
     overview: `Forge ahead with the Mazda CX-30 and feel assured behind the wheel. The i-ACTIVSENSE suite also comes with features that aim to provide adequate support to the driver. After a tiring day or a long drive, driver fatigue can set in. This is where an advanced safety technology like Driver Monitoring is most especially helpful. Also assisting with driver fatigue is the Cruising and Traffic Support which is useful in slow-moving traffic.`,
     specs: [
         {

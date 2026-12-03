@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/FA-Sorento_2021b.pdf'
+
 export default {
     brandName: 'Kia',
     backTo: '/brands/kia',
@@ -7,7 +9,7 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     hideVariants: true,
     overview: `To develop the next-generation powertrain ‘Smartstream’, we put emphasis on designing optimized structure, introducing state-of-the-art technologies for improved combustion efficiency, and combining elemental technologies for synergy.`,
     specs: [

@@ -8,7 +8,7 @@ export default {
     // carScale: 1.3, noShadow: true, carBottom: '-mb-10 md:-mb-28',
     carTop: 'mt-0',
     carBottom: 'mb-0',
-    brochure: '#',
+    hideBrochure: true,
     overview: `The new paradigm of gran turismo
 
 High performance, supreme comfort. Rarely has a new car brought both of these extremes together so seamlessly.

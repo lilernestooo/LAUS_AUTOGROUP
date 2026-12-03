@@ -3,7 +3,7 @@ export default {
   backTo: '/brands/changhe',
   name: 'Changhe M50',
   images: ['CHANGHE-M50-model.png', 'Changhe_M50_Thumbnail.jpg'],
-  brochure: '#', // replace with the real brochure PDF link
+  hideBrochure: true,
   overviewSpecs: [
     {
       name: 'Changhe M50',

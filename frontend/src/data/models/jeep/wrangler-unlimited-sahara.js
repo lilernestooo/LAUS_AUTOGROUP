@@ -7,7 +7,7 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true, // the photo already has its own ground shadow
-    brochure: '#',
+    hideBrochure: true,
     overviewSpecs: [
         {
             rows: [

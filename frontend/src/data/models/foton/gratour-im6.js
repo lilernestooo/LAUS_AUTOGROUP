@@ -45,7 +45,7 @@ export default {
     //shadowRotate: '-3deg',
     //shadowHeight: '3rem',
     //noBlend: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `Starting with its looks, the Gratour iM6 has a sleek and curvaceous design that is dominated by a prominent multi-slat front grill. It is then complemented by a set of sweeping headlights and thin foglights on the front bumper. Around the back, the MPV gets huge taillights, along with an equally-large back window. Finally, the Gratour iM6 rolls on 15-inch alloy wheels wrapped in 195/60 tires.\nSize-wise, the Gratour iM6 measures 4700mm long, 1780mm wide and 1820mm tall. It also has a 2760mm wheelbase and a ground clearance of 168mm.`,
     specs: [
         {

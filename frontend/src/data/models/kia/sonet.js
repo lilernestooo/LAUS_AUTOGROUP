@@ -1,5 +1,4 @@
-/* The old site shows one table with a column per variant. A cell is a string (one variant)
-   or [text, span] when it covers several variants side by side. */
+import brochurePdf from '../../../assets/brochures/FA_Kia_Sonet_Brochure_2024.pdf'
 const columns = ['1.5 SX AT', '1.5 EX AT', '1.5 LX AT', '1.5 LX MT']
 
 export default {
@@ -12,7 +11,7 @@ export default {
     carBottom: '-mb-10 md:-mb-28',
     noShadow: true,
     hideVariants: true,
-    brochure: '#',
+    brochure: brochurePdf,
     overview: `In a world gone tame, The new Sonet is here to set you free.
 Chiseled to perfection, raw in power, and loaded with tech, it’s built to give you a one-of-a-kind driving experience. So, climb in the new Kia Sonet and let your wild instincts take over.`,
     specs: [

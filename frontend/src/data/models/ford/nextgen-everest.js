@@ -7,7 +7,7 @@ export default {
     carTop: '-mt-10 md:-mt-24',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `The next-gen has been built for the adventurous-with capability at its core. The next-gen Everest is tough on the outside, a sanctuary on the inside with amazing capability underneath.`,
     specs: [
         {

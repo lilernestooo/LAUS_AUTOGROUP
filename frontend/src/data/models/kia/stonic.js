@@ -4,7 +4,7 @@ export default {
     name: 'Kia Stonic',
     images: ['Kia-Stonic.jpg'], // change to your real file name in src/assets/kia
     scene: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `Style that’s Iconic
 This one’s for the trendsetters. The bold. The free.
 The generation that will lead us to a stylish future.

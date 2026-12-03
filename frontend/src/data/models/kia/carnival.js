@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/FA-Carnival_2022-FA-01.pdf'
+
 export default {
     brandName: 'Kia',
     backTo: '/brands/kia',
@@ -7,7 +9,7 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     hideVariants: true,
     overview: `Beauty in capability.
 

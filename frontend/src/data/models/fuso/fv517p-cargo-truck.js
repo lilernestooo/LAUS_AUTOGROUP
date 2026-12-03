@@ -7,7 +7,7 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `Good things are happening to you and what better way to celebrate the good life than with the Mitsubishi FV – the perfect vehicle designed to complement your lifestyle.`,
     specs: [
         {

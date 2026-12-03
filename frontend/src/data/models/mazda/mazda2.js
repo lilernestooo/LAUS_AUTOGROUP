@@ -1,4 +1,5 @@
-/* All three versions share the same specs on the old site */
+import brochurePdf from '../../../assets/brochures/Mazda2-Omnibus-Online-Brochure-061516-1.pdf'
+
 const rows = [
     ['Engine', 'In-line, 4 Cylinder DOHC, 16-Valve, S-VT'],
     ['Transmission', '5 Speed Manual'],
@@ -20,7 +21,7 @@ export default {
     noShadow: true, // the photo already has its own soft ground shadow
     // cuts off the grey strip on the right and fades the photo's rectangle edges into the page
     imgClass: '[clip-path:inset(0_1.5%_0_0)] [mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_70%)]',
-    brochure: '#',
+    brochure: brochurePdf,
     overview: `The all-new Mazda2 draws on the experience of its critically-acclaimed and award-winning Mazda family to create a sub-compact car that redefines your expectation completely.
 Combining the full range of SKYACTIV Technology (engine, transmission, body and chassis) and the KODO Soul of Motion design philosophy, the all-new Mazda2 delivers performance and driving pleasure without compromise.`,
     specs: [

@@ -1,9 +1,11 @@
+import brochurePdf from '../../../assets/brochures/Ford-Mustang-Brochure.pdf'
+
 export default {
     brandName: 'Ford',
     backTo: '/brands/ford',
     name: 'Ford Shelby Mustang',
     images: ['vehicle-1.png'],
-    brochure: '#',
+    brochure: brochurePdf,
     overview: `The new Mustang is designed to custom-fit the way you drive, down to the last detail. From the look of the instrument panel to the sound of its growl to the way it feels taking a curve, this legend was born to make your own.`,
     specs: [
         {

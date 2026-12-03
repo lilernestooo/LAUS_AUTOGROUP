@@ -7,7 +7,7 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `Designed to appeal to the self-confident, intelligent, and fashionable. The Coolray is looking to Bring the Fun Back in Driving.`,
     specs: [
         {

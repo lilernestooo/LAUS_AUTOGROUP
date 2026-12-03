@@ -3,7 +3,7 @@ export default {
   backTo: '/brands/changhe',
   name: 'Changhe Freedom',
   images: ['CHANGHE-FREEDOM-model.png'],
-  brochure: '#', 
+  hideBrochure: true,
   overviewSpecs: [
     {
       name: 'Changhe Freedom',

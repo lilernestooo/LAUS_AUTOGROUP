@@ -7,7 +7,7 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `The All-new Hyundai Tucson is a compact SUV built for everyday drives and weekend getaways, with a bold front design, a comfortable five-seat cabin and a diesel powertrain with an 8-speed automatic transmission.`,
     specs: [
         {

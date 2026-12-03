@@ -12,7 +12,7 @@ export default {
     //shadowRotate: '-4deg',
     //shadowHeight: '4rem',
     //noBlend: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: '',
     overviewSpecs: [
         {

@@ -7,7 +7,7 @@ export default {
     carTop: 'mt-0',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     //hideBrochure: true,
     overview: `With a breathtakingly beautiful and edgy design, the All-new CRETA has been crafted to command respect. The bold exterior and the new masculine stance will set you apart from every other SUV on the road.`,
     specs: [

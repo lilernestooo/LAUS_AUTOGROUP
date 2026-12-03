@@ -7,7 +7,7 @@ export default {
     carTop: '-mt-10 md:-mt-24',
     carBottom: 'mb-0',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `New class design\n\nThere’s a certain feeling you get when you start the engine and hear Mustang’s iconic growl for the first time. Mustang’s design is just as thrilling.`,
     specs: [
         {

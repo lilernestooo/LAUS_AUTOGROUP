@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/CX-5-Brochure.pdf'
+
 const rows = [
     ['Engine', 'SKYACTIV-G In-line 4-Cylinder DOHC, 16 Valves with i-STOP(Engine Idling Stop System)'],
     ['Transmission', 'SKYACTIV-DRIVE 6-Speed Automatic FRONT WHEEL DRIVE'],
@@ -20,7 +22,7 @@ export default {
     carTop: 'mt-0',
     carBottom: '-mb-12 md:-mb-20',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     overview: `What’s good about the new Mazda CX-5 SKYACTIV has been magnified, giving a new edge in both design and performance.
 BOLDER. SMARTER.`,
     specs: [

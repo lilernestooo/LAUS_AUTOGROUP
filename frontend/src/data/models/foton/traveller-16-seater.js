@@ -12,7 +12,7 @@ export default {
     //shadowRotate: '-3deg',
     //shadowHeight: '3.5rem',
     //noBlend: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: `The FOTON View Traveller suits big families or businesses perfectly thanks to its 16-seat capacity. At 5,380 mm long and 1,920 mm wide, it’s also the biggest and widest in its class, while the extended roof gives passengers more living space and greater comfort on the road.`,
     specs: [
         {

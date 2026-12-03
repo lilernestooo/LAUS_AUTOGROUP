@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/k2500-v2.pdf'
+
 export default {
     brandName: 'Kia',
     backTo: '/brands/kia',
@@ -7,7 +9,7 @@ export default {
     carTop: 'mt-0',
     carBottom: '-mb-6 md:-mb-14',
     noShadow: true,
-    brochure: '#',
+   brochure: brochurePdf,
     //hideBrochure: true,
     hideVariants: true,
     overview: `Wider, longer, faster… simply better

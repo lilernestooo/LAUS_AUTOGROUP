@@ -1,4 +1,5 @@
-/* the audio text is the same on all three versions */
+import brochurePdf from '../../../assets/brochures/Mazda3-IPM-Web-Brochure091316.pdf'
+
 const audio =
     '7″ Touchscreen LCD Monitor, Single CD, MP3, AUX-in, Two USB, 12V power supply and Bluetooth® Function with Voice Command; 6pcs speakers, standard commander control, Standard Bluetooth hands-free system'
 
@@ -22,7 +23,7 @@ export default {
     carTop: 'mt-0',
     carBottom: '-mb-12 md:-mb-20', // the photo is shorter than the viewer box: pulls the buttons up (more negative = smaller gap)
     noShadow: true, // the photo already has its own ground shadow
-    brochure: '#',
+    brochure: brochurePdf,
     overview: `Mazda3 sports a wide range of enhancements intended to elevate the ownership experience of Mazda3 customers. From the outside, the KODO: Soul of Motion-inspired form of the 2016 Mazda3 is updated with new front and rear bumper designs. Showing off a more aggressive stance fore and aft, the new bumpers are complemented by a revised signature wing on the grill assembly that shows increased three-dimensionality.`,
     specs: [
         {

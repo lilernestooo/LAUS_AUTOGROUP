@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/MX-5-Brochure.pdf'
+
 export default {
     brandName: 'Mazda',
     backTo: '/brands/mazda',
@@ -7,7 +9,7 @@ export default {
     carTop: 'mt-0',
     carBottom: '-mb-12 md:-mb-20', // the photo is shorter than the viewer box: more negative = smaller gap above the buttons
     noShadow: true, // the photo already has its own ground shadow
-    brochure: '#',
+    brochure: brochurePdf,
     overview: `Introducing the All-New Mazda MX-5. The newest generation of the world’s best-selling, multi-awarded two-seater sports car. Embracing the breakthrough SKYACTIV Technology, it zooms ahead to raise the level of Jinba Ittai spirit in every drive. The ultimate driving pleasure connects the driver to the MX-5, the way the rider becomes one with his horse.`,
     specs: [
         {

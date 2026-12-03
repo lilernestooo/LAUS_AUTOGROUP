@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/CX9-Brochure.pdf'
+
 const rows = [
     ['Engine', '3.7L 24-Valve DOHC V6'],
     ['Transmission', '6-Speed A/T Floor Shift (Gate-Type)'],
@@ -23,7 +25,7 @@ export default {
     carTop: 'mt-0',
     carBottom: '-mb-12 md:-mb-20',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     overview: `Mazda CX-9
 
 Get your soul in motion with the all new KODO design. Zoom ahead with a 3.7L 24-Valve DOHC V6 engine with 277Ps maximum power. Be in control with advanced safety features. Luxuriate in this spacious, features-loaded, 7-seater beauty. Also available in 2WD.`,

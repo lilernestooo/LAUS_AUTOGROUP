@@ -6,7 +6,7 @@ export default {
     scene: true, // the photo shows the car on a road, so it is framed as a picture (no glow or ground shadow)
     carTop: 'mt-0',
     carBottom: 'mb-0',
-    brochure: '#',
+    hideBrochure: true,
     overviewSpecs: [
         {
             rows: [
