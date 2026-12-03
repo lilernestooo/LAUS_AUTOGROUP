@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/celerio.jpg'
+
 export default {
     brandName: 'Suzuki',
     backTo: '/brands/suzuki',
@@ -7,7 +9,7 @@ export default {
     carTop: 'mt-0',
     carBottom: '-mb-0',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     overview:
         'WHEN IT COMES TO INTERIOR SPACE AND COMFORT, CELERIO IS LITERALLY HEAD AND SHOULDERS ABOVE THE REST.\nWith ample room for legs and big ideas, you can stretch out and relax in a stress-free riding environment. And thanks to the intelligent design, getting in and out is just as comfortable.\nA sharp front mask with expansive character lines flow into a rear profile designed for aerodynamics that work to create a stylish silhouette, belying the spacious interior.',
     specs: [

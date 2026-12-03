@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/XFORCE DIGITAL BROCHURE FA 090424.pdf'
+
 export default {
     brandName: 'Mitsubishi',
     backTo: '/brands/mitsubishi',
@@ -6,7 +8,7 @@ export default {
     carScale: 1.3,
     carTop: 'mt-0',
     carBottom: '-mb-6 md:-mb-14',
-    brochure: '#',
+    brochure: brochurePdf,
     noShadow: true,
     hideVariants: true,
     overview:

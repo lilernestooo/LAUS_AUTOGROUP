@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/ertiga.jpg'
+
 export default {
     brandName: 'Suzuki',
     backTo: '/brands/suzuki',
@@ -7,7 +9,7 @@ export default {
     carTop: 'mt-0',
     carBottom: '-mb-0',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     overview:
         'A REFRESH FROM ONE OF SUZUKI’S MOST POPULAR AND FASTEST-SELLING CARS,\nAlto 800 exhibits a “wavefront” designed exterior with elegant and smooth long curves.\nStyled around key concepts of safety and utility, the Alto 800 exudes a refined exterior look and feel with fresh and spacious interior.',
     specs: [

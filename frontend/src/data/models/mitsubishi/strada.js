@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/strada_brochure.pdf'
+
 export default {
     brandName: 'Mitsubishi',
     backTo: '/brands/mitsubishi',
@@ -7,7 +9,7 @@ export default {
     carTop: '-mt-10 md:-mt-24',
     carBottom: '-mb-6 md:-mb-14',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     overview:
         'Good things are happening to you and what better way to celebrate the good life than with the Mitsubishi L200 Strada – the perfect vehicle designed to complement your lifestyle.',
     specs: [

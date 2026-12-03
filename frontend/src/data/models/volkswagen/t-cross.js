@@ -1,10 +1,12 @@
+import brochurePdf from '../../../assets/brochures/T-Cross.pdf'
+
 export default {
     brandName: 'Volkswagen',
     backTo: '/brands/volkswagen',
     name: 'T-Cross',
     images: ['VOLKSWAGEN-TCross.jpg'],
     scene: true,
-    brochure: '#',
+    brochure: brochurePdf,
     overview:
         'The new T-Cross\nWhen you meet the T-Cross, you’ll see that it’s so much more than just a small SUV.',
     specs: [

@@ -7,7 +7,7 @@ export default {
     carTop: 'mt-0',
     carBottom: '-mb-12 md:-mb-20',
     noShadow: true,
-    brochure: '#',
+    hideBrochure: true,
     overview: 'Lavida',
     specs: [
         {

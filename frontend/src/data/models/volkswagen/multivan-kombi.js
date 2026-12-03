@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/MultivanKombi.pdf'
+
 export default {
     brandName: 'Volkswagen',
     backTo: '/brands/volkswagen',
@@ -7,7 +9,7 @@ export default {
     carTop: '-mt-0',
     carBottom: '-mb-6 md:-mb-14',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     overview:
         'The Multivan Kombi is ideal for families, companies and social groups. It’s the smartest way to transport up to seven people in comfort and style. With this Multivan Kombi, you’re ready to go the distance. Afterall, who knows where your next venture may take you?',
     specs: [

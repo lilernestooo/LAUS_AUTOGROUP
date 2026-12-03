@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/peugeot-3008-brochure-2022.817365.pdf'
+
 export default {
     brandName: 'Peugeot',
     backTo: '/brands/peugeot',
@@ -7,7 +9,7 @@ export default {
     carTop: '-mt-0',
     carBottom: '-mb-6 md:-mb-14',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     hideVariants: true,
     overview:
         'All NEW PEUGEOT 3008 SUV\nThe New Peugeot 3008 SUV brings a modern edge to all your journeys. From elevated forms to enhanced features, Peugeot continues to hold its vision for excellence in manufacturing and innovation by bringing refined character and strength to the New Peugeot 3008 SUV—embodying a Lion’s courage to redefine the design of tomorrow.',

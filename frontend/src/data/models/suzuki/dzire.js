@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/dzire.jpg'
+
 export default {
     brandName: 'Suzuki',
     backTo: '/brands/suzuki',
@@ -7,7 +9,7 @@ export default {
     carTop: 'mt-0',
     carBottom: '-mb-12 md:-mb-20',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     overview:
         'GIVE IN TO DZIRE\nTHIS DESIGN FORM OF THE DZIRE ACCENTUATES A SIGNATURE SEDAN STYLE WITH ITS SLEEK AND ELEGANT LINES. ITS EXQUISITE LOOK AND FLOWING LINES WITH FINELY CRAFTED ACCENTS TRULY GIVE AN AUTHENTIC SEDAN LOOK.',
     specs: [

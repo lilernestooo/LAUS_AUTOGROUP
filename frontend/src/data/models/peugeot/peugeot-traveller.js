@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/traveller-digital-new-brochure.380631.pdf'
+
 export default {
     brandName: 'Peugeot',
     backTo: '/brands/peugeot',
@@ -7,7 +9,7 @@ export default {
     carTop: '-mt-0',
     carBottom: '-mb-6 md:-mb-14',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     hideVariants: true,
     overview:
         'PEUGEOT Traveller\nEnjoy a fresh approach to travelling with the PEUGEOT Traveller Premium MPV. Distinctive design, expert handling, up to 7-seats, BlueHDi Diesel engines, and the latest technology all work in harmony to offer you relaxing and comfortable journeys.',

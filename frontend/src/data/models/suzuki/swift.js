@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/swift1.2.jpg'
+
 export default {
     brandName: 'Suzuki',
     backTo: '/brands/suzuki',
@@ -7,7 +9,7 @@ export default {
     carTop: 'mt-0',
     carBottom: '-mb-12 md:-mb-20',
     noShadow: true,
-    brochure: '#',
+    brochure: brochurePdf,
     overview:
         'SWIFT UPLIFTS YOU\nA CAR HAS TO BE AN ENTITY THAT STIRS THE EMOTIONS.\nTHE NEW SWIFT IS MEANT TO DRIVE THE HEART.\nSTANDOUT CHARACTER ARTICULATED THROUGH STYLING AND COLOUR.\nCONFORMABLE AND UNBINDING.\nWELCOME TO A DAILY URGE TO GET BEHIND THE WHEEL AND TO AN EXCITING CAR EXPERIENCE THAT KNOWS NO END. IN EVERY POSSIBLE WAY, THE SWIFT “UPLIFTS”.',
     specs: [

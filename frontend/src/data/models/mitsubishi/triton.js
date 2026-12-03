@@ -1,3 +1,5 @@
+import brochurePdf from '../../../assets/brochures/Triton A4 Spec Flyer FA.pdf'
+
 export default {
     brandName: 'Mitsubishi',
     backTo: '/brands/mitsubishi',
@@ -6,7 +8,7 @@ export default {
     carScale: 1.3,
     carTop: 'mt-0',
     carBottom: '-mb-10 md:-mb-24',
-    brochure: '#',
+    brochure: brochurePdf,
     noShadow: true,
     hideVariants: true,
     overview:

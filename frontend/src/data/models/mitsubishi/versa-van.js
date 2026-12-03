@@ -6,7 +6,7 @@ export default {
     carScale: 1.3,
     carTop: 'mt-0',
     carBottom: '-mb-10 md:-mb-24',
-    brochure: '#',
+    hideBrochure: true,
     hideVariants: true,
     overview:
         'Mitsubishi Motors Philippines Corporation (MMPC) proudly announces the introduction of the new Mitsubishi Versa Van, a much-awaited return of an iconic nameplate that has long been associated with versatility, durability, and dependable performance.',
