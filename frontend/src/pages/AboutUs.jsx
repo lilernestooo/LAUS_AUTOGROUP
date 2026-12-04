@@ -4,13 +4,6 @@ import dealerMap from '../assets/about/Dealership-Map-5-19-2026.jpg'
 
 const titleStyle = 'font-semibold tracking-tight text-[#111]'
 
-/* brand names taken from the text of this page */
-const carBrands = [
-  'Mitsubishi', 'Ford', 'FUSO', 'Hyundai', 'Chevrolet', 'BMW', 'Volkswagen', 'Kia', 'Suzuki',
-  'Mazda', 'Peugeot', 'Jeep', 'Foton', 'MINI', 'Geely', 'MG', 'Haima', 'Changhe',
-]
-const bikeBrands = ['BMW Motorrad', 'Harley-Davidson', 'Vespa', 'Piaggio APE', 'Moto Guzzi', 'Aprilia', 'Triumph']
-
 function SectionTitle({ eyebrow, title }) {
   return (
     <div className="mb-10 text-center">
@@ -30,30 +23,6 @@ function Shine() {
       aria-hidden
       className="pointer-events-none absolute inset-y-0 left-0 z-[5] w-1/3 -translate-x-full -skew-x-12 bg-gradient-to-r from-transparent via-white/50 to-transparent transition-none group-hover:translate-x-[400%] group-hover:transition-transform group-hover:duration-1000 group-hover:ease-out motion-reduce:hidden"
     />
-  )
-}
-
-function Chips({ label, items }) {
-  return (
-    <div>
-      <h3 className="mb-4 flex items-center gap-3 text-sm font-bold tracking-[0.2em] text-[#333] uppercase">
-        <span className="h-4 w-1 rounded bg-lag-red" />
-        {label}
-        <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-semibold tracking-normal text-neutral-500">
-          {items.length}
-        </span>
-      </h3>
-      <ul className="flex flex-wrap gap-2.5">
-        {items.map((b) => (
-          <li
-            key={b}
-            className="cursor-default border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-[#555] transition duration-300 hover:-translate-y-0.5 hover:border-lag-red hover:bg-lag-red hover:text-white hover:shadow-md"
-          >
-            {b}
-          </li>
-        ))}
-      </ul>
-    </div>
   )
 }
 
@@ -79,10 +48,11 @@ export default function AboutUs() {
             <div className="mt-5 mb-10 h-1 w-16 rounded bg-lag-red" />
           </Reveal>
 
-          <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
-            {/* main text */}
+          {/* items-start: columns no longer stretch to equal height */}
+          <div className="grid items-start gap-8 lg:grid-cols-5 lg:gap-12">
+            {/* main text: both paragraphs together in one column */}
             <Reveal direction="right" delay={100} className="lg:col-span-3">
-              <div className="border-l-4 border-lag-red pl-6 text-[15px] leading-8 text-[#666] md:text-base">
+              <div className="space-y-6 border-l-4 border-lag-red pl-6 text-[15px] leading-8 text-[#666] md:text-base">
                 <p>
                   <strong className="text-lag-dark">The LausAutoGroup</strong> is the largest and fastest growing
                   multi-brand automotive network in the country today. We are a highly respected name in providing
@@ -91,28 +61,52 @@ export default function AboutUs() {
                   offer the widest selection of vehicles that suit your needs; be it for personal, family or business
                   use. Choose what suits you, because at LausAutoGroup,
                 </p>
-              </div>
-            </Reveal>
-
-            {/* slogan */}
-            <Reveal direction="left" delay={200} className="lg:col-span-2">
-              <div className="flex h-full items-center">
-                <p className="text-2xl leading-snug font-bold text-lag-title md:text-3xl">
-                  We have the right car for you!
-                  <span className="mt-3 block h-1 w-16 rounded bg-lag-red" />
+                <p>
+                  Over nearly four decades, the LausAutoGroup has steadily grown into more than 60 branches spanning
+                  three regions — Metro Manila, Central and Northern Luzon — making it the nation’s leading automotive
+                  powerhouse thus far. The LausAutoGroup currently has 20 of the world’s best automobile brands, and
+                  it also caters to motorcycle enthusiasts with the best motorbike brands in the world.
                 </p>
               </div>
             </Reveal>
-          </div>
 
-          <Reveal direction="up" delay={100}>
-            <p className="mt-10 border-l-4 border-neutral-200 pl-6 text-[15px] leading-8 text-[#666] md:text-base">
-              Over nearly four decades, the LausAutoGroup has steadily grown into more than 60 branches spanning three
-              regions — Metro Manila, Central and Northern Luzon — making it the nation’s leading automotive
-              powerhouse thus far. The LausAutoGroup currently has 20 of the world’s best automobile brands, and it
-              also caters to motorcycle enthusiasts with the best motorbike brands in the world.
-            </p>
-          </Reveal>
+            {/* slogan (h-full removed so the card keeps its natural height) */}
+            <Reveal direction="left" delay={200} className="lg:col-span-2">
+              <div className="group relative flex flex-col justify-between overflow-hidden border-t-4 border-lag-red bg-white p-7 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.3)] ring-1 ring-black/5 transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-18px_rgba(0,0,0,0.35)] md:p-8">
+                {/* soft red glow in the corner */}
+                <span aria-hidden className="pointer-events-none absolute -right-14 -bottom-14 h-44 w-44 rounded-full bg-lag-red/10 blur-3xl" />
+
+                <div className="relative">
+                  <span className="text-[11px] font-bold tracking-[0.3em] text-[#888] uppercase">
+                    Choose what suits you
+                  </span>
+                  <p className="mt-3 text-3xl leading-tight font-bold text-[#111] md:text-4xl">
+                    We have the <span className="text-lag-red">right car</span> for you!
+                  </p>
+                  <span className="mt-5 block h-1 w-16 rounded bg-lag-red" />
+                </div>
+
+                {/* quick facts, taken from the text of this page */}
+                <div className="relative mt-8 grid grid-cols-3 divide-x divide-neutral-200 border-t border-neutral-200 pt-5 text-center">
+                  {[
+                    ['60+', 'Branches'],
+                    ['20', 'Car brands'],
+                    ['3', 'Regions'],
+                  ].map(([n, label]) => (
+                    <div key={label} className="px-2">
+                      <div className="text-2xl font-bold text-lag-red md:text-3xl">{n}</div>
+                      <div className="mt-1 text-[11px] font-semibold tracking-[0.15em] text-[#777] uppercase">{label}</div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* red line that grows on hover */}
+                <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-lag-red transition-transform duration-500 group-hover:scale-x-100" />
+
+                <Shine />
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -135,16 +129,6 @@ export default function AboutUs() {
               <Shine />
             </div>
           </Reveal>
-
-          {/* brand names */}
-          <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-14">
-            <Reveal direction="right">
-              <Chips label="Automobiles" items={carBrands} />
-            </Reveal>
-            <Reveal direction="left" delay={100}>
-              <Chips label="Motorcycles" items={bikeBrands} />
-            </Reveal>
-          </div>
 
           {/* Carmix */}
           <Reveal direction="up">

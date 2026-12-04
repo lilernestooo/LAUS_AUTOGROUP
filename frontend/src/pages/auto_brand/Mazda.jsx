@@ -333,6 +333,8 @@ export default function Mazda() {
                                 <p>
                                     <a
                                         href={brand.privacyHref}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                         className="text-lag-red underline-offset-4 hover:underline"
                                     >
                                         Data Privacy Notice
