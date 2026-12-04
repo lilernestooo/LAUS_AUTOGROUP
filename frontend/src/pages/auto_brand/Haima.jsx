@@ -18,8 +18,9 @@ const brand = {
     name: 'Haima',
     logo: 'haima.png',
     website: { label: 'www.haima.com.ph', href: 'https://www.haima.com.ph' },
-    inquireHref: '/contact-us?brand=HMA&name=Haima',
-    privacyHref: '#', // replace with the real Data Privacy Notice link
+    //inquireHref: '/contact-us?brand=HMA&name=Haima',
+    inquireHref: '/haima-contact-us',
+    privacyHref: 'https://www.haima.com.ph/data-privacy-notice/', 
     categories: ['Multi-purpose Vehicle'],
     // add slug: 'v70' to a model once its detail page and data file exist
     models: [

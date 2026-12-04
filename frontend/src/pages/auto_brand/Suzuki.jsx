@@ -18,8 +18,9 @@ const brand = {
     name: 'Suzuki',
     logo: 'suzuki-new-logo-100x100-1.png',
     website: { label: 'auto.suzuki.com.ph/onlineshowroom', href: 'https://auto.suzuki.com.ph/onlineshowroom' },
-    inquireHref: '/contact-us?brand=SUZ&name=Suzuki',
-    privacyHref: '#', // replace with the real Data Privacy Notice link
+    //inquireHref: '/contact-us?brand=SUZ&name=Suzuki',
+    inquireHref: '/suzuki-contact-us',
+    privacyHref: '/suzuki-auto-san-fernando-data-privacy-notice', 
     categories: ['Mini Compact', 'Sub Compact', 'Compact MPV'],
     // add slug: 'swift' to a model once its detail page and data file exist
     // (the thumbnail file names are placeholders: replace them with the real names in src/assets/suzuki/)

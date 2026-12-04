@@ -35,8 +35,9 @@ const getBrandLogo = (name) => brandByFile[name.toLowerCase()]
 const brand = {
   name: 'Chery',
   logo: 'Chery-260x139.png', // from assets/banners/, falls back to assets/brand/
-  inquireHref: '/contact-us?brand=CHRY&name=Chery',
-  privacyHref: '/chery-privacy', 
+  //inquireHref: '/contact-us?brand=CHRY&name=Chery',
+  inquireHref: '/chery-contact-us',
+  privacyHref: '/geely-pampanga-data-privacy-notice', 
   // add slug: 't2pro' to a model once its detail page and data file exist
   models: [
     { name: 'T2Pro', slug: 't2pro', image: 'T2Pro-Thumbnail.jpg' },

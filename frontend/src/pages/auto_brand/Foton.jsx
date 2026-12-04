@@ -44,8 +44,9 @@ const getBrandLogo = (name) => brandByFile[name.toLowerCase()]
 const brand = {
     name: 'Foton',
     logo: 'foton.png',
-    inquireHref: '/contact-us?brand=FTN&name=Foton',
-    privacyHref: '/foton-privacy',
+    //inquireHref: '/contact-us?brand=FTN&name=Foton',
+    inquireHref: '/foton-contact-us',
+    privacyHref: '/foton-metro-clark-data-privacy-notice',
     categories: ['Light Duty Trucks', 'Vans', 'SUVs', 'Pick up'],
     // add slug: 'est-m-cargo' to a model once its detail page and data file exist
     models: [

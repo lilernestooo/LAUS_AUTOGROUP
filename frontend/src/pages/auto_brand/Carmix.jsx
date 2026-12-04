@@ -25,7 +25,8 @@ const carmix = {
     { label: 'Trunk Line:', numbers: ['+63 45 861 4775', '+63 45 961 7746'] },
     { label: 'Ext Lines-Fax:', numbers: ['+63 45 963 9622', '+63 45 961 3937'] },
   ],
-    inquireHref: '/contact-us?brand=MIX&name=Carmix', 
+    //inquireHref: '/contact-us?brand=MIX&name=Carmix', 
+    inquireHref: '/carmix-contact-us',
   privacyHref: 'https://carmixlausgroup.com.ph/data-privacy-notice/', 
   facebook: {
     name: 'Carmix Pampanga',

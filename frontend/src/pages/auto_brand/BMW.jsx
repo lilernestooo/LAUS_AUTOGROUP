@@ -47,7 +47,8 @@ const brands = {
     phoneLabel: 'Sales: +63 918 854 2431',
     phoneHref: 'tel:+639188542431',
     email: 'customercare@premiercarsbmw.com.ph',
-    inquireHref: '/contact-us?brand=BMW&name=Premier%20Cars%20BMW',
+    //inquireHref: '/contact-us?brand=BMW&name=Premier%20Cars%20BMW',
+    inquireHref: '/bmw-contact-us',
     facebook: {
       name: 'Premier Cars BMW',
       followers: '7,539',
@@ -55,7 +56,7 @@ const brands = {
       height: 360,
     },
     website: { label: 'bethefirst.bmw.com.ph', href: 'https://bethefirst.bmw.com.ph' },
-    privacyHref: '/data-privacy', 
+    privacyHref: '/bmw-pampanga-data-privacy-notice', 
     categories: [
       'Sedan',
       'Hatch',

@@ -18,8 +18,9 @@ const brand = {
     name: 'MINI',
     logo: 'mini-logo-lag.png',
     website: { label: 'MINI Philippines Official Website', href: 'https://www.mini.com.ph' }, // check the link
-    inquireHref: '/contact-us?brand=MINI&name=MINI',
-    privacyHref: '#', // replace with the real Data Privacy Notice link
+    //inquireHref: '/contact-us?brand=MINI&name=MINI',
+    inquireHref: '/mini-contact-us',
+    privacyHref: '/mini-pampanga-data-privacy-notice', 
     categories: ['3-Door', '5-Door', 'Convertible', 'Clubman', 'Countryman'],
     // add slug: 'mini-3-door' to a model once its detail page and data file exist
     // (the thumbnail file names are placeholders: replace them with the real names in src/assets/mini/)

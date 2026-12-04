@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import DOMPurify from 'dompurify';
 import Reveal from '../components/Reveal';
 import useAutoRefresh from '../hooks/useAutoRefresh';
-import { CATEGORIES, addComment, fetchComments, fetchGallery, fetchPost, fetchPosts } from '../api/newsApi';
+import { CATEGORIES, addComment, fetchComments, fetchGallery, fetchPost, fetchPostBySlug, fetchPosts } from '../api/newsApi';
 
 const PAGE_SIZE = 5;
 
@@ -443,20 +443,24 @@ function CommentSection({ postId }) {
     );
 }
 
-export default function NewsPage() {
+export default function NewsPage({ notFound }) {
+    const { slug } = useParams(); // /unwrap-the-magic... (clean address)
+    const navigate = useNavigate();
+
     const [category, setCategory] = useState('');
     const [posts, setPosts] = useState([]);
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
-    const [detail, setDetail] = useState(null); // { post, gallery, loading, error }
+    const [detail, setDetail] = useState(null); // { post, gallery, loading, error, status }
     const reqId = useRef(0);
     const [zoom, setZoom] = useState(null); // index of the photo open in the viewer, null = closed
 
-    // the open post lives in the address bar: /news?post=12 (so the Back button and Home links work)
-    const [params, setParams] = useSearchParams();
+    // the open post lives in the address bar: /the-post-slug (old links /news?post=12 still work)
+    const [params] = useSearchParams();
     const postId = params.get('post');
+    const key = slug || postId;
 
     const load = useCallback(async (p, cat, append) => {
         const id = ++reqId.current;
@@ -477,25 +481,38 @@ export default function NewsPage() {
 
     useEffect(() => { load(1, category, false); }, [category, load]);
 
-    // load the single post whenever ?post= changes
+    // load the single post whenever the address changes (slug, or the old ?post=)
     useEffect(() => {
-        if (!postId) {
+        if (!key) {
             setDetail(null);
             return;
         }
         let alive = true;
-        setDetail({ post: {}, gallery: [], loading: true, error: '' });
+        setDetail({ post: {}, gallery: [], loading: true, error: '', status: 0 });
         window.scrollTo({ top: 0 });
-        Promise.all([fetchPost(postId), fetchGallery(postId)])
-            .then(([d, g]) => alive && setDetail({ post: d.data, gallery: g.data, loading: false, error: '' }))
-            .catch((e) => alive && setDetail({ post: {}, gallery: [], loading: false, error: e.message }));
+
+        (slug ? fetchPostBySlug(slug) : fetchPost(postId))
+            .then(async (d) => {
+                const g = await fetchGallery(d.data.post_id);
+                if (!alive) return;
+                setDetail({ post: d.data, gallery: g.data, loading: false, error: '', status: 200 });
+                // an old /news?post=51 link moves to the clean address
+                if (!slug && d.data.post_name) navigate(`/${d.data.post_name}`, { replace: true });
+            })
+            .catch((e) => alive && setDetail({ post: {}, gallery: [], loading: false, error: e.message, status: e.status || 0 }));
+
         return () => {
             alive = false;
         };
-    }, [postId]);
+    }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
 
-    const openPost = (p) => setParams({ post: p.post_id });
-    const closePost = () => setParams({});
+    // browser tab title = the post title
+    useEffect(() => {
+        if (detail?.post?.post_title) document.title = `${detail.post.post_title} | LausAutoGroup`;
+    }, [detail?.post?.post_title]); // eslint-disable-line react-hooks/exhaustive-deps
+
+    const openPost = (p) => navigate(p.post_name ? `/${p.post_name}` : `/news?post=${p.post_id}`);
+    const closePost = () => navigate('/news');
 
     // quiet refresh: no "Loading…", keeps the posts already loaded with "Load more"
     const refreshList = () => {
@@ -509,11 +526,20 @@ export default function NewsPage() {
     };
 
     const refreshDetail = () =>
-        Promise.all([fetchPost(postId), fetchGallery(postId)])
+        detail?.post?.post_id &&
+        Promise.all([fetchPost(detail.post.post_id), fetchGallery(detail.post.post_id)])
             .then(([d, g]) => setDetail((cur) => (cur && !cur.loading ? { ...cur, post: d.data, gallery: g.data } : cur)))
             .catch(() => { /* try again next time */ });
 
-    useAutoRefresh(() => (postId ? refreshDetail() : refreshList()));
+    useAutoRefresh(() => (key ? refreshDetail() : refreshList()));
+
+    // an address that is not a post: show the 404 page
+    if (slug && detail && !detail.loading && detail.status === 404) return notFound || null;
+
+    // the address points to a post but it has not started loading yet: don't flash the list
+    if (key && !detail) {
+        return <div className="mx-auto max-w-[1200px] px-5 py-16 text-[#444]">Loading…</div>;
+    }
 
     /* ---------- Single post view ---------- */
     if (detail) {
@@ -542,7 +568,7 @@ export default function NewsPage() {
 
                 {post.post_title && (
                     // key: the reveal effects replay when you open a different post
-                    <div key={postId}>
+                    <div key={key}>
                         <Reveal direction="down">
                             <header className="mb-6 border-b border-neutral-200 pb-5">
                                 {/* category and date on one line */}

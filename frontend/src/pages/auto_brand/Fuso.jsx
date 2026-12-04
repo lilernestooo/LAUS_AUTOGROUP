@@ -18,8 +18,9 @@ const brand = {
     name: 'FUSO',
     logo: 'fuso.png', // src/assets/fuso/fuso.png
     website: { label: 'www.mitsubishicarworld.com.ph/', href: 'https://www.mitsubishicarworld.com.ph/' },
-    inquireHref: '/contact-us?brand=FUSO&name=Carworld%20Fuso',
-    privacyHref: 'https://mitsubishicarworld.com.ph/', 
+    //inquireHref: '/contact-us?brand=FUSO&name=Carworld%20Fuso',
+    inquireHref: '/fuso-contact-us',
+    privacyHref: 'https://mitsubishicarworld.com.ph/data-privacy-notice', 
     categories: ['Heavy Duty', 'Medium Duty', 'Light Duty', 'Light Duty Bus'],
     // add slug: 'fj-2528c' to a model once its detail page and data file exist
     models: [

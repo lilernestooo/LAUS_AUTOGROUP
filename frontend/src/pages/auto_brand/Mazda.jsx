@@ -18,8 +18,9 @@ const brand = {
     name: 'Mazda',
     logo: 'mazda.png',
     website: { label: 'www.lausmazdagroup.com.ph', href: 'https://www.lausmazdagroup.com.ph' },
-    inquireHref: '/contact-us?brand=MZD&name=Mazda',
-    privacyHref: '#', // replace with the real Data Privacy Notice link
+    //inquireHref: '/contact-us?brand=MZD&name=Mazda',
+    inquireHref: '/mazda-contact-us',
+    privacyHref: 'https://www.lausmazdagroup.com.ph/data-privacy-notice/', 
     categories: ['Sedan', 'Hatch', 'SUV', 'Convertible', 'Dual Cab'],
     // add slug: 'mazda-3' to a model once its detail page and data file exist
     // (the thumbnail file names are placeholders: replace them with the real names in src/assets/mazda/)

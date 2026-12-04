@@ -17,8 +17,9 @@ const brand = {
     name: 'Hyundai',
     logo: 'hyundai.png',
     website: { label: 'www.hyundai.ph', href: 'https://www.hyundai.ph' },
-    inquireHref: '/contact-us?brand=HYN&name=Hyundai%20Cars',
-    privacyHref: '#', // replace with the real Data Privacy Notice link
+    //inquireHref: '/contact-us?brand=HYN&name=Hyundai%20Cars',
+    inquireHref: '/hyundai-contact-us',
+    privacyHref: '/hyundai-baliwag-data-privacy-notice', 
     // add slug: 'h100' to a model once its detail page and data file exist
     models: [
         { name: 'H100', slug: 'h100', image: 'Hyundai_H100_Thumbnail.jpg' },

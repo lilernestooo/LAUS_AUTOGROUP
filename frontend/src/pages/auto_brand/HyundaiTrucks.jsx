@@ -18,8 +18,9 @@ const brand = {
     name: 'Hyundai',
     logo: 'hyundai.png',
     website: { label: 'www.hyundai.ph', href: 'https://www.hyundai.ph' },
-    inquireHref: '/contact-us?brand=HYNT&name=Hyundai%20Trucks%20%26%20Buses',
-    privacyHref: '#', // replace with the real Data Privacy Notice link
+    //inquireHref: '/contact-us?brand=HYNT&name=Hyundai%20Trucks%20%26%20Buses',
+    inquireHref: '/hyundai-trucks-contact-us',
+    privacyHref: '/hyundai-clark-trucks-buses-data-privacy-notice', 
     // add slug: 'h350' to a model once its detail page and data file exist
     models: [
         { name: 'H350', image: 'HTB_H350_Thumbnail.jpg' },
