@@ -74,6 +74,64 @@ function ScrollToTop() {
   return null
 }
 
+/* ---------- BROWSER TAB TITLES ---------- */
+const SITE = 'LausAutoGroup'
+
+// main pages
+const TITLES = {
+  '/': 'LausAutoGroup | A Passion for Cars and Customer Care',
+  '/about': 'About Us',
+  '/awards': 'Awards & Recognitions',
+  '/auto-partners': 'Auto Partners',
+  '/news': 'Latest News and Events',
+  '/special-offers': 'Special Offers',
+  '/contact-us': 'Contact Us',
+  '/find-a-dealer': 'Find a Dealer',
+  '/find-dealer-location': 'Find a Dealer',
+  '/data-privacy': 'Data Privacy Notice',
+  '/chev-privacy': 'Chevrolet Data Privacy Notice',
+  '/chery-privacy': 'Chery Data Privacy Notice',
+  '/foton-privacy': 'Foton Data Privacy Notice',
+  '/admin': 'News Admin',
+}
+
+// brand names that are not plain "First-letter-capital" words
+const BRAND_NAMES = {
+  bmw: 'BMW',
+  mini: 'MINI',
+  fuso: 'FUSO',
+  carmix: 'Carmix',
+  'hyundai-passenger-cars': 'Hyundai Passenger Cars',
+  'hyundai-trucks-and-buses': 'Hyundai Trucks and Buses',
+}
+
+// "wrangler-sport-2-door" -> "Wrangler Sport 2 Door"
+const words = (slug) =>
+  decodeURIComponent(slug)
+    .split('-')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ')
+
+function PageTitle() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const path = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname
+    let title = TITLES[path]
+
+    if (!title && path.startsWith('/brands/')) {
+      const [brandSlug, modelSlug] = path.split('/').slice(2)
+      const brand = BRAND_NAMES[brandSlug] || words(brandSlug)
+      // /brands/suzuki -> "Suzuki"   /brands/suzuki/swift -> "Swift | Suzuki"
+      title = modelSlug ? `${words(modelSlug)} | ${brand}` : brand
+    }
+
+    document.title = !title ? SITE : title.includes(SITE) ? title : `${title} | ${SITE}`
+  }, [pathname])
+
+  return null
+}
+
 export default function App() {
   const [progress, setProgress] = useState(0)
 
@@ -91,6 +149,7 @@ export default function App() {
     <>
       <PageLoader />
       <ScrollToTop />
+      <PageTitle />
 
       {/* scroll progress bar */}
       <div
