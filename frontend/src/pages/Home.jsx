@@ -417,6 +417,7 @@ function Brands() {
 
 const titleStyle = 'font-semibold tracking-tight text-[#111]'
 const plain = (s) => (s || '').replace(/<[^>]*>/g, '')
+const postLink = (n) => (n.post_name ? `/${n.post_name}` : `/news?post=${n.post_id}`)
 const shorten = (s, n = 115) => {
   const t = plain(s).replace(/\s*\[…\]\s*$/, '').trim()
   return t.length > n ? `${t.slice(0, n).trimEnd()} […]` : t

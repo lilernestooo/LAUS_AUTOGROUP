@@ -17,8 +17,9 @@ const getJeepImg = (name) => (name ? jeepByFile[name.toLowerCase()] : undefined)
 const brand = {
     name: 'Jeep',
     logo: 'jeep.png',
-    inquireHref: '/contact-us?brand=JEEP&name=Jeep',
-    privacyHref: '#',
+    //inquireHref: '/contact-us?brand=JEEP&name=Jeep',
+    inquireHref: '/jeep-contact-us',
+    privacyHref: '/jeep-clark-data-privacy-notice',
     categories: ['Wrangler', 'Renegade', 'Dodge', 'RAM'],
     // add slug: 'wrangler-rubicon-2-door' to a model once its detail page and data file exist
     models: [

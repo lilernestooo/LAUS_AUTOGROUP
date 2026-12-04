@@ -18,8 +18,9 @@ const brand = {
     name: 'Volkswagen',
     logo: 'a1-1-volks.png',
     website: { label: 'www.volkswagen.com.ph', href: 'https://www.volkswagen.com.ph' },
-    inquireHref: '/contact-us?brand=VLKS&name=Volkswagen',
-    privacyHref: '#', // replace with the real Data Privacy Notice link
+    //inquireHref: '/contact-us?brand=VLKS&name=Volkswagen',
+    inquireHref: '/volkswagen-contact-us',
+    privacyHref: '/volkswagen-pampanga-data-privacy-notice',
     categories: ['Sedan', 'Van', 'SUV', 'MPV'],
     // add slug: 'lavida' to a model once its detail page and data file exist
     // (the thumbnail file names are placeholders: replace them with the real names in src/assets/volkswagen/)

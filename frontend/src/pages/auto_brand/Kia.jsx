@@ -18,8 +18,9 @@ const brand = {
     name: 'Kia',
     logo: 'kia.png',
     website: { label: 'www.kiaphvirtualshowroom.com', href: 'https://www.kiaphvirtualshowroom.com' },
-    inquireHref: '/contact-us?brand=KIA&name=Kia',
-    privacyHref: '#', // replace with the real Data Privacy Notice link
+    //inquireHref: '/contact-us?brand=KIA&name=Kia',
+    inquireHref: '/kia-contact-us',
+    privacyHref: '/kia-pampanga-data-privacy-notice', 
     categories: ['Sedan', 'Compact SUV', 'Multi-Purpose Vehicle', 'Mini Van'],
     // add slug: 'sonet' to a model once its detail page and data file exist
     // (the thumbnail file names are placeholders: replace them with the real names in src/assets/kia/)

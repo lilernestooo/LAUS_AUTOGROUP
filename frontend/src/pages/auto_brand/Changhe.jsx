@@ -21,7 +21,8 @@ const getImg = (name) => name && byFile[name.toLowerCase()]
 const changhe = {
   name: 'Changhe',
   logo: 'changhe.png', // wide logo in the banner box
-  inquireHref: '/contact-us?brand=CGH&name=Changhe',
+  //inquireHref: '/contact-us?brand=CGH&name=Changhe',
+  inquireHref: '/changhe-contact-us',
   privacyHref: '#', // replace with the real Data Privacy Notice link
   categories: ['SUV', 'Cabin'],
   models: [

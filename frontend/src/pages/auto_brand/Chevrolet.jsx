@@ -34,8 +34,9 @@ const brand = {
   name: 'Chevrolet',
   logo: 'chevrolet.png', // from assets/banners/, falls back to assets/brand/chevrolet.png
   website: { label: 'chevrolet.com.ph', href: 'https://www.chevrolet.com.ph' },
-  inquireHref: '/contact-us?brand=CHV&name=Chevrolet%20Automobile',
-  privacyHref: '/chev-privacy', 
+  //inquireHref: '/contact-us?brand=CHV&name=Chevrolet%20Automobile',
+  inquireHref: '/chevrolet-contact-us',
+  privacyHref: '/chevrolet-pampanga-data-privacy-notice', 
   categories: ['Suvs and Trucks'],
   // add slug: 'tracker' to a model once its detail page and data file exist
   models: [

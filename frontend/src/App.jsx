@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, useLocation, useParams, Link } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
 import PageLoader from './components/PageLoader'
+import Reveal from './components/Reveal'
 import Home from './pages/Home'
 import AboutUs from './pages/AboutUs'
 import Awards from './pages/Awards'
@@ -50,10 +51,18 @@ import NewsPage from './pages/NewsPage'
 import AdminPage from './pages/AdminPage'
 import SpecialOffers from './pages/SpecialOffers'
 import ContactUs from './pages/ContactUs'
-import DataPrivacy from './pages/DataPrivacy'
-import ChevPrivacy from './pages/ChevPrivacy'
-import CheryPrivacy from './pages/CheryPrivacy'
-import FotonPrivacy from './pages/FotonPrivacy'
+import BMWPrivacy from './pages/bmw-pampanga-data-privacy-notice'
+import ChevPrivacy from './pages/chevrolet-pampanga-data-privacy-notice'
+import CheryPrivacy from './pages/geely-pampanga-data-privacy-notice'
+import FotonPrivacy from './pages/foton-metro-clark-data-privacy-notice'
+import HyundaiPrivacy from './pages/hyundai-baliwag-data-privacy-notice'
+import HyundaiTrucksPrivacy from './pages/hyundai-clark-trucks-buses-data-privacy-notice'
+import JeepPrivacy from './pages/jeep-clark-data-privacy-notice'
+import KiaPrivacy from './pages/kia-pampanga-data-privacy-notice'
+import MiniPrivacy from './pages/mini-pampanga-data-privacy-notice'
+import PeugeotPrivacy from './pages/peugeot-data-privacy-notice'
+import SuzukiPrivacy from './pages/suzuki-auto-san-fernando-data-privacy-notice'
+import VolkswagenPrivacy from './pages/volkswagen-pampanga-data-privacy-notice'
 import FindDealer from './pages/FindDealer'
 
 // Jumps to the top on page change, or to the section if the link has a #hash
@@ -105,7 +114,6 @@ const BRAND_NAMES = {
   'hyundai-trucks-and-buses': 'Hyundai Trucks and Buses',
 }
 
-// "wrangler-sport-2-door" -> "Wrangler Sport 2 Door"
 const words = (slug) =>
   decodeURIComponent(slug)
     .split('-')
@@ -113,23 +121,138 @@ const words = (slug) =>
     .join(' ')
 
 function PageTitle() {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
 
   useEffect(() => {
     const path = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname
     let title = TITLES[path]
 
+    const contact = CONTACTS.find((c) => `/${c.path}` === path)
+    if (contact) title = `Contact ${contact.label}`
+
+    if (path === '/contact-us') {
+      const name = new URLSearchParams(search).get('name')
+      if (name && name !== 'Us') title = `Contact ${name.replace(/[^\w &.\-]/g, '').slice(0, 60)}`
+    }
+
     if (!title && path.startsWith('/brands/')) {
       const [brandSlug, modelSlug] = path.split('/').slice(2)
       const brand = BRAND_NAMES[brandSlug] || words(brandSlug)
-      // /brands/suzuki -> "Suzuki"   /brands/suzuki/swift -> "Swift | Suzuki"
       title = modelSlug ? `${words(modelSlug)} | ${brand}` : brand
     }
 
     document.title = !title ? SITE : title.includes(SITE) ? title : `${title} | ${SITE}`
-  }, [pathname])
+  }, [pathname, search])
 
   return null
+}
+
+/* ---------- CLEAN CONTACT ADDRESSES: /bmw-contact-us ---------- */
+const CONTACTS = [
+  { path: 'bmw-contact-us', code: 'BMW', label: 'Premier Cars BMW' },
+  { path: 'carmix-contact-us', code: 'MIX', label: 'Carmix' },
+  { path: 'changhe-contact-us', code: 'CGH', label: 'Changhe' },
+  { path: 'hyundai-contact-us', code: 'HYN', label: 'Hyundai Cars' },
+  { path: 'hyundai-trucks-contact-us', code: 'HYNT', label: 'Hyundai Trucks and Buses' },
+  { path: 'chevrolet-contact-us', code: 'CHV', label: 'Chevrolet' },
+  { path: 'chery-contact-us', code: 'CHRY', label: 'Chery' },
+  { path: 'ford-contact-us', code: 'FRD', label: 'Ford' },
+  { path: 'foton-contact-us', code: 'FTN', label: 'Foton' },
+  { path: 'fuso-contact-us', code: 'FUSO', label: 'Fuso' },
+  { path: 'geely-contact-us', code: 'GLY', label: 'Geely' },
+  { path: 'haima-contact-us', code: 'HMA', label: 'Haima' },
+  { path: 'jeep-contact-us', code: 'JEEP', label: 'Jeep' },
+  { path: 'kia-contact-us', code: 'KIA', label: 'Kia' },
+  { path: 'mazda-contact-us', code: 'MZD', label: 'Mazda' },
+  { path: 'mini-contact-us', code: 'MINI', label: 'MINI' },
+  { path: 'mitsubishi-contact-us', code: 'MITS', label: 'Mitsubishi Carworld' },
+  { path: 'peugeot-contact-us', code: 'PGT', label: 'Peugeot' },
+  { path: 'suzuki-contact-us', code: 'SUZ', label: 'Suzuki' },
+  { path: 'volkswagen-contact-us', code: 'VLKS', label: 'Volkswagen' },
+]
+
+/* ---------- 404 PAGE ---------- */
+function NotFound() {
+  const { pathname } = useLocation()
+
+  // runs after PageTitle's effect, so this title wins
+  useEffect(() => {
+    document.title = `Page Not Found | ${SITE}`
+  }, [pathname])
+
+  const quick = [
+    { label: 'Home', to: '/' },
+    { label: 'Special Offers', to: '/special-offers' },
+    { label: 'Latest News', to: '/news' },
+    { label: 'Auto Partners', to: '/auto-partners' },
+    { label: 'Contact Us', to: '/contact-us' },
+  ]
+
+  return (
+    <main className="overflow-x-clip">
+      <section className="relative bg-[#fcfcfc] py-20 md:py-32">
+        <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-lag-red/5 blur-3xl" />
+        <div className="pointer-events-none absolute top-1/2 -left-24 h-72 w-72 rounded-full bg-lag-dark/5 blur-3xl" />
+
+        <div className="relative mx-auto max-w-3xl px-6 text-center">
+          <Reveal direction="zoom">
+            <p className="text-[110px] leading-none font-bold tracking-tighter text-[#111] md:text-[180px]">
+              4<span className="text-lag-red">0</span>4
+            </p>
+          </Reveal>
+
+          <Reveal direction="up" delay={100}>
+            <h1 className="mt-4 text-2xl font-semibold tracking-tight text-[#111] md:text-4xl">
+              Oops! This road leads nowhere.
+            </h1>
+            <div className="mx-auto mt-4 h-1 w-16 rounded bg-lag-red" />
+            <p className="mx-auto mt-5 max-w-xl text-[15px] leading-7 text-[#666]">
+              The page you are looking for doesn’t exist, was moved, or the address was typed incorrectly.
+            </p>
+            <p className="mx-auto mt-2 max-w-full text-sm break-all text-[#999]">{pathname}</p>
+          </Reveal>
+
+          <Reveal direction="up" delay={200}>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                to="/"
+                className="group relative inline-flex items-center gap-2 overflow-hidden border-2 border-lag-red bg-white px-8 py-3 text-sm font-bold tracking-wide text-lag-red uppercase transition-colors duration-500 hover:text-white"
+              >
+                <span className="absolute inset-0 -translate-x-full bg-lag-red transition-transform duration-500 ease-out group-hover:translate-x-0" />
+                <span className="relative">Back to Home</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => window.history.back()}
+                className="cursor-pointer border-2 border-[#222] bg-white px-8 py-3 text-sm font-bold tracking-wide text-[#222] uppercase transition-colors duration-300 hover:bg-[#222] hover:text-white"
+              >
+                Go Back
+              </button>
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+              {quick.map((q) => (
+                <Link key={q.to} to={q.to} className="text-[#666] underline-offset-4 transition-colors hover:text-lag-red hover:underline">
+                  {q.label}
+                </Link>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+// BMW needs the :slug parameter. Any slug other than "bmw" shows the 404 page.
+function BrandRoute() {
+  const { slug } = useParams()
+  return slug === 'bmw' ? <Brand /> : <NotFound />
+}
+
+function BrandModelRoute() {
+  const { slug } = useParams()
+  return slug === 'bmw' ? <BMWModel /> : <NotFound />
 }
 
 export default function App() {
@@ -168,10 +291,21 @@ export default function App() {
         <Route path="/special-offers" element={<SpecialOffers />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/contact-us" element={<ContactUs />} />
-        <Route path="/data-privacy" element={<DataPrivacy />} />
-        <Route path="/chev-privacy" element={<ChevPrivacy />} />
-        <Route path="/chery-privacy" element={<CheryPrivacy />} />
-        <Route path="/foton-privacy" element={<FotonPrivacy />} />
+        {CONTACTS.map((c) => (
+          <Route key={c.path} path={`/${c.path}`} element={<ContactUs code={c.code} label={c.label} />} />
+        ))}
+        <Route path="/bmw-pampanga-data-privacy-notice" element={<BMWPrivacy />} />
+        <Route path="/chevrolet-pampanga-data-privacy-notice" element={<ChevPrivacy />} />
+        <Route path="/geely-pampanga-data-privacy-notice" element={<CheryPrivacy />} />
+        <Route path="/foton-metro-clark-data-privacy-notice" element={<FotonPrivacy />} />
+        <Route path="/hyundai-baliwag-data-privacy-notice" element={<HyundaiPrivacy />} />
+        <Route path="/hyundai-clark-trucks-buses-data-privacy-notice" element={<HyundaiTrucksPrivacy />} />
+        <Route path="/jeep-clark-data-privacy-notice" element={<JeepPrivacy />} />
+        <Route path="/kia-pampanga-data-privacy-notice" element={<KiaPrivacy />} />
+        <Route path="/mini-pampanga-data-privacy-notice" element={<MiniPrivacy />} />
+        <Route path="/peugeot-data-privacy-notice" element={<PeugeotPrivacy />} />
+        <Route path="/suzuki-auto-san-fernando-data-privacy-notice" element={<SuzukiPrivacy />} />
+        <Route path="/volkswagen-pampanga-data-privacy-notice" element={<VolkswagenPrivacy />} />
         <Route path="/find-a-dealer" element={<FindDealer />} />
         <Route path="/find-dealer-location" element={<FindDealer />} />
 
@@ -213,9 +347,14 @@ export default function App() {
         <Route path="/brands/volkswagen" element={<Volkswagen />} />
         <Route path="/brands/volkswagen/:model" element={<VolkswagenModel />} />
 
-        {/* BMW and any other brand without its own route */}
-        <Route path="/brands/:slug" element={<Brand />} />
-        <Route path="/brands/:slug/:model" element={<BMWModel />} />
+        <Route path="/brands/:slug" element={<BrandRoute />} />
+        <Route path="/brands/:slug/:model" element={<BrandModelRoute />} />
+
+        {/* a post at the site root, like the old site: /unwrap-the-magic-of-driving... */}
+        <Route path="/:slug" element={<NewsPage notFound={<NotFound />} />} />
+
+        {/* anything else that doesn't match a page */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       <Footer />

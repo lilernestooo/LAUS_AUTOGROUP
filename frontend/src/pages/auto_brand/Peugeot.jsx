@@ -18,8 +18,9 @@ const brand = {
     name: 'Peugeot',
     logo: 'a.new-peugeot.png',
     website: { label: 'www.peugeot.ph', href: 'https://www.peugeot.ph' },
-    inquireHref: '/contact-us?brand=PGT&name=Peugeot',
-    privacyHref: '#', // replace with the real Data Privacy Notice link
+    //inquireHref: '/contact-us?brand=PGT&name=Peugeot',
+    inquireHref: '/peugeot-contact-us',
+    privacyHref: '/peugeot-data-privacy-notice', 
     categories: ['SUV', 'TRAVELLER'],
     // add slug: 'peugeot-3008' to a model once its detail page and data file exist
     // (the thumbnail file names are placeholders: replace them with the real names in src/assets/peugeot/)

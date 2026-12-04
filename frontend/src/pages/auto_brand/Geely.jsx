@@ -17,8 +17,9 @@ const getGeelyImg = (name) => (name ? geelyByFile[name.toLowerCase()] : undefine
 const brand = {
     name: 'Geely',
     logo: 'Geely-web.png',
-    inquireHref: '/contact-us?brand=GLY&name=Geely',
-    privacyHref: '/chery-privacy', 
+    //inquireHref: '/contact-us?brand=GLY&name=Geely',
+    inquireHref: '/geely-contact-us',
+    privacyHref: '/geely-pampanga-data-privacy-notice', 
     categories: ['Sedan', 'Crossover', 'SUV'],
     // add slug: 'coolray' to a model once its detail page and data file exist
     models: [

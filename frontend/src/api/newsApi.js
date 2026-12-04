@@ -58,6 +58,7 @@ async function request(file, { method = 'GET', params, body, auth = false } = {}
 /* ---------- Public ---------- */
 export const fetchPosts = (params, auth = false) => request('get_posting.php', { params, auth });
 export const fetchPost = (post_id, auth = false) => request('get_posting.php', { params: { post_id }, auth });
+export const fetchPostBySlug = (post_name, auth = false) => request('get_posting.php', { params: { post_name }, auth });
 export const fetchGallery = (post_id, auth = false) => request('get_gallery.php', { params: { post_id }, auth });
 
 /* ---------- Comments ---------- */

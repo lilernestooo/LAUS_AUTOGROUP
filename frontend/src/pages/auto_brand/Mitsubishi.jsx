@@ -18,8 +18,9 @@ const brand = {
     name: 'Mitsubishi',
     logo: 'mitsubishi.png',
     website: { label: 'www.mitsubishicarworld.com.ph/', href: 'https://www.mitsubishicarworld.com.ph/' },
-    inquireHref: '/contact-us?brand=MITS&name=Mitsubishi%20Carworld',
-    privacyHref: '#', // replace with the real Data Privacy Notice link
+    //inquireHref: '/contact-us?brand=MITS&name=Mitsubishi%20Carworld',
+    inquireHref: '/mitsubishi-contact-us',
+    privacyHref: 'https://mitsubishicarworld.com.ph/data-privacy-notice',
     categories: ['Sedan', 'SUV', 'Commercial'],
     // add slug: 'mirage-g4' to a model once its detail page and data file exist
     // (the thumbnail file names are placeholders: replace them with the real names in src/assets/carworld/)

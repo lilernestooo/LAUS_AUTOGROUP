@@ -7,10 +7,10 @@ const BASE = 'https://crm.lausgroup.com.ph/ContactUs/contactForm_LAG.php'
 // only letters, numbers, spaces and a few symbols are allowed in the address
 const safe = (s, fallback) => (s || fallback).replace(/[^\w &.\-]/g, '').slice(0, 60) || fallback
 
-export default function ContactUs() {
+export default function ContactUs({ code, label }) {
   const [params] = useSearchParams()
-  const brand = safe(params.get('brand'), 'allbrands')
-  const name = safe(params.get('name'), 'Us')
+  const brand = safe(code || params.get('brand'), 'allbrands')
+  const name = safe(label || params.get('name'), 'Us')
 
   // brand=BMW:Contact Premier Cars BMW:lausautogroup.com (colons stay as they are, spaces become %20)
   const src = `${BASE}?brand=${encodeURIComponent(brand)}:Contact%20${encodeURIComponent(name)}:lausautogroup.com`
