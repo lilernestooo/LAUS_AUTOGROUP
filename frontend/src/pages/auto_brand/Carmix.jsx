@@ -103,6 +103,8 @@ export default function Carmix() {
               <p className="mt-10 text-[15px]">
                 <a
                   href={carmix.privacyHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-lag-red underline-offset-4 hover:underline"
                 >
                   Data Privacy Notice

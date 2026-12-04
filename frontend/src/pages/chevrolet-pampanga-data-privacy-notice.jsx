@@ -316,17 +316,17 @@ export default function ChevPrivacy() {
 
   return (
     <main className="bg-neutral-50">
-      {/* hero */}
-      <section className="relative overflow-hidden bg-lag-dark text-white">
-        <div aria-hidden className="absolute inset-y-0 left-0 w-2 bg-lag-red" />
-        <div className="mx-auto w-[92%] max-w-[1180px] py-14 md:py-20">
-          <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-lag-red uppercase">
-            Republic Act No. 10173
+      <section className="bg-black px-6 py-16 text-center text-white md:py-20">
+        <div className="mx-auto max-w-2xl">
+          <p className="flex items-center justify-center gap-3 text-[11px] font-bold tracking-[0.3em] text-lag-red uppercase md:text-xs">
+            <span aria-hidden className="h-px w-8 bg-lag-red" />
+            Your Privacy Matters
+            <span aria-hidden className="h-px w-8 bg-lag-red" />
           </p>
-          <h1 className="text-3xl font-bold tracking-wide uppercase md:text-5xl">Data Privacy Notice</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-neutral-300 md:text-base">
-            {COMPANY_SHORT}, a member of the Laus Group of Companies, cares about the privacy and security of your
-            personal data.
+          <h1 className="mt-4 text-3xl font-bold tracking-wide uppercase md:text-4xl">Data Privacy Notice</h1>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-neutral-400 md:text-[15px]">
+            How NORTH LUZON AUTOCITY, INC. collects, uses, and protects your personal data in accordance with the Data
+            Privacy Act of 2012.
           </p>
         </div>
       </section>

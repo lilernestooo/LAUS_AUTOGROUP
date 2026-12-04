@@ -258,12 +258,14 @@ function BrandPage({ brand, slug }) {
                   change without prior notice.
                 </p>
                 <p>
-                  <a
-                    href={brand.privacyHref}
+                  <Link
+                    to={brand.privacyHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-lag-red underline-offset-4 hover:underline"
                   >
                     Data Privacy Notice
-                  </a>
+                  </Link>
                 </p>
               </div>
             </Reveal>
