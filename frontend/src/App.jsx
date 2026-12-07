@@ -256,6 +256,8 @@ function BrandModelRoute() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+  const isAdmin = pathname.startsWith('/admin')
   const [progress, setProgress] = useState(0)
 
   useEffect(() => {
@@ -275,12 +277,14 @@ export default function App() {
       <PageTitle />
 
       {/* scroll progress bar */}
-      <div
-        className="fixed top-0 left-0 z-[60] h-[3px] bg-lag-red"
-        style={{ width: `${progress}%` }}
-      />
+      {!isAdmin && (
+        <div
+          className="fixed top-0 left-0 z-[60] h-[3px] bg-lag-red"
+          style={{ width: `${progress}%` }}
+        />
+      )}
 
-      <Navbar />
+      {!isAdmin && <Navbar />}
 
       <Routes>
         <Route path="/" element={<Home />} />
@@ -357,8 +361,8 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
 
-      <Footer />
-      <BackToTop />
+      {!isAdmin && <Footer />}
+      {!isAdmin && <BackToTop />}
     </>
   )
 }
