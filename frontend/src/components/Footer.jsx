@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import SearchBox from './SearchBox'
 
 /* Same routes as the navbar. A link without "to" is a placeholder until its page exists. */
 const dealers = [
@@ -34,11 +35,7 @@ export default function Footer() {
       <div className="mx-auto grid w-[92%] max-w-[1180px] gap-6 py-10 md:grid-cols-2">
         <div>
           <h3 className="mb-4 text-xl">Search for:</h3>
-          <input
-            type="text"
-            placeholder="Enter your search"
-            className="w-full bg-white p-3 text-sm text-black outline-none"
-          />
+          <SearchBox dark />
         </div>
 
         <div>

@@ -423,15 +423,14 @@ function DealerCard({ dealer }) {
 
   return (
     <article className="group flex h-full flex-col overflow-hidden border border-neutral-200 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.25)]">
-      {/* red line that grows on hover */}
       <span className="block h-1 origin-left scale-x-0 bg-lag-red transition-transform duration-500 group-hover:scale-x-100" />
 
       <div className="flex flex-1 flex-col p-5 md:p-6">
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <span className="bg-lag-red px-2.5 py-1 text-[10px] font-bold tracking-[0.15em] text-white uppercase">
+          <span className="rounded-full bg-lag-red px-3 py-1 text-[10px] font-bold tracking-[0.15em] text-white uppercase">
             {dealer.brand}
           </span>
-          <span className="bg-neutral-100 px-2.5 py-1 text-[10px] font-semibold tracking-[0.15em] text-neutral-500 uppercase">
+          <span className="rounded-full bg-neutral-100 px-3 py-1 text-[10px] font-semibold tracking-[0.15em] text-neutral-500 uppercase">
             {dealer.region}
           </span>
         </div>
@@ -506,9 +505,8 @@ function DealerCard({ dealer }) {
   )
 }
 
-/* ---------- THE PAGE ---------- */
 export default function FindDealer() {
-  const [mode, setMode] = useState('location') // location | brand
+  const [mode, setMode] = useState('location') 
   const [active, setActive] = useState(ALL)
   const [q, setQ] = useState('')
 
@@ -547,20 +545,9 @@ export default function FindDealer() {
             <div className="border-b border-neutral-900 pb-4">
               <h1 className="text-3xl font-bold tracking-tight text-[#111] md:text-4xl">
                 FIND A DEALER<span className="font-normal">:</span>{' '}
-                {['location', 'brand'].map((m, i) => (
-                  <span key={m}>
-                    {i > 0 && <span className="px-2 font-normal text-neutral-800">|</span>}
-                    <button
-                      type="button"
-                      onClick={() => switchMode(m)}
-                      aria-pressed={mode === m}
-                      className={`relative cursor-pointer font-normal uppercase transition-colors duration-300 ${mode === m ? 'text-lag-red' : 'text-neutral-400 hover:text-lag-red'}`}
-                    >
-                      {m}
-                      <span className={`absolute -bottom-1 left-0 h-[3px] w-full origin-left bg-lag-red transition-transform duration-500 ${mode === m ? 'scale-x-100' : 'scale-x-0'}`} />
-                    </button>
-                  </span>
-                ))}
+                <span className="font-normal text-lag-red uppercase">Location</span>
+                <span className="px-2 font-normal text-neutral-800">|</span>
+                <span className="font-normal text-lag-red uppercase">Brand</span>
               </h1>
             </div>
           </Reveal>
@@ -587,28 +574,27 @@ export default function FindDealer() {
             </div>
           </Reveal>
 
-          {/* location / brand tabs */}
           <Reveal direction="up" delay={150}>
-            <div key={mode} className="my-8 flex flex-wrap justify-center gap-2">
-              {[ALL, ...options].map((o) => (
-                <button
-                  key={o}
-                  type="button"
-                  onClick={() => setActive(o)}
-                  aria-pressed={active === o}
-                  className={`flex cursor-pointer items-center gap-2 border px-4 py-2 text-[13px] font-semibold tracking-wide uppercase transition-all duration-300 ${active === o
-                    ? 'border-lag-red bg-lag-red text-white'
-                    : 'border-neutral-300 bg-white text-[#555] hover:-translate-y-0.5 hover:border-lag-red hover:text-lag-red'
-                    }`}
-                >
-                  {o === ALL ? (mode === 'location' ? 'All locations' : 'All brands') : o}
-                  <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${active === o ? 'bg-white/25' : 'bg-neutral-100 text-neutral-500'}`}>
-                    {countOf(o)}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </Reveal>
+                <div key={mode} className="my-8 flex flex-wrap justify-center gap-2">
+                  {[ALL, ...options].map((o) => (
+                    <button
+                      key={o}
+                      type="button"
+                      onClick={() => setActive(o)}
+                      aria-pressed={active === o}
+                      className={`flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-semibold tracking-wide uppercase transition-all duration-300 ${active === o
+                        ? 'border-lag-red bg-lag-red text-white'
+                        : 'border-neutral-300 bg-white text-[#555] hover:-translate-y-0.5 hover:border-lag-red hover:text-lag-red'
+                        }`}
+                    >
+                      {o === ALL ? (mode === 'location' ? 'All locations' : 'All brands') : o}
+                      <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${active === o ? 'bg-white/25' : 'bg-neutral-100 text-neutral-500'}`}>
+                        {countOf(o)}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </Reveal>
 
           <p className="mb-6 text-sm text-[#888]" aria-live="polite">
             Showing {shown.length} {shown.length === 1 ? 'dealer' : 'dealers'}
