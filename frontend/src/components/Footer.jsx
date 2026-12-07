@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import SearchBox from './SearchBox'
+import logo from '../assets/logo/LAG_WhiteRed_Logo.png'
 
 /* Same routes as the navbar. A link without "to" is a placeholder until its page exists. */
 const dealers = [
@@ -32,6 +33,19 @@ const linkClass =
 export default function Footer() {
   return (
     <footer className="bg-lag-dark text-white">
+      {/* logo */}
+      <div className="mx-auto w-[92%] max-w-[1180px] pt-10">
+        <Link
+          to="/"
+          onClick={() => window.scrollTo({ top: 0 })}
+          aria-label="LausAutoGroup home"
+          className="inline-block transition-transform duration-300 hover:scale-105"
+        >
+          <img src={logo} alt="LausAutoGroup" className="h-14 w-auto md:h-16" />
+        </Link>
+        <div className="mt-5 h-px w-full bg-[#3a3d48]" />
+      </div>
+
       <div className="mx-auto grid w-[92%] max-w-[1180px] gap-6 py-10 md:grid-cols-2">
         <div>
           <h3 className="mb-4 text-xl">Search for:</h3>
