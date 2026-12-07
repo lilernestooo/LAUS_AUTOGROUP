@@ -40,6 +40,7 @@ import las_partners from '../assets/partners/las-partners.png'
 import bg_partners from '../assets/partners/cw-service-auto-partners-bg-1.jpg'
 
 import banner1 from '../assets/banners/45thAnniversary_Banner1902x609_1-min.jpg'
+import banner01 from '../assets/banners/50Years LausGroup.png'
 import banner2 from '../assets/banners/CW_Banner.jpg'
 import banner3 from '../assets/banners/Geely.jpg'
 import banner4 from '../assets/banners/MAZDA.jpg'
@@ -83,7 +84,7 @@ function Photo({ src, alt = '', label = 'Photo', size, className = '', fit = 'co
 
 /* ---------- BANNERS: the carousel shows them in this order ---------- */
 const banners = [
-  banner1, banner2, banner3, banner4, banner5, banner6,
+  banner01, banner2, banner3, banner4, banner5, banner6,
   banner7, banner8, banner9, banner10, banner11, banner12,
 ]
 
