@@ -353,6 +353,16 @@ function Hero() {
   )
 }
 
+function LogoShine({ delay = 0 }) {
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute inset-y-0 left-0 z-[5] w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent motion-reduce:hidden"
+      style={{ animation: 'logo-shine 4.5s ease-in-out infinite', animationDelay: `${delay}s` }}
+    />
+  )
+}
+
 function BrandGrid({ items, cols }) {
   return (
     <div className={`mx-auto mb-[50px] grid items-center justify-items-center gap-4 last:mb-0 max-md:mb-8 ${cols}`}>
@@ -360,12 +370,13 @@ function BrandGrid({ items, cols }) {
         <Reveal key={b.name} direction="zoom" delay={idx * 70} className="flex w-full justify-center">
           <a
             href="#"
-            className={`block transition duration-300 hover:scale-110 ${b.dark
+            className={`relative block overflow-hidden transition duration-300 hover:scale-110 ${b.dark
               ? 'h-[110px] w-[110px] rounded-full bg-black p-1.5 md:h-[125px] md:w-[125px]'
               : 'h-[90px] w-full max-w-[160px] md:h-[120px] md:max-w-[200px]'
               }`}
           >
             <Photo src={b.src} alt={b.name} label={`LOGO – ${b.name}`} fit="contain" />
+            <LogoShine delay={idx * 0.35} />
           </a>
         </Reveal>
       ))}
@@ -384,8 +395,9 @@ function MobileBrandList({ items }) {
           delay={(idx % 3) * 70}
           className="flex h-[96px] w-1/3 items-center justify-center px-3"
         >
-          <a href="#" className="block h-[70px] w-full max-w-[110px] transition duration-300 active:scale-95">
+          <a href="#" className="relative block h-[70px] w-full max-w-[110px] overflow-hidden transition duration-300 active:scale-95">
             <Photo src={b.src} alt={b.name} label={`LOGO – ${b.name}`} fit="contain" />
+            <LogoShine delay={idx * 0.35} />
           </a>
         </Reveal>
       ))}

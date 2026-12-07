@@ -39,3 +39,8 @@
 
 html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 body { font-family: Arial, Helvetica, sans-serif; color: #666; background: #fcfcfc; }
+
+@keyframes logo-shine {
+  0%, 60% { transform: translateX(-150%) skewX(-20deg); }
+  100%    { transform: translateX(450%) skewX(-20deg); }
+}
