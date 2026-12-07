@@ -1,0 +1,35 @@
+/* What the search can find besides news posts. Add keywords people might type. */
+export const PAGES = [
+  { label: 'Home', to: '/', keys: 'main start' },
+  { label: 'About Us', to: '/about', keys: 'company history laus group network brands' },
+  { label: 'Awards & Recognitions', to: '/awards', keys: 'award recognition trophy' },
+  { label: 'Auto Partners', to: '/auto-partners', keys: 'insurance finance tire oil caltex yokohama huper voltronic' },
+  { label: 'Latest News', to: '/news', keys: 'news events updates' },
+  { label: 'Special Offers', to: '/special-offers', keys: 'promo deal discount' },
+  { label: 'Contact Us', to: '/contact-us', keys: 'inquire inquiry message form' },
+  { label: 'Find a Dealer', to: '/find-a-dealer', keys: 'dealer location branch address phone map showroom' },
+  { label: 'Careers', to: 'https://careers.lausgroup.com.ph/', external: true, keys: 'job work hiring' },
+]
+
+export const BRANDS = [
+  { label: 'BMW', to: '/brands/bmw' },
+  { label: 'Carmix', to: '/brands/carmix', keys: 'second hand used cars' },
+  { label: 'Changhe', to: '/brands/changhe' },
+  { label: 'Chevrolet', to: '/brands/chevrolet' },
+  { label: 'Chery', to: '/brands/chery' },
+  { label: 'Ford', to: '/brands/ford', keys: 'ranger everest territory mustang' },
+  { label: 'Foton', to: '/brands/foton' },
+  { label: 'FUSO', to: '/brands/fuso' },
+  { label: 'Geely', to: '/brands/geely' },
+  { label: 'Haima', to: '/brands/haima' },
+  { label: 'Hyundai Passenger Cars', to: '/brands/hyundai-passenger-cars' },
+  { label: 'Hyundai Trucks and Buses', to: '/brands/hyundai-trucks-and-buses' },
+  { label: 'Jeep', to: '/brands/jeep' },
+  { label: 'Kia', to: '/brands/kia' },
+  { label: 'Mazda', to: '/brands/mazda' },
+  { label: 'MINI', to: '/brands/mini' },
+  { label: 'Mitsubishi', to: '/brands/mitsubishi', keys: 'carworld triton xpander montero strada' },
+  { label: 'Peugeot', to: '/brands/peugeot' },
+  { label: 'Suzuki', to: '/brands/suzuki' },
+  { label: 'Volkswagen', to: '/brands/volkswagen' },
+]

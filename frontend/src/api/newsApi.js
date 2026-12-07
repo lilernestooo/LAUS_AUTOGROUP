@@ -68,6 +68,7 @@ export const addComment = (post_id, f) =>
 export const fetchPendingComments = (status = 'pending') => request('get_comments.php', { params: { status }, auth: true });
 export const approveComment = (post_id, comment_id) => request('post_comments.php', { method: 'POST', auth: true, body: { action: 'approve', post_id, comment_id } });
 export const deleteComment = (post_id, comment_id) => request('post_comments.php', { method: 'POST', auth: true, body: { action: 'delete', post_id, comment_id } });
+
 /* ---------- Auth ---------- */
 export const login = (username, password) => request('post_login.php', { method: 'POST', body: { username, password } });
 export const logout = () => request('post_logout.php', { method: 'POST', auth: true });
@@ -89,7 +90,7 @@ export const uploadImage = async (file) => {
     fd.append('image', file);
     const res = await fetch(`${BASE}/post_upload.php`, {
         method: 'POST',
-        headers: { 'X-Auth-Token': getToken() }, // no Content-Type: the browser sets it for FormData
+        headers: { 'X-Auth-Token': getToken() }, 
         body: fd,
     });
     let data = null;

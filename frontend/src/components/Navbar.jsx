@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { SearchModal } from './SearchBox'
 import logo from '../assets/logo/LAG_WhiteRed_Logo.png'
 
 const links = [
@@ -126,7 +127,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false) // mobile menu
   const [openIdx, setOpenIdx] = useState(null) // mobile accordion
   const [scrolled, setScrolled] = useState(false)
-  const { pathname } = useLocation()
+  const [searchOpen, setSearchOpen] = useState(false)
+  const { pathname } = useLocation() 
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
@@ -238,20 +240,22 @@ export default function Navbar() {
 
             {/* search */}
             <li className="px-4 py-3 lg:p-0">
-              <a
-                href="#"
+              <button
+                type="button"
                 aria-label="Search"
-                className="grid h-10 w-10 place-items-center rounded-full transition-all duration-200 hover:scale-110 hover:bg-lag-red"
+                onClick={() => { setSearchOpen(true); closeMenu() }}
+                className="grid h-10 w-10 cursor-pointer place-items-center rounded-full transition-all duration-200 hover:scale-110 hover:bg-lag-red"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2">
                   <circle cx="11" cy="11" r="7" />
                   <path d="M20 20l-4-4" />
                 </svg>
-              </a>
+              </button>
             </li>
           </ul>
         </nav>
       </div>
+      {searchOpen && <SearchModal onClose={() => setSearchOpen(false)} />}
     </header>
   )
 }
