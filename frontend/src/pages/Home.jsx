@@ -357,73 +357,58 @@ function LogoShine({ delay = 0 }) {
   return (
     <span
       aria-hidden
-      className="pointer-events-none absolute inset-y-0 left-0 z-[5] w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent motion-reduce:hidden"
+      className="pointer-events-none absolute inset-y-0 left-0 z-[5] w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent motion-reduce:hidden"
       style={{ animation: 'logo-shine 4.5s ease-in-out infinite', animationDelay: `${delay}s` }}
     />
   )
 }
 
-function BrandGrid({ items, cols }) {
+function BrandGroup({ title, items }) {
   return (
-    <div className={`mx-auto mb-[50px] grid items-center justify-items-center gap-4 last:mb-0 max-md:mb-8 ${cols}`}>
-      {items.map((b, idx) => (
-        <Reveal key={b.name} direction="zoom" delay={idx * 70} className="flex w-full justify-center">
-          <a
-            href="#"
-            className={`relative block overflow-hidden transition duration-300 hover:scale-110 ${b.dark
-              ? 'h-[110px] w-[110px] rounded-full bg-black p-1.5 md:h-[125px] md:w-[125px]'
-              : 'h-[90px] w-full max-w-[160px] md:h-[120px] md:max-w-[200px]'
-              }`}
-          >
-            <Photo src={b.src} alt={b.name} label={`LOGO – ${b.name}`} fit="contain" />
-            <LogoShine delay={idx * 0.35} />
-          </a>
-        </Reveal>
-      ))}
-    </div>
-  )
-}
+    <div className="mb-14 last:mb-0">
+      
+       <Reveal direction="up">
+        <div className="mb-8 flex items-center gap-4">
+          <span className="h-px flex-1 bg-neutral-600/40" />
+          <h2 className="flex shrink-0 items-center gap-2.5 text-sm font-bold tracking-[0.25em] text-[#111] uppercase">
+            <span className="h-2 w-2 rounded-full bg-lag-red" />
+            {title}
+          </h2>
+          <span className="h-px flex-1 bg-neutral-600/40" />
+        </div>
+      </Reveal>
 
-/* mobile only: one continuous list, 3 per row, even row height, last row centered */
-function MobileBrandList({ items }) {
-  return (
-    <div className="mb-6 flex flex-wrap justify-center last:mb-0">
-      {items.map((b, idx) => (
-        <Reveal
-          key={b.name}
-          direction="zoom"
-          delay={(idx % 3) * 70}
-          className="flex h-[96px] w-1/3 items-center justify-center px-3"
-        >
-          <a href="#" className="relative block h-[70px] w-full max-w-[110px] overflow-hidden transition duration-300 active:scale-95">
-            <Photo src={b.src} alt={b.name} label={`LOGO – ${b.name}`} fit="contain" />
-            <LogoShine delay={idx * 0.35} />
-          </a>
-        </Reveal>
-      ))}
+      {/* 3 per row on mobile, 5 per row on tablet and desktop */}
+      <div className="flex flex-wrap justify-center gap-3 md:gap-5">
+        {items.map((b, idx) => (
+          <Reveal
+            key={b.name}
+            direction="zoom"
+            delay={(idx % 5) * 70}
+            className="w-[calc((100%-1.5rem)/3)] md:w-[calc((100%-5rem)/5)]"
+          >
+            <div
+              role="img"
+              aria-label={b.name}
+              className="relative flex h-[96px] items-center justify-center overflow-hidden p-1.5 md:h-[130px] md:p-2"
+            >
+              <Photo src={b.src} alt={b.name} label={`LOGO – ${b.name}`} fit="contain" />
+              <LogoShine delay={idx * 0.35} />
+            </div>
+
+          </Reveal>
+        ))}
+      </div>
     </div>
   )
 }
 
 function Brands() {
   return (
-    <section className="bg-lag-gray pt-10 pb-[60px]">
+    <section className="bg-neutral-400 pt-12 pb-[70px]">
       <div className={container}>
-        {/* mobile */}
-        <div className="md:hidden">
-          <MobileBrandList items={cars} />
-          <MobileBrandList items={bikes} />
-        </div>
-
-        {/* tablet and desktop: unchanged */}
-        <div className="hidden md:block">
-          <BrandGrid items={cars.slice(0, 5)} cols="grid-cols-3 md:grid-cols-5" />
-          <BrandGrid items={cars.slice(5, 11)} cols="grid-cols-3 md:grid-cols-6" />
-          <BrandGrid items={cars.slice(11, 17)} cols="grid-cols-3 md:grid-cols-6" />
-          <BrandGrid items={cars.slice(17)} cols="grid-cols-3 md:w-3/5" />
-          <BrandGrid items={bikes.slice(0, 5)} cols="grid-cols-3 md:grid-cols-5" />
-          <BrandGrid items={bikes.slice(5)} cols="grid-cols-3 md:w-3/5" />
-        </div>
+        <BrandGroup title="Automobiles" items={cars} />
+        <BrandGroup title="Motorcycles" items={bikes} />
       </div>
     </section>
   )
@@ -681,7 +666,7 @@ function Partners() {
       className="bg-neutral-700 bg-cover bg-fixed bg-center"
       style={partnersBackground ? { backgroundImage: `url(${partnersBackground})` } : undefined}
     >
-      <div className="bg-black/60 pt-10 pb-[60px] text-center text-white">
+    <div className="bg-white/10 pt-10 pb-[60px] text-center text-white">
         <div className={container}>
           <Reveal>
             <h2 className="mb-10 text-[26px] font-semibold tracking-tight">Auto Partners</h2>
@@ -693,7 +678,7 @@ function Partners() {
                 <div className="h-[100px] overflow-hidden bg-white transition-transform duration-300 group-hover:-translate-y-1.5">
                   <Photo src={p.src} alt={p.name} label={`PARTNER LOGO – ${p.name}`} size="290 x 100 px" fit="contain" />
                 </div>
-                <p className="mt-[70px] text-sm">{p.text}</p>
+                <p className="mt-[70px] text-sm [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]">{p.text}</p>
                 <a href="#" className="text-sm text-lag-red transition-colors hover:text-white">
                   {p.cta}
                 </a>

@@ -65,7 +65,8 @@ import SuzukiPrivacy from './pages/suzuki-auto-san-fernando-data-privacy-notice'
 import VolkswagenPrivacy from './pages/volkswagen-pampanga-data-privacy-notice'
 import FindDealer from './pages/FindDealer'
 
-// Jumps to the top on page change, or to the section if the link has a #hash
+const ADMIN_PATH = '/lag-admin-login091226'
+
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
 
@@ -101,7 +102,7 @@ const TITLES = {
   '/chev-privacy': 'Chevrolet Data Privacy Notice',
   '/chery-privacy': 'Chery Data Privacy Notice',
   '/foton-privacy': 'Foton Data Privacy Notice',
-  '/admin': 'News Admin',
+  [ADMIN_PATH]: 'LausAutoGroup Login',
 }
 
 // brand names that are not plain "First-letter-capital" words
@@ -257,7 +258,7 @@ function BrandModelRoute() {
 
 export default function App() {
   const { pathname } = useLocation()
-  const isAdmin = pathname.startsWith('/admin')
+  const isAdmin = pathname === ADMIN_PATH || pathname.startsWith(`${ADMIN_PATH}/`)
   const [progress, setProgress] = useState(0)
 
   useEffect(() => {
@@ -293,7 +294,7 @@ export default function App() {
         <Route path="/auto-partners" element={<AutoPartners />} />
         <Route path="/news" element={<NewsPage />} />
         <Route path="/special-offers" element={<SpecialOffers />} />
-        <Route path="/admin" element={<AdminPage />} />
+        <Route path={ADMIN_PATH} element={<AdminPage />} />
         <Route path="/contact-us" element={<ContactUs />} />
         {CONTACTS.map((c) => (
           <Route key={c.path} path={`/${c.path}`} element={<ContactUs code={c.code} label={c.label} />} />

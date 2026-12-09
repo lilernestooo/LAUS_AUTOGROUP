@@ -3,8 +3,8 @@ import brochurePdf from '../../../assets/brochures/ertiga.jpg'
 export default {
     brandName: 'Suzuki',
     backTo: '/brands/suzuki',
-    name: 'Suzuki Ertiga Hybrid',
-    images: ['Ertiga-Hybrid_.jpg'],
+    name: 'Suzuki Ertiga',
+    images: ['SUZUKI-Ertiga-min.png'],
     carScale: 1.2,
     carTop: 'mt-0',
     carBottom: '-mb-0',

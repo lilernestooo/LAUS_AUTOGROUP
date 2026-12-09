@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Reveal from '../../components/Reveal'
 
@@ -119,62 +118,29 @@ function CarViewer({ src, alt, scene, shadowBottom, shadowWidth, shadowHeight, s
     )
 }
 
-/* ---------- POP-UP SHELL (used by all three tabs) ---------- */
-function Popup({ eyebrow, title, onClose, children }) {
-    // Escape closes, page scroll is locked while open
-    useEffect(() => {
-        const onKey = (e) => e.key === 'Escape' && onClose()
-        document.body.style.overflow = 'hidden'
-        window.addEventListener('keydown', onKey)
-        return () => {
-            document.body.style.overflow = ''
-            window.removeEventListener('keydown', onKey)
-        }
-    }, [onClose])
-
-    // portal: the page uses transforms, which would otherwise trap a fixed pop-up
-    return createPortal(
-        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm sm:p-6">
-            <div
-                role="dialog"
-                aria-modal="true"
-                aria-label={title}
-                className="flex h-[80vh] max-h-[34rem] w-full max-w-3xl animate-slide-in flex-col overflow-hidden rounded-2xl bg-[#23252e] shadow-2xl"
-            >
-                {/* header */}
-                <div className="relative flex items-start justify-between gap-4 bg-[#23252e] px-6 py-5">
-                    <span className="absolute inset-x-0 bottom-0 h-1 bg-lag-red" />
-                    <div>
-                        <p className="text-[11px] font-bold tracking-[0.3em] text-white uppercase">
-                            {eyebrow}
-                        </p>
-                        <h3 className="mt-1 text-xl font-semibold text-white md:text-2xl">{title}</h3>
-                    </div>
-                    <button
-                        type="button"
-                        onClick={onClose}
-                        aria-label="Close"
-                        className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 text-2xl leading-none text-white transition duration-300 hover:rotate-90 hover:bg-lag-red"
-                    >
-                        ×
-                    </button>
-                </div>
-
-                {/* content (scrolls inside the pop-up) */}
-                <div className="min-h-0 flex-1 overflow-y-auto bg-[#f4f4f5] p-5 md:p-7 [scrollbar-color:#b5b5b5_#e5e5e5] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb]:bg-neutral-400 [&::-webkit-scrollbar-thumb:hover]:bg-neutral-500 [&::-webkit-scrollbar-track]:bg-neutral-200">
-                    {children}
-                </div>
-
-                {/* footer */}
-                <div className="border-t border-neutral-200 bg-white px-6 py-3">
-                    <p className="text-xs text-[#999]">
-                        Actual unit may vary from photo. Specifications &amp; colors are subject to change
-                        without prior notice.
-                    </p>
+/* ---------- TAB PANEL (shown under the tab buttons) ---------- */
+function TabPanel({ eyebrow, title, children }) {
+    return (
+        <div
+            role="tabpanel"
+            aria-label={title}
+            className="animate-slide-in overflow-hidden border-t-4 border-lag-red bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,0.25)] ring-1 ring-black/5"
+        >
+            {/* heading */}
+            <div className="flex items-center gap-3 border-b border-neutral-200 bg-[#23252e] px-5 py-4 md:px-7">
+                <span className="h-8 w-1 rounded bg-lag-red" />
+                <div>
+                    <p className="text-[11px] font-bold tracking-[0.3em] text-white/60 uppercase">{eyebrow}</p>
+                    <h3 className="text-lg font-semibold text-white md:text-xl">{title}</h3>
                 </div>
             </div>
-        </div>,
-        document.body
+
+            {/* content (scrolls inside the panel when it is long) */}
+            <div className="max-h-[34rem] overflow-y-auto bg-[#f4f4f5] p-5 md:p-7 [scrollbar-color:#b5b5b5_#e5e5e5] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb]:bg-neutral-400 [&::-webkit-scrollbar-thumb:hover]:bg-neutral-500 [&::-webkit-scrollbar-track]:bg-neutral-200">
+                {children}
+            </div>
+
+        </div>
     )
 }
 
@@ -258,9 +224,8 @@ function SpecsContent({ specs }) {
 
 /* ---------- THE PAGE ---------- */
 function ModelPage({ data }) {
-    const [open, setOpen] = useState(null) // null = closed, otherwise the tab index
+    const [open, setOpen] = useState(0) // index of the active tab (0 = Overview)
     const src = data.images.map(getImg).find(Boolean)
-    const close = () => setOpen(null)
 
     return (
         <main className="overflow-x-clip">
@@ -337,62 +302,77 @@ function ModelPage({ data }) {
                         </div>
                     </Reveal>
 
-                    {/* the three tabs: each one opens a pop-up */}
-                    <div className="mt-8 grid gap-3 md:mt-10 md:grid-cols-3">
-                        {TABS.map((t, i) => (
-                            <Reveal key={t.label} direction="up" delay={i * 100}>
-                                <button
-                                    type="button"
-                                    onClick={() => setOpen(i)}
-                                    aria-haspopup="dialog"
-                                    className="group relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden border-2 border-lag-dark bg-white px-6 py-4 text-left text-sm font-bold tracking-wide text-lag-dark uppercase transition-colors duration-500 hover:text-white md:text-base"
-                                >
-                                    <span className="absolute inset-0 -translate-x-full bg-lag-red transition-transform duration-500 ease-out group-hover:translate-x-0" />
-                                    <span className="relative flex items-center gap-3">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                            {t.icon}
+                    <div role="tablist" className="mt-8 grid gap-3 md:mt-10 md:grid-cols-3">
+                        {TABS.map((t, i) => {
+                            const active = open === i
+                            return (
+                                <Reveal key={t.label} direction="up" delay={i * 100}>
+                                    <button
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={active}
+                                        onClick={() => setOpen(i)}
+                                        className={`group relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden border-2 px-6 py-4 text-left text-sm font-bold tracking-wide uppercase transition-colors duration-500 md:text-base ${
+                                            active
+                                                ? 'border-lag-red text-white'
+                                                : 'border-lag-dark bg-white text-lag-dark hover:text-white'
+                                        }`}
+                                    >
+                                        <span
+                                            className={`absolute inset-0 bg-lag-red transition-transform duration-500 ease-out ${
+                                                active ? 'translate-x-0' : '-translate-x-full group-hover:translate-x-0'
+                                            }`}
+                                        />
+                                        <span className="relative flex items-center gap-3">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                {t.icon}
+                                            </svg>
+                                            {t.label}
+                                        </span>
+                                        <svg
+                                            className={`relative transition-transform duration-300 ${active ? 'rotate-90' : 'group-hover:translate-x-1'}`}
+                                            width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+                                        >
+                                            <path d="M5 12h14M13 6l6 6-6 6" />
                                         </svg>
-                                        {t.label}
-                                    </span>
-                                    <svg className="relative transition-transform duration-300 group-hover:translate-x-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M5 12h14M13 6l6 6-6 6" />
-                                    </svg>
-                                </button>
-                            </Reveal>
-                        ))}
+                                    </button>
+                                </Reveal>
+                            )
+                        })}
+                    </div>
+
+                    <div className="mt-6">
+                        {open === 0 && (
+                            <TabPanel key="overview" eyebrow={data.name} title="Overview">
+                                <div className="space-y-6">
+                                    {data.overview && (
+                                        <p className="border-l-4 border-lag-red bg-white p-5 text-[15px] leading-8 whitespace-pre-line text-[#666] shadow-sm md:text-base">
+                                            {data.overview}
+                                        </p>
+                                    )}
+                                    {data.overviewSpecs && <SpecsContent specs={data.overviewSpecs} />}
+                                </div>
+                            </TabPanel>
+                        )}
+
+                        {open === 1 && (
+                            <TabPanel key="specs" eyebrow={data.name} title="Vehicle Specifications">
+                                <SpecsContent specs={data.specs} />
+                            </TabPanel>
+                        )}
+
+                        {open === 2 && (
+                            <TabPanel key="variants" eyebrow={data.name} title="Other Variants">
+                                {data.variants.length === 0 ? (
+                                    <p className="bg-white p-5 font-bold text-[#666] shadow-sm">N/A</p>
+                                ) : (
+                                    <SpecsContent specs={data.variants} />
+                                )}
+                            </TabPanel>
+                        )}
                     </div>
                 </div>
             </section>
-
-            {/* pop-ups */}
-            {open === 0 && (
-                <Popup eyebrow={data.name} title="Overview" onClose={close}>
-                    <div className="space-y-6">
-                        {data.overview && (
-                            <p className="border-l-4 border-lag-red bg-white p-5 text-[15px] leading-8 whitespace-pre-line text-[#666] shadow-sm md:text-base">
-                                {data.overview}
-                            </p>
-                        )}
-                        {data.overviewSpecs && <SpecsContent specs={data.overviewSpecs} />}
-                    </div>
-                </Popup>
-            )}
-
-            {open === 1 && (
-                <Popup eyebrow={data.name} title="Vehicle Specifications" onClose={close}>
-                    <SpecsContent specs={data.specs} />
-                </Popup>
-            )}
-
-            {open === 2 && (
-                <Popup eyebrow={data.name} title="Other Variants" onClose={close}>
-                    {data.variants.length === 0 ? (
-                        <p className="bg-white p-5 font-bold text-[#666] shadow-sm">N/A</p>
-                    ) : (
-                        <SpecsContent specs={data.variants} />
-                    )}
-                </Popup>
-            )}
         </main>
     )
 }

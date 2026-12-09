@@ -25,12 +25,12 @@ const brand = {
     // add slug: 'swift' to a model once its detail page and data file exist
     // (the thumbnail file names are placeholders: replace them with the real names in src/assets/suzuki/)
     models: [
-        { name: 'Ertiga Hybrid', slug: 'ertiga', image: 'Ertiga-Hybrid_Thumbnail.jpg' },
+        { name: 'Ertiga Hybrid', slug: 'ertiga-hybrid', image: 'Ertiga-Hybrid_Thumbnail.jpg' },
         { name: 'Swift', slug: 'swift', category: 'Sub Compact', image: 'Suzuki_Swift_Thumbnail-246x146.jpg' },
         { name: 'Dzire', slug: 'dzire', image: 'Suzuki_Dzire_Thumbnail-246x146.jpg' },
         { name: 'Super Carry Truck', slug: 'super-carry-truck', image: 'Suzuki_SuperCarryTruck_Thumbnail.jpg' },
         { name: 'Celerio', slug: 'celerio', category: 'Mini Compact', image: 'Suzuki_Celerio_Thumbnail-246x146.jpg' },
-        { name: 'Ertiga', slug: 'ertiga-hybrid', image: 'Suzuki_Ertiga_Thumbnail-246x146.jpg' },
+        { name: 'Ertiga', slug: 'ertiga', image: 'Suzuki_Ertiga_Thumbnail-246x146.jpg' },
         { name: 'Jimny', slug: 'jimny', category: 'Sub Compact', image: 'Suzuki_Jimny_Thumbnail-246x146.jpg' },
         { name: 'Ciaz', slug: 'ciaz', image: 'Suzuki_Ciaz_Thumbnail-246x146.jpg' },
         { name: 'APV', slug: 'apv', category: 'Compact MPV', image: 'Suzuki_APV_Thumbnail-246x146.jpg' },
