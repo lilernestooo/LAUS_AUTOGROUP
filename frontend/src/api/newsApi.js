@@ -1,5 +1,5 @@
 // dev: call the PHP server directly (CORS is already allowed), build: same-origin /api
-const BASE = (import.meta.env.VITE_API_BASE || (import.meta.env.DEV ? 'http://localhost:8000/api' : '/api')).replace(/\/$/, '');
+const BASE = (import.meta.env.VITE_API_BASE || '/api').replace(/\/$/, '');
 const TOKEN_KEY = 'lgc_admin_token';
 const ADMIN_KEY = 'lgc_admin_user';
 

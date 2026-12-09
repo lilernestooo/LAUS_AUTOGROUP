@@ -475,31 +475,33 @@ function DealerCard({ dealer }) {
           )}
         </div>
 
-        {/* map toggle */}
-        <button
-          type="button"
-          onClick={() => setShowMap((s) => !s)}
-          aria-expanded={showMap}
-          className="group/btn relative mt-6 inline-flex w-fit cursor-pointer items-center gap-2 overflow-hidden border border-lag-red bg-white px-5 py-2.5 text-sm font-semibold tracking-wide text-lag-red uppercase transition-colors duration-500 hover:text-white"
-        >
-          <span className="absolute inset-0 -translate-x-full bg-lag-red transition-transform duration-500 ease-out group-hover/btn:translate-x-0" />
-          <span className="relative">{showMap ? 'Hide map' : 'View map'}</span>
-          <svg className={`relative transition-transform duration-300 ${showMap ? 'rotate-180' : ''}`} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </button>
+        {/* map + toggle: pinned to the bottom so maps and buttons line up across cards */}
+        <div className="mt-auto pt-6">
+          {showMap && (
+            <div className="mb-4 animate-slide-in overflow-hidden border border-neutral-200">
+              <iframe
+                src={mapSrc(dealer)}
+                title={`${dealer.name} map`}
+                loading="lazy"
+                className="block h-56 w-full border-0"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          )}
 
-        {showMap && (
-          <div className="mt-4 animate-slide-in overflow-hidden border border-neutral-200">
-            <iframe
-              src={mapSrc(dealer)}
-              title={`${dealer.name} map`}
-              loading="lazy"
-              className="block h-56 w-full border-0"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
-        )}
+          <button
+            type="button"
+            onClick={() => setShowMap((s) => !s)}
+            aria-expanded={showMap}
+            className="group/btn relative inline-flex w-fit cursor-pointer items-center gap-2 overflow-hidden border border-lag-red bg-white px-5 py-2.5 text-sm font-semibold tracking-wide text-lag-red uppercase transition-colors duration-500 hover:text-white"
+          >
+            <span className="absolute inset-0 -translate-x-full bg-lag-red transition-transform duration-500 ease-out group-hover/btn:translate-x-0" />
+            <span className="relative">{showMap ? 'Hide map' : 'View map'}</span>
+            <svg className={`relative transition-transform duration-300 ${showMap ? 'rotate-180' : ''}`} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+        </div>
       </div>
     </article>
   )
@@ -508,19 +510,16 @@ function DealerCard({ dealer }) {
 export default function FindDealer() {
   const [mode, setMode] = useState('location') 
   const [active, setActive] = useState(ALL)
-  const [q, setQ] = useState('')
 
   const options = mode === 'location' ? REGIONS.map((r) => r.id) : BRANDS
 
-  const shown = useMemo(() => {
-    const term = q.trim().toLowerCase()
-    return ALL_DEALERS.filter((d) => {
-      if (active !== ALL && (mode === 'location' ? d.region !== active : d.brand !== active)) return false
-      if (!term) return true
-      const text = `${d.name} ${d.brand} ${d.region} ${d.address} ${d.phones.flatMap((p) => p.lines).join(' ')}`.toLowerCase()
-      return text.includes(term)
-    })
-  }, [mode, active, q])
+  const shown = useMemo(
+    () =>
+      ALL_DEALERS.filter((d) =>
+        active === ALL ? true : mode === 'location' ? d.region === active : d.brand === active
+      ),
+    [mode, active]
+  )
 
   const countOf = (o) =>
     o === ALL
@@ -549,28 +548,6 @@ export default function FindDealer() {
                 <span className="px-2 font-normal text-neutral-800">|</span>
                 <span className="font-normal text-lag-red uppercase">Brand</span>
               </h1>
-            </div>
-          </Reveal>
-
-          {/* search */}
-          <Reveal direction="up" delay={100}>
-            <div className="relative mx-auto mt-8 max-w-xl">
-              <svg className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-neutral-400" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-4-4" />
-              </svg>
-              <input
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="Search a dealer, brand, city or number"
-                aria-label="Search dealers"
-                className="w-full border border-neutral-300 bg-white py-3 pr-10 pl-11 text-[15px] text-[#333] transition focus:border-lag-red focus:ring-2 focus:ring-lag-red/20 focus:outline-none"
-              />
-              {q && (
-                <button type="button" onClick={() => setQ('')} aria-label="Clear search" className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-xl leading-none text-neutral-400 hover:text-lag-red">
-                  ×
-                </button>
-              )}
             </div>
           </Reveal>
 
@@ -603,7 +580,7 @@ export default function FindDealer() {
 
           {/* dealer cards: the reveal replays when the tab or switch changes */}
           {shown.length === 0 ? (
-            <p className="py-20 text-center text-[#888]">No dealers found. Try another search.</p>
+            <p className="py-20 text-center text-[#888]">No dealers found.</p>
           ) : (
             <div key={`${mode}-${active}`} className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
               {shown.map((d, i) => (

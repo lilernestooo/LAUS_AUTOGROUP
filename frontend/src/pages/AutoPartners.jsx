@@ -20,12 +20,12 @@ const title = 'font-semibold tracking-tight text-[#111]'
 const partners = [
   { name: 'Corporate Guarantee', image: 'cg-front.jpg', href: 'https://corporateguarantee.com.ph/' },
   { name: 'Laus Auto Finance', image: 'LAUS-AUTO-FINANCE.png', href: 'https://lausgroup.com.ph/laus-auto-finance/' },
-  { name: 'Tire City Goodyear Autocare', image: 'tire-city-Goodyear.png', href: 'https://www.lausgroup.com.ph/tirecity' },
-  { name: 'Carworld Caltex, Inc.', image: 'caltex.png', href: 'https://lausgroup.com.ph/caltex' },
-  { name: 'Yokohama', image: 'Yokohama-vector-logo.png', href: 'https://lausgroup.com.ph/tirecity' },
+  { name: 'Tire City Goodyear Autocare', image: 'tire-city-Goodyear.png', fixed: true },
+  { name: 'Carworld Caltex, Inc.', image: 'caltex.png', fixed: true },
+  { name: 'Yokohama', image: 'Yokohama-vector-logo.png', fixed: true },
   { name: 'Voltronic Motor Oil & Lubricants', image: 'voltonic.jpg', href: 'https://lausgroup.com.ph/voltronic/' },
   { name: 'Hüper Optik', image: 'HUPER-OPTIK-SLIDER.jpg', href: 'https://lausgroup.com.ph/huper-optik/' },
-  { name: 'Laus Auto Services', image: 'las-websticky-logo.jpg', href: 'https://www.lausautoservices.com.ph/' },
+  { name: 'Laus Auto Services', image: 'las-websticky-logo.jpg', fixed: true },
 ]
 
 const story = [
@@ -69,9 +69,32 @@ function CountUp({ to, suffix = '', plain = false, duration = 1600 }) {
   )
 }
 
-/* ---------- ONE PARTNER CARD ---------- */
+
 function PartnerCard({ partner }) {
   const src = getImg(partner.image)
+
+  // fixed card: no hover effects and not clickable
+  if (partner.fixed) {
+    return (
+      <div className="flex h-full flex-col overflow-hidden bg-white shadow-[0_2px_10px_rgba(0,0,0,0.07)] ring-1 ring-black/5">
+        <div className="flex h-32 items-center justify-center px-5 md:h-36">
+          {src ? (
+            <img
+              src={src}
+              alt={partner.name}
+              loading="lazy"
+              className="max-h-full max-w-full object-contain"
+            />
+          ) : (
+            <span className="text-center text-sm text-neutral-400">{partner.image}</span>
+          )}
+        </div>
+        <div className="mt-auto border-t border-neutral-100 px-4 py-3">
+          <span className="text-[13px] leading-snug font-medium text-[#555]">{partner.name}</span>
+        </div>
+      </div>
+    )
+  }
 
   const inner = (
     <div className="group relative flex h-full flex-col overflow-hidden bg-white shadow-[0_2px_10px_rgba(0,0,0,0.07)] ring-1 ring-black/5 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.3)]">

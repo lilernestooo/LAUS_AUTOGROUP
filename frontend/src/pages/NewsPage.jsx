@@ -456,6 +456,7 @@ export default function NewsPage({ notFound }) {
     const [detail, setDetail] = useState(null); // { post, gallery, loading, error, status }
     const reqId = useRef(0);
     const [zoom, setZoom] = useState(null); // index of the photo open in the viewer, null = closed
+    const [usedCats, setUsedCats] = useState(null); // Set of categories that have posts, null = not loaded yet
 
     // the open post lives in the address bar: /the-post-slug (old links /news?post=12 still work)
     const [params] = useSearchParams();
@@ -480,6 +481,29 @@ export default function NewsPage({ notFound }) {
     }, []);
 
     useEffect(() => { load(1, category, false); }, [category, load]);
+
+    // which categories have at least one post (pages through all posts, 50 at a time)
+    const loadCategories = useCallback(async () => {
+        try {
+            const found = new Set();
+            let p = 1;
+            let pages = 1;
+            do {
+                const res = await fetchPosts({ page: p, limit: 50 });
+                res.data.forEach((x) => { if (x.post_category) found.add(x.post_category); });
+                pages = res.total_pages || 1;
+                p += 1;
+            } while (p <= pages);
+            setUsedCats(found);
+        } catch { /* keep the buttons that are already shown */ }
+    }, []);
+
+    useEffect(() => { loadCategories(); }, [loadCategories]);
+
+    // if the selected category loses its last post, go back to "All"
+    useEffect(() => {
+        if (category && usedCats && !usedCats.has(category)) setCategory('');
+    }, [usedCats, category]);
 
     // load the single post whenever the address changes (slug, or the old ?post=)
     useEffect(() => {
@@ -517,7 +541,9 @@ export default function NewsPage({ notFound }) {
     // quiet refresh: no "Loading…", keeps the posts already loaded with "Load more"
     const refreshList = () => {
         if (loading) return;
+        loadCategories();
         fetchPosts({ page: 1, limit: Math.min(50, page * PAGE_SIZE), category })
+
             .then((res) => {
                 setPosts(res.data);
                 setTotalPages(Math.ceil(res.total / PAGE_SIZE));
@@ -645,7 +671,7 @@ export default function NewsPage({ notFound }) {
 
             <Reveal direction="up" delay={100}>
                 <div className="my-7 flex flex-wrap justify-center gap-2">
-                    {['', ...CATEGORIES].map((c) => (
+                    {['', ...CATEGORIES.filter((c) => usedCats && usedCats.has(c))].map((c) => (
                         <button
                             key={c || 'all'}
                             type="button"

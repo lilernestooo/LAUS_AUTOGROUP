@@ -179,10 +179,10 @@ export default function Navbar() {
 
         {/* menu: fills the space next to the logo, tabs are spread evenly */}
         <nav
-          className={`absolute top-full right-0 left-0 max-h-[calc(100vh-64px)] overflow-y-auto bg-black lg:static lg:block lg:max-h-none lg:flex-1 lg:overflow-visible ${open ? 'block' : 'hidden'
+          className={`absolute top-full right-0 left-0 max-h-[calc(100vh-64px)] overflow-y-auto bg-black lg:static lg:ml-auto lg:block lg:max-h-none lg:overflow-visible ${open ? 'block' : 'hidden'
             }`}
         >
-          <ul className="flex flex-col py-2 lg:flex-row lg:items-center lg:justify-evenly lg:py-0">
+          <ul className="flex flex-col py-2 lg:flex-row lg:items-center lg:gap-1 lg:py-0">
             {links.map((l, idx) => {
               const isActive =
                 l.to === pathname ||
@@ -193,7 +193,7 @@ export default function Navbar() {
                   <A
                     to={l.to}
                     onClick={(e) => onTabClick(e, l, idx)}
-                    className={`relative flex h-11 w-full items-center justify-between gap-2 px-4 text-[13px] font-semibold tracking-[0.12em] text-white uppercase transition-colors duration-200 lg:w-auto lg:px-5 ${isActive || openIdx === idx
+                    className={`relative flex h-11 w-full items-center justify-between gap-1.5 px-4 text-[13px] font-medium tracking-wide text-white transition-colors duration-200 lg:w-auto lg:px-3.5 xl:px-4 ${isActive || openIdx === idx
                       ? 'bg-lag-red lg:bg-transparent'
                       : 'hover:bg-lag-red lg:hover:bg-transparent'
                       }`}
@@ -201,7 +201,7 @@ export default function Navbar() {
                     {l.label}
                     {l.sub && (
                       <span
-                        className={`text-base transition-transform duration-200 lg:group-hover:rotate-180 ${openIdx === idx ? 'rotate-180' : ''
+                        className={`text-xs transition-transform duration-200 lg:group-hover:rotate-180 ${openIdx === idx ? 'rotate-180' : ''
                           }`}
                       >
                         ▾
