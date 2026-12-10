@@ -16,7 +16,7 @@ const getGeelyImg = (name) => (name ? geelyByFile[name.toLowerCase()] : undefine
 /* ---------- DATA ---------- */
 const brand = {
     name: 'Geely',
-    logo: 'Geely-web.png',
+    logo: 'Geely-Logo.png',
     //inquireHref: '/contact-us?brand=GLY&name=Geely',
     inquireHref: '/geely-contact-us',
     privacyHref: '/geely-pampanga-data-privacy-notice', 

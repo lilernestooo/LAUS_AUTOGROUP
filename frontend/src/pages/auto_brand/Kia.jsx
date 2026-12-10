@@ -16,7 +16,7 @@ const getKiaImg = (name) => (name ? kiaByFile[name.toLowerCase()] : undefined)
 /* ---------- DATA ---------- */
 const brand = {
     name: 'Kia',
-    logo: 'kia.png',
+    logo: 'Kia-Logo.png',
     website: { label: 'www.kiaphvirtualshowroom.com', href: 'https://www.kiaphvirtualshowroom.com' },
     //inquireHref: '/contact-us?brand=KIA&name=Kia',
     inquireHref: '/kia-contact-us',
@@ -255,7 +255,7 @@ export default function Kia() {
                                     <img
                                         src={logo}
                                         alt={brand.name}
-                                        className="w-32 max-w-full object-contain md:w-44"
+                                        className="w-44 max-w-full object-contain md:w-[280px]"
                                     />
                                 ) : (
                                     <span className="text-4xl font-bold text-lag-dark">{brand.name}</span>

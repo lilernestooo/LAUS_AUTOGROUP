@@ -14,9 +14,14 @@ const links = [
       { label: 'Geely', to: '/brands/geely' },
       { label: 'Haima', to: '/brands/haima' },
       { label: 'Hyundai', children: [{ label: 'Passenger Cars', to: '/brands/hyundai-passenger-cars' }, { label: 'Trucks and Buses', to: '/brands/hyundai-trucks-and-buses' }] },
-      { label: 'Jeep', to: '/brands/jeep' }, { label: 'Kia', to: '/brands/kia' }, { label: 'Mazda', to: '/brands/mazda' }, { label: 'MINI', to: '/brands/mini' }, { label: 'Mitsubishi', to: '/brands/mitsubishi' }, { label: 'Peugeot', to: '/brands/peugeot' },
+      //{ label: 'Jeep', to: '/brands/jeep' }, 
+      { label: 'Kia', to: '/brands/kia' }, { label: 'Mazda', to: '/brands/mazda' }, { label: 'MINI', to: '/brands/mini' }, { label: 'Mitsubishi', to: '/brands/mitsubishi' }, 
+      //{ label: 'Peugeot', to: '/brands/peugeot' },
       //'Piaggio APE', 
-      { label: 'Suzuki', to: '/brands/suzuki' }, { label: 'Volkswagen', to: '/brands/volkswagen' },
+      { label: 'Suzuki', to: '/brands/suzuki' }, 
+      //{ label: 'Volkswagen', to: '/brands/volkswagen' },
+      { label: 'Omoda & Jaecoo', to: '/brands/omoda' },
+      { label: 'iCAUR', comingSoon: true }, // no page yet: shows a "Coming soon" message
     ],
   },
   { label: 'Auto Partners', to: '/auto-partners' },
@@ -64,7 +69,31 @@ function DropItem({ item, onNavigate }) {
   const data = typeof item === 'string' ? { label: item } : item
   const isDesktop = () => window.innerWidth >= 1024
 
+  // brand without a page yet: clicking it shows a small "Coming soon" note
+  if (data.comingSoon) {
+    return (
+      <li>
+        <button
+          type="button"
+          onClick={() => {
+            setExpanded(true)
+            setTimeout(() => setExpanded(false), 2000)
+          }}
+          className={`${itemClass} flex w-full cursor-pointer items-center justify-between text-left`}
+        >
+          {data.label}
+          {expanded && (
+            <span className="rounded-full bg-lag-red px-2 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase">
+              Coming soon
+            </span>
+          )}
+        </button>
+      </li>
+    )
+  }
+
   if (!data.children) {
+    
     // external links: open a new tab directly
     const openExternal = (e) => {
       e.preventDefault()

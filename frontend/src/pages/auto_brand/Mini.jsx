@@ -16,7 +16,7 @@ const getMiniImg = (name) => (name ? miniByFile[name.toLowerCase()] : undefined)
 /* ---------- DATA ---------- */
 const brand = {
     name: 'MINI',
-    logo: 'mini-logo-lag.png',
+    logo: 'Mini-Logo.png',
     website: { label: 'MINI Philippines Official Website', href: 'https://www.mini.com.ph' }, // check the link
     //inquireHref: '/contact-us?brand=MINI&name=MINI',
     inquireHref: '/mini-contact-us',
@@ -200,7 +200,7 @@ export default function Mini() {
                                     <img
                                         src={logo}
                                         alt={brand.name}
-                                        className="w-32 max-w-full object-contain md:w-44"
+                                        className="w-44 max-w-full object-contain md:w-[280px]"
                                     />
                                 ) : (
                                     <span className="text-4xl font-bold text-lag-dark">{brand.name}</span>

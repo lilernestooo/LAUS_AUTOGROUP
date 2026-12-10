@@ -16,7 +16,7 @@ const getHaimaImg = (name) => (name ? haimaByFile[name.toLowerCase()] : undefine
 /* ---------- DATA ---------- */
 const brand = {
     name: 'Haima',
-    logo: 'haima.png',
+    logo: 'Haima-Logo.png',
     website: { label: 'www.haima.com.ph', href: 'https://www.haima.com.ph' },
     //inquireHref: '/contact-us?brand=HMA&name=Haima',
     inquireHref: '/haima-contact-us',
@@ -190,7 +190,7 @@ export default function Haima() {
                                     <img
                                         src={logo}
                                         alt={brand.name}
-                                        className="w-32 max-w-full object-contain md:w-44"
+                                        className="w-44 max-w-full object-contain md:w-[280px]"
                                     />
                                 ) : (
                                     <span className="text-4xl font-bold text-lag-dark">{brand.name}</span>

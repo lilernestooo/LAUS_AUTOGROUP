@@ -32,7 +32,7 @@ const getBrandLogo = (name) => brandImages[`../../assets/brand/${name}`]
 /* ---------- DATA ---------- */
 const brand = {
   name: 'Chevrolet',
-  logo: 'chevrolet.png', // from assets/banners/, falls back to assets/brand/chevrolet.png
+  logo: 'Chev-Logo.png', 
   website: { label: 'chevrolet.com.ph', href: 'https://www.chevrolet.com.ph' },
   //inquireHref: '/contact-us?brand=CHV&name=Chevrolet%20Automobile',
   inquireHref: '/chevrolet-contact-us',
@@ -214,7 +214,7 @@ function DealerBlock({ dealer, first }) {
 /* ---------- THE PAGE ---------- */
 export default function Chevrolet() {
   const [active, setActive] = useState(ALL)
-  const logo = getBanner(brand.logo) || getBrandLogo('chevrolet.png')
+  const logo = getChevImg(brand.logo) || getBanner(brand.logo) || getBrandLogo('chevrolet.png')
 
   const shown = active === ALL ? brand.models : brand.models.filter((m) => m.category === active)
   const countOf = (c) =>
@@ -237,7 +237,7 @@ export default function Chevrolet() {
                   <img
                     src={logo}
                     alt={brand.name}
-                    className="w-15 max-w-full object-contain md:w-30"
+                    className="w-48 max-w-full object-contain md:w-64"
                   />
                 ) : (
                   <span className="text-4xl font-bold text-lag-dark">{brand.name}</span>

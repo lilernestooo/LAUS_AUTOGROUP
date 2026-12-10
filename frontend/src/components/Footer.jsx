@@ -16,15 +16,17 @@ const dealers = [
   { label: 'Haima', to: '/brands/haima' },
   { label: 'Hyundai Passenger Cars', to: '/brands/hyundai-passenger-cars' },
   { label: 'Hyundai Trucks and Buses', to: '/brands/hyundai-trucks-and-buses' },
-  { label: 'Jeep', to: '/brands/jeep' },
+  //{ label: 'Jeep', to: '/brands/jeep' },
   { label: 'Kia', to: '/brands/kia' },
   { label: 'Mazda', to: '/brands/mazda' },
   { label: 'MINI', to: '/brands/mini' },
   { label: 'Mitsubishi', to: '/brands/mitsubishi' },
-  { label: 'Peugeot', to: '/brands/peugeot' },
-  { label: 'Piaggio APE' }, // no page yet (also hidden in the navbar)
+  //{ label: 'Peugeot', to: '/brands/peugeot' },
+  //{ label: 'Piaggio APE' }, // no page yet (also hidden in the navbar)
   { label: 'Suzuki', to: '/brands/suzuki' },
-  { label: 'Volkswagen', to: '/brands/volkswagen' },
+  //{ label: 'Volkswagen', to: '/brands/volkswagen' },
+  { label: 'Omoda & Jaecoo', to: '/brands/omoda' },
+  { label: 'iCAUR' }, // no page yet (renders as a non-clickable badge)
 ]
 
 const badgeClass =
@@ -65,7 +67,7 @@ function DealerBadge({ dealer }) {
 export default function Footer() {
   const [query, setQuery] = useState('')
   const q = query.trim().toLowerCase()
-  const results = q ? dealers.filter((d) => d.label.toLowerCase().includes(q)) : []
+  const results = q ? dealers.filter((d) => d.label.toLowerCase().includes(q)) : dealers
 
   return (
 
@@ -123,7 +125,7 @@ export default function Footer() {
         {/* dealer links: matching brands show up as badges */}
         <div className="mt-10 mb-4 flex items-center gap-3">
           <h3 className="text-xl">Dealer Links</h3>
-          {q && results.length > 0 && (
+          {results.length > 0 && (
             <span className="rounded-full bg-lag-red px-2.5 py-0.5 text-xs font-bold">
               {results.length}
             </span>
@@ -132,11 +134,6 @@ export default function Footer() {
         <div className="mb-1 h-[3px] w-12 rounded bg-lag-red" />
 
         <div className="mt-5 flex min-h-[48px] flex-wrap items-center gap-3" aria-live="polite">
-          {!q && (
-            <p className="text-sm text-neutral-400">
-              Type a brand name above (e.g. BMW, Ford, Kia) to find its dealer page.
-            </p>
-          )}
           {results.map((d) => (
             <DealerBadge key={d.label} dealer={d} />
           ))}

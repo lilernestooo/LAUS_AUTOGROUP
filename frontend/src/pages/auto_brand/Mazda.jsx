@@ -16,7 +16,7 @@ const getMazdaImg = (name) => (name ? mazdaByFile[name.toLowerCase()] : undefine
 /* ---------- DATA ---------- */
 const brand = {
     name: 'Mazda',
-    logo: 'mazda.png',
+    logo: 'Mazda-Logo.png',
     website: { label: 'www.lausmazdagroup.com.ph', href: 'https://www.lausmazdagroup.com.ph' },
     //inquireHref: '/contact-us?brand=MZD&name=Mazda',
     inquireHref: '/mazda-contact-us',
@@ -227,7 +227,7 @@ export default function Mazda() {
                                     <img
                                         src={logo}
                                         alt={brand.name}
-                                        className="w-32 max-w-full object-contain md:w-44"
+                                        className="w-44 max-w-full object-contain md:w-[280px]"
                                     />
                                 ) : (
                                     <span className="text-4xl font-bold text-lag-dark">{brand.name}</span>
