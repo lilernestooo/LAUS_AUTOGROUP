@@ -20,7 +20,7 @@ const getImg = (name) => name && byFile[name.toLowerCase()]
 /* ---------- DATA ---------- */
 const changhe = {
   name: 'Changhe',
-  logo: 'changhe.png', // wide logo in the banner box
+  logo: 'Changhe-Logo.png', // wide logo in the banner box
   //inquireHref: '/contact-us?brand=CGH&name=Changhe',
   inquireHref: '/changhe-contact-us',
   privacyHref: '#', // replace with the real Data Privacy Notice link
@@ -123,7 +123,7 @@ export default function Changhe() {
                   <img
                     src={logo}
                     alt={changhe.name}
-                    className="h-24 max-w-full object-contain md:h-32"
+                    className="w-48 max-w-full object-contain md:w-64"
                   />
                 ) : (
                   <span className="text-4xl font-bold text-lag-dark">{changhe.name}</span>

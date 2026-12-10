@@ -1,8 +1,7 @@
 import { useSearchParams } from 'react-router-dom'
 import Reveal from '../components/Reveal'
-import logo from '../assets/logo/LAG_Black_Logo.png'
 
-const BASE = 'https://crm.lausgroup.com.ph/ContactUs/contactForm_LAG.php'
+const BASE = 'https://crm.lausgroup.com.ph/ContactUsNew/'
 
 // only letters, numbers, spaces and a few symbols are allowed in the address
 const safe = (s, fallback) => (s || fallback).replace(/[^\w &.\-]/g, '').slice(0, 60) || fallback
@@ -23,19 +22,7 @@ export default function ContactUs({ code, label }) {
 
         <div className="relative mx-auto max-w-[1100px] px-0 sm:px-6">
           <Reveal direction="up">
-            <div className="relative overflow-hidden border-x border-neutral-200 bg-white shadow-[0_10px_40px_-15px_rgba(0,0,0,0.15)]">
-              {/* phones: logo in its own row, right end */}
-              <div className="flex justify-end px-5 pt-4 lg:hidden">
-                <img src={logo} alt="LausAutoGroup" className="h-12 w-auto" />
-              </div>
-
-              {/* desktop: logo in the empty top-right corner of the form, next to the CONTACT US heading */}
-              <img
-                src={logo}
-                alt="LausAutoGroup"
-                className="pointer-events-none absolute top-9 right-10 z-10 hidden h-11 w-auto bg-white lg:block"
-              />
-
+            <div className="relative overflow-hidden bg-white shadow-[0_10px_40px_-15px_rgba(0,0,0,0.15)]">
               {/* key: the frame reloads when the brand changes */}
               <iframe
                 key={src}
@@ -43,7 +30,7 @@ export default function ContactUs({ code, label }) {
                 title="LausAutoGroup contact form"
                 loading="lazy"
                 scrolling="no"
-                className="block h-[1500px] w-full border-0 lg:h-[880px]"
+                className="block h-[2150px] w-full border-0 sm:h-[1750px] lg:h-[1480px]"
                 allow="clipboard-write"
               />
             </div>

@@ -211,7 +211,7 @@ export default function Suzuki() {
                                     <img
                                         src={logo}
                                         alt={brand.name}
-                                        className="w-24 max-w-full object-contain md:w-[100px]"
+                                        className="w-32 max-w-full object-contain md:w-[180px]"
                                     />
                                 ) : (
                                     <span className="text-4xl font-bold text-lag-dark">{brand.name}</span>

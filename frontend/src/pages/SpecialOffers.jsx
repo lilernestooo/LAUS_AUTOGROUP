@@ -24,13 +24,11 @@ async function loadAll() {
   return all
 }
 
-/* ---------- loading placeholders ---------- */
 function Skeleton() {
-  const heights = ['h-40', 'h-56', 'h-48', 'h-64', 'h-44', 'h-52', 'h-40', 'h-60']
   return (
-    <div className="columns-2 gap-3 lg:columns-3 xl:columns-4" aria-hidden>
-      {heights.map((h, i) => (
-        <div key={i} className={`mb-3 ${h} animate-pulse break-inside-avoid bg-neutral-200`} />
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4" aria-hidden>
+      {Array.from({ length: 8 }).map((_, i) => (
+        <div key={i} className="aspect-[4/5] animate-pulse bg-neutral-200" />
       ))}
     </div>
   )
@@ -39,7 +37,7 @@ function Skeleton() {
 /* ---------- one offer card ---------- */
 function OfferCard({ post, onZoom }) {
   return (
-    <div className="group relative overflow-hidden bg-white shadow-[0_2px_10px_rgba(0,0,0,0.08)] ring-1 ring-black/5 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)] hover:ring-[#c00]/40">
+    <div className="group relative h-full overflow-hidden bg-white shadow-[0_2px_10px_rgba(0,0,0,0.08)] ring-1 ring-black/5 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)] hover:ring-[#c00]/40">
       <button
         type="button"
         onClick={onZoom}
@@ -50,7 +48,7 @@ function OfferCard({ post, onZoom }) {
           src={post.hero_image_link}
           alt={post.post_title}
           loading="lazy"
-          className="block h-auto w-full transition duration-700 group-hover:scale-105"
+          className="block aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-105"
         />
       </button>
 
@@ -239,9 +237,9 @@ export default function SpecialOffers() {
               )}
 
               {/* key: the reveals replay when the category changes */}
-              <div key={category} className="columns-2 gap-3 lg:columns-3 xl:columns-4">
+              <div key={category} className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
                 {shown.map((p, i) => (
-                  <Reveal key={p.post_id} direction="zoom" delay={(i % 4) * 80} className="mb-3 break-inside-avoid">
+                  <Reveal key={p.post_id} direction="zoom" delay={(i % 4) * 80} className="h-full">
                     <OfferCard post={p} onZoom={() => setZoom(i)} />
                   </Reveal>
                 ))}

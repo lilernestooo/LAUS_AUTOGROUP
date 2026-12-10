@@ -34,7 +34,7 @@ const getBrandLogo = (name) => brandByFile[name.toLowerCase()]
 /* ---------- DATA ---------- */
 const brand = {
   name: 'Ford',
-  logo: 'ford.png',
+  logo: 'Ford-Logo.png',
   website: { label: 'www.lausfordgroup.com.ph', href: 'https://www.lausfordgroup.com.ph/' },
   //inquireHref: '/contact-us?brand=FRD&name=Ford',
   inquireHref: '/ford-contact-us',
@@ -257,7 +257,7 @@ function DealerBlock({ dealer, first }) {
 /* ---------- THE PAGE ---------- */
 export default function Ford() {
   const [active, setActive] = useState(ALL)
-  const logo = getBanner(brand.logo) || getBrandLogo(brand.logo)
+  const logo = getBanner(brand.logo) || getBrandLogo(brand.logo) || getFordImg(brand.logo)
 
   const shown = active === ALL ? brand.models : brand.models.filter((m) => m.category === active)
   const countOf = (c) =>
@@ -280,7 +280,7 @@ export default function Ford() {
                   <img
                     src={logo}
                     alt={brand.name}
-                    className="w-32 max-w-full object-contain md:w-44"
+                    className="w-44 max-w-full object-contain md:w-72"
                   />
                 ) : (
                   <span className="text-4xl font-bold text-lag-dark">{brand.name}</span>

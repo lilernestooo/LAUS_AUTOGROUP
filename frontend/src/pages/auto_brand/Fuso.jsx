@@ -16,7 +16,7 @@ const getFusoImg = (name) => (name ? fusoByFile[name.toLowerCase()] : undefined)
 /* ---------- DATA ---------- */
 const brand = {
     name: 'FUSO',
-    logo: 'fuso.png', // src/assets/fuso/fuso.png
+    logo: 'Fuso-Logo.png', 
     website: { label: 'www.mitsubishicarworld.com.ph/', href: 'https://www.mitsubishicarworld.com.ph/' },
     //inquireHref: '/contact-us?brand=FUSO&name=Carworld%20Fuso',
     inquireHref: '/fuso-contact-us',
@@ -166,7 +166,7 @@ export default function Fuso() {
                                     <img
                                         src={logo}
                                         alt={brand.name}
-                                        className="w-32 max-w-full object-contain md:w-44"
+                                        className="w-44 max-w-full object-contain md:w-[280px]"
                                     />
                                 ) : (
                                     <span className="text-4xl font-bold text-lag-dark">{brand.name}</span>

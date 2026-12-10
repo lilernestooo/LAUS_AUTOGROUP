@@ -16,7 +16,7 @@ const getCarworldImg = (name) => (name ? carworldByFile[name.toLowerCase()] : un
 /* ---------- DATA ---------- */
 const brand = {
     name: 'Mitsubishi',
-    logo: 'mitsubishi.png',
+    logo: 'Mitsubishi-Logo.png',
     website: { label: 'www.mitsubishicarworld.com.ph/', href: 'https://www.mitsubishicarworld.com.ph/' },
     //inquireHref: '/contact-us?brand=MITS&name=Mitsubishi%20Carworld',
     inquireHref: '/mitsubishi-contact-us',
@@ -257,7 +257,7 @@ export default function Mitsubishi() {
                                     <img
                                         src={logo}
                                         alt={brand.name}
-                                        className="w-32 max-w-full object-contain md:w-44"
+                                        className="w-48 max-w-full object-contain md:w-64"
                                     />
                                 ) : (
                                     <span className="text-4xl font-bold text-lag-dark">{brand.name}</span>

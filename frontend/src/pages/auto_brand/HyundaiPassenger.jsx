@@ -15,7 +15,7 @@ const getHyundaiImg = (name) => (name ? hyundaiByFile[name.toLowerCase()] : unde
 /* ---------- DATA ---------- */
 const brand = {
     name: 'Hyundai',
-    logo: 'hyundai.png',
+    logo: 'Hyundai-Logo.png',
     website: { label: 'www.hyundai.ph', href: 'https://www.hyundai.ph' },
     //inquireHref: '/contact-us?brand=HYN&name=Hyundai%20Cars',
     inquireHref: '/hyundai-contact-us',
@@ -208,7 +208,7 @@ export default function HyundaiPassenger() {
                                     <img
                                         src={logo}
                                         alt={brand.name}
-                                        className="w-32 max-w-full object-contain md:w-44"
+                                        className="w-44 max-w-full object-contain md:w-[280px]"
                                     />
                                 ) : (
                                     <span className="text-4xl font-bold text-lag-dark">{brand.name}</span>

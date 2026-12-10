@@ -43,7 +43,7 @@ const getBrandLogo = (name) => brandByFile[name.toLowerCase()]
 /* ---------- DATA ---------- */
 const brand = {
     name: 'Foton',
-    logo: 'foton.png',
+    logo: 'Foton-Logo.png',
     //inquireHref: '/contact-us?brand=FTN&name=Foton',
     inquireHref: '/foton-contact-us',
     privacyHref: '/foton-metro-clark-data-privacy-notice',
@@ -207,12 +207,12 @@ export default function Foton() {
                     <div className="min-w-0 lg:col-span-9 lg:pr-10">
                         {/* brand logo */}
                         <Reveal direction="zoom">
-                            <div className="flex h-44 items-center justify-center border-2 border-neutral-300 bg-[#cecece] md:h-56">
+                            <div className="flex h-44 items-center justify-center border-2 border-neutral-300 bg-[#e5e5e5] md:h-56">
                                 {logo ? (
                                     <img
                                         src={logo}
                                         alt={brand.name}
-                                        className="w-32 max-w-full object-contain md:w-44"
+                                        className="w-32 max-w-full object-contain mix-blend-multiply md:w-44"
                                     />
                                 ) : (
                                     <span className="text-4xl font-bold text-lag-dark">{brand.name}</span>

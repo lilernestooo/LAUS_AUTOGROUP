@@ -33,6 +33,8 @@ import aprilia from '../assets/brand/a-m.png'
 import peugeot_motor from '../assets/brand/peugeot-motor.png'
 import cf_moto from '../assets/brand/cf-moto.png'
 import ape from '../assets/brand/piaggio.png'
+import omoda from "../assets/omoda/omoda.png";
+import icaur from "../assets/icaur/icaur.png";
 
 import carmix from '../assets/partners/carmix.png'
 import cg_partners from '../assets/partners/cg-partners.jpg'
@@ -42,6 +44,12 @@ import bg_partners from '../assets/partners/cw-service-auto-partners-bg-1.jpg'
 import banner1 from '../assets/banners/45thAnniversary_Banner1902x609_1-min.jpg'
 import banner01 from '../assets/banners/50Years LausGroup.png'
 import banner02 from '../assets/banners/50Years LausGroup_1.png'
+import banner03 from '../assets/banners/Hero-Hyundai.jpg'
+import banner04 from '../assets/banners/HERO-JETOUR.jpg'
+import banner005 from '../assets/banners/Hero-ford.png'
+import banner06 from '../assets/banners/hero-carworld.jpg'
+import banner07 from '../assets/banners/HERO-Suzuki.jpg'
+import banner08 from '../assets/banners/Hero-Kia.jpg'
 import banner2 from '../assets/banners/CW_Banner.jpg'
 import banner3 from '../assets/banners/Geely.jpg'
 import banner4 from '../assets/banners/MAZDA.jpg'
@@ -85,18 +93,27 @@ function Photo({ src, alt = '', label = 'Photo', size, className = '', fit = 'co
 
 /* ---------- BANNERS: the carousel shows them in this order ---------- */
 const banners = [
-  banner02, banner2, banner3, banner4, banner5, banner6,
-  banner7, banner8, banner9, banner10, banner11, banner12,
+  banner02, banner2, banner03, banner4, banner005, banner04,
+  banner08, banner07, banner06, banner10, banner11, banner12,
 ]
+
+const fitWhole = new Set([banner005, banner03, banner04, banner06, banner07, banner08])
+const FIT_ZOOM = 1.0
 
 const cars = [
   { name: 'Mitsubishi Motors', src: mitsubishi }, { name: 'Suzuki', src: suzuki }, { name: 'Chevrolet', src: chevrolet },
   { name: 'Ford', src: ford }, { name: 'Foton', src: foton },
   { name: 'Chery', src: chery }, { name: 'Hyundai', src: hyundai }, { name: 'Kia', src: kia },
   { name: 'Mazda', src: mazda }, { name: 'BMW', src: bmw }, { name: 'Changhe', src: changhe },
-  { name: 'Jetour', src: jetour }, { name: 'Fuso', src: fuso }, { name: 'Haima', src: haima },
-  { name: 'Jeep', src: jeep }, { name: 'MINI', src: mini }, { name: 'Peugeot', src: peugeot },
-  { name: 'Lynk & Co', src: Lynk }, { name: 'Volkswagen', src: volkswagen }, { name: 'Geely', src: geely },
+  { name: 'Jetour', src: jetour }, { name: 'Fuso', src: fuso }, 
+  { name: 'Haima', src: haima },
+  //{ name: 'Jeep', src: jeep }, 
+  { name: 'MINI', src: mini }, 
+  //{ name: 'Peugeot', src: peugeot },
+  { name: 'Lynk & Co', src: Lynk }, 
+  { name: 'Geely', src: geely },
+  { name: 'Omoda and Jaecoo ', src: omoda }, 
+  { name: 'icaur', src: icaur },
 ]
 
 const bikes = [
@@ -145,7 +162,7 @@ function Hero() {
   const locked = useRef(false)
 
   const slides = [banners[total - 1], ...banners, banners[0]]
-  const active = (pos - 1 + total) % total // real index 0..total-1
+  const active = (pos - 1 + total) % total 
 
   const reduceMotion =
     typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -264,18 +281,32 @@ function Hero() {
           return (
             <div
               key={`${idx}-${src}`}
-              className="h-full w-full shrink-0 grow-0 basis-full"
+              className="relative h-full w-full shrink-0 grow-0 basis-full overflow-hidden"
               role="group"
               aria-roledescription="slide"
               aria-label={`${realIdx + 1} of ${total}`}
               aria-hidden={isClone || realIdx !== active}
             >
+              {/* blurred, darkened copy fills the empty space beside a banner that is shown whole */}
+              {fitWhole.has(src) && (
+                <>
+                  <img
+                    src={src}
+                    alt=""
+                    aria-hidden
+                    draggable="false"
+                    className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70 blur-xl"
+                  />
+                  <div aria-hidden className="absolute inset-0 bg-black/60" />
+                </>
+              )}
               <img
                 src={src}
                 alt={isClone ? '' : `Banner ${realIdx + 1}`}
                 loading={realIdx === 0 && !isClone ? 'eager' : 'lazy'}
                 draggable="false"
-                className="h-full w-full object-cover"
+                className={`relative h-full w-full ${fitWhole.has(src) ? 'object-contain' : 'object-cover'}`}
+                style={fitWhole.has(src) ? { transform: `scale(${FIT_ZOOM})` } : undefined}
               />
             </div>
           )

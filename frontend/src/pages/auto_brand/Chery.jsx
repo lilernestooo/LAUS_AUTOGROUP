@@ -119,7 +119,7 @@ export default function Chery() {
                   <img
                     src={logo}
                     alt={brand.name}
-                    className="w-40 max-w-full object-contain md:w-52"
+                    className="w-48 max-w-full object-contain md:w-64"
                   />
                 ) : (
                   <span className="text-4xl font-bold text-lag-dark">{brand.name}</span>

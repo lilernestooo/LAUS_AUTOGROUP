@@ -47,6 +47,7 @@ import Suzuki from './pages/auto_brand/Suzuki'
 import SuzukiModel from './pages/auto_brand/SuzukiModel'
 import Volkswagen from './pages/auto_brand/Volkswagen'
 import VolkswagenModel from './pages/auto_brand/VolkswagenModel'
+import Omoda from './pages/auto_brand/Omoda'
 import NewsPage from './pages/NewsPage'
 import AdminPage from './pages/AdminPage'
 import SpecialOffers from './pages/SpecialOffers'
@@ -111,6 +112,7 @@ const BRAND_NAMES = {
   mini: 'MINI',
   fuso: 'FUSO',
   carmix: 'Carmix',
+  omoda: 'Omoda & Jaecoo',
   'hyundai-passenger-cars': 'Hyundai Passenger Cars',
   'hyundai-trucks-and-buses': 'Hyundai Trucks and Buses',
 }
@@ -170,6 +172,7 @@ const CONTACTS = [
   { path: 'peugeot-contact-us', code: 'PGT', label: 'Peugeot' },
   { path: 'suzuki-contact-us', code: 'SUZ', label: 'Suzuki' },
   { path: 'volkswagen-contact-us', code: 'VLKS', label: 'Volkswagen' },
+  { path: 'omoda-contact-us', code: 'OMD', label: 'Omoda & Jaecoo' }, // OMD is a guess: use the real CRM brand code
 ]
 
 /* ---------- 404 PAGE ---------- */
@@ -351,6 +354,7 @@ export default function App() {
         <Route path="/brands/suzuki/:model" element={<SuzukiModel />} />
         <Route path="/brands/volkswagen" element={<Volkswagen />} />
         <Route path="/brands/volkswagen/:model" element={<VolkswagenModel />} />
+        <Route path="/brands/omoda" element={<Omoda />} />
 
         <Route path="/brands/:slug" element={<BrandRoute />} />
         <Route path="/brands/:slug/:model" element={<BrandModelRoute />} />
