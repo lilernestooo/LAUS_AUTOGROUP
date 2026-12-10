@@ -1,8 +1,89 @@
 import Reveal from '../components/Reveal'
-import brandsImg from '../assets/about/LAG-LOGO.png'
 import dealerMap from '../assets/about/Dealership-Map-5-19-2026.jpg'
 
+import mitsubishi from '../assets/brand/mitsubishi.png'
+import suzuki from '../assets/brand/suzuki.png'
+import chevrolet from '../assets/brand/chevrolet.png'
+import ford from '../assets/brand/ford.png'
+import foton from '../assets/brand/foton.png'
+import chery from '../assets/brand/Chery-260x139.png'
+import hyundai from '../assets/brand/hyundai.png'
+import kia from '../assets/brand/kia.png'
+import mazda from '../assets/brand/mazda.png'
+import bmw from '../assets/brand/bmw.png'
+import changhe from '../assets/brand/changhe.png'
+import jetour from '../assets/brand/jetour-home.png'
+import fuso from '../assets/brand/fuso.png'
+import haima from '../assets/brand/haima.png'
+import mini from '../assets/brand/mini.png'
+import Lynk from '../assets/brand/Lynk.png'
+import geely from '../assets/brand/Geely.png'
+import omoda from '../assets/omoda/omoda.png'
+import icaur from '../assets/icaur/icaur.png'
+
+import harley from '../assets/brand/HarleyDavidson.png'
+import bmw_motorrad from '../assets/brand/BMW_Motorrad.png'
+import vespa from '../assets/brand/Vespa.png'
+import triumph from '../assets/brand/triumph.png'
+import aprilia from '../assets/brand/a-m.png'
+import peugeot_motor from '../assets/brand/peugeot-motor.png'
+import cf_moto from '../assets/brand/cf-moto.png'
+import ape from '../assets/brand/piaggio.png'
+
 const titleStyle = 'font-semibold tracking-tight text-[#111]'
+
+/* ---------- BRANDS: add or remove a line to change what is shown ---------- */
+const cars = [
+  { name: 'Mitsubishi Motors', src: mitsubishi },
+  { name: 'Suzuki', src: suzuki },
+  { name: 'Chevrolet', src: chevrolet },
+  { name: 'Ford', src: ford },
+  { name: 'Foton', src: foton },
+  { name: 'Chery', src: chery },
+  { name: 'Hyundai', src: hyundai },
+  { name: 'Kia', src: kia },
+  { name: 'Mazda', src: mazda },
+  { name: 'BMW', src: bmw },
+  { name: 'Changhe', src: changhe },
+  { name: 'Jetour', src: jetour },
+  { name: 'Fuso', src: fuso },
+  { name: 'Haima', src: haima },
+  { name: 'MINI', src: mini },
+  { name: 'Lynk & Co', src: Lynk },
+  { name: 'Geely', src: geely },
+  { name: 'Omoda and Jaecoo', src: omoda, dark: true },
+  { name: 'icaur', src: icaur },
+]
+
+const bikes = [
+  { name: 'Harley-Davidson', src: harley },
+  { name: 'BMW Motorrad', src: bmw_motorrad },
+  { name: 'Vespa', src: vespa },
+  { name: 'Triumph', src: triumph },
+  { name: 'Aprilia / Moto Guzzi', src: aprilia },
+  { name: 'Peugeot Motocycles', src: peugeot_motor },
+  { name: 'CFMOTO', src: cf_moto },
+  { name: 'Piaggio Ape', src: ape },
+]
+
+function BrandGroup({ title, items }) {
+  return (
+    <div className="mb-8 last:mb-0">
+      <h3 className="mb-4 text-sm font-semibold text-[#555]">{title}</h3>
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+        {items.map((b) => (
+          <div
+            key={b.name}
+            className={`flex h-24 items-center justify-center border border-neutral-200 p-3 ${b.dark ? 'bg-neutral-500' : 'bg-white'}`}
+          >
+            <img src={b.src} alt={b.name} loading="lazy" className="h-full w-full object-contain" />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 function SectionTitle({ eyebrow, title }) {
   return (
@@ -117,16 +198,9 @@ export default function AboutUs() {
           <SectionTitle eyebrow="What we offer" title="Our Brands" />
 
           <Reveal direction="up" delay={100}>
-            <div className="group relative overflow-hidden rounded-2xl bg-white p-3 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.2)] ring-1 ring-black/5 transition duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_-15px_rgba(0,0,0,0.3)] md:p-4">
-              <div className="aspect-[2/1] w-full overflow-hidden md:aspect-[7/2]">
-                <img
-                  src={brandsImg}
-                  alt="LausAutoGroup car and motorcycle brands"
-                  className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-              <Shine />
+            <div className="rounded-xl bg-white p-5 shadow-sm ring-1 ring-black/10 md:p-8">
+              <BrandGroup title="Automobiles" items={cars} />
+              <BrandGroup title="Motorcycles" items={bikes} />
             </div>
           </Reveal>
 
