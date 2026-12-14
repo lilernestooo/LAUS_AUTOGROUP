@@ -59,6 +59,7 @@ const brand = {
         { label: 'Sales:', numbers: ['+63 918 854 2708'] },
         { label: 'Ext Lines-Fax:', numbers: ['+63 45 963 9622', '+63 45 961 3937'] },
       ],
+      email: 'immejia@lausgroup.com.ph',
       facebook: {
         name: 'Chevrolet Baguio',
         followers: '2,665',
@@ -76,6 +77,7 @@ const brand = {
         { label: 'Fax:', numbers: ['+63 45 860 2000'] },
         { label: 'Service:', numbers: ['+63 918 854 2309'] },
       ],
+      email: 'mvbueno@lausgroup.com.ph',
       facebook: {
         name: 'Chevrolet Dagupan',
         followers: '5,246',
@@ -194,6 +196,17 @@ function DealerBlock({ dealer, first }) {
               ))}
             </p>
           ))}
+          {dealer.email && (
+            <p>
+              e-Mail Address:
+              <a
+                href={`mailto:${dealer.email}`}
+                className="block break-all transition-colors hover:text-lag-red"
+              >
+                {dealer.email}
+              </a>
+            </p>
+          )}
         </div>
       </Reveal>
 

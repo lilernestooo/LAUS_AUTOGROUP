@@ -34,11 +34,12 @@ const changhe = {
   dealers: [
     {
       name: 'Changhe Automobile La Union',
-      address: ['National Highway, Tabtabungao Rosario,', 'La Union'],
+      address: ['National Highway, Tabtabungao Rosario,', 'La Union, 2506'],
       phoneGroups: [
         { label: 'Sales:', numbers: ['0918-854-2640', '(072) 619-4493'] },
         { label: 'Service:', numbers: ['0919-065-4359', '0917-500-6461'] },
       ],
+      email: 'rsdeguzman@lausgroup.com.ph',
       facebook: {
         name: 'Changhe Automobile La Union',
         followers: '1,086',
@@ -264,6 +265,17 @@ export default function Changhe() {
                           ))}
                         </p>
                       ))}
+                      {d.email && (
+                        <p>
+                          e-Mail Address:
+                          <a
+                            href={`mailto:${d.email}`}
+                            className="block break-all transition-colors hover:text-lag-red"
+                          >
+                            {d.email}
+                          </a>
+                        </p>
+                      )}
                     </div>
                   </Reveal>
 

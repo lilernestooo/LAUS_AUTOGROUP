@@ -1,14 +1,15 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import Reveal from './Reveal'
 import logo from '../assets/logo/LAG_WhiteRed_Logo.png'
 
-/* Same routes as the navbar. A link without "to" is a placeholder until its page exists. */
+/* Same routes as the navbar, in alphabetical order. A link without "to" is a placeholder until its page exists. */
 const dealers = [
+  { label: 'BAIC', to: '/brands/baic' },
   { label: 'BMW', to: '/brands/bmw' },
   { label: 'Carmix', to: '/brands/carmix' },
   { label: 'Changhe', to: '/brands/changhe' },
-  { label: 'Chevrolet', to: '/brands/chevrolet' },
   { label: 'Chery', to: '/brands/chery' },
+  { label: 'Chevrolet', to: '/brands/chevrolet' },
   { label: 'Ford', to: '/brands/ford' },
   { label: 'Foton', to: '/brands/foton' },
   { label: 'Fuso', to: '/brands/fuso' },
@@ -16,17 +17,17 @@ const dealers = [
   { label: 'Haima', to: '/brands/haima' },
   { label: 'Hyundai Passenger Cars', to: '/brands/hyundai-passenger-cars' },
   { label: 'Hyundai Trucks and Buses', to: '/brands/hyundai-trucks-and-buses' },
+  { label: 'iCAUR' }, // no page yet (renders as a non-clickable badge)
   //{ label: 'Jeep', to: '/brands/jeep' },
   { label: 'Kia', to: '/brands/kia' },
   { label: 'Mazda', to: '/brands/mazda' },
   { label: 'MINI', to: '/brands/mini' },
   { label: 'Mitsubishi', to: '/brands/mitsubishi' },
+  { label: 'Omoda & Jaecoo', to: '/brands/omoda' },
   //{ label: 'Peugeot', to: '/brands/peugeot' },
   //{ label: 'Piaggio APE' }, // no page yet (also hidden in the navbar)
   { label: 'Suzuki', to: '/brands/suzuki' },
   //{ label: 'Volkswagen', to: '/brands/volkswagen' },
-  { label: 'Omoda & Jaecoo', to: '/brands/omoda' },
-  { label: 'iCAUR' }, // no page yet (renders as a non-clickable badge)
 ]
 
 const badgeClass =
@@ -56,96 +57,58 @@ function DealerBadge({ dealer }) {
   )
 
   return dealer.to ? (
-    <Link to={dealer.to} onClick={() => window.scrollTo({ top: 0 })} className={`${badgeClass} animate-slide-in`}>
+    <Link to={dealer.to} onClick={() => window.scrollTo({ top: 0 })} className={badgeClass}>
       {content}
     </Link>
   ) : (
-    <span className={`${badgeClass} animate-slide-in cursor-default`}>{content}</span>
+    <span className={`${badgeClass} cursor-default`}>{content}</span>
   )
 }
 
 export default function Footer() {
-  const [query, setQuery] = useState('')
-  const q = query.trim().toLowerCase()
-  const results = q ? dealers.filter((d) => d.label.toLowerCase().includes(q)) : dealers
-
   return (
-
     <footer className="bg-lag-dark text-white">
       {/* logo */}
       <div className="mx-auto w-[92%] max-w-[1180px] pt-10">
-        <Link
-          to="/"
-          onClick={() => window.scrollTo({ top: 0 })}
-          aria-label="LausAutoGroup home"
-          className="inline-block transition-transform duration-300 hover:scale-105"
-        >
-          <img src={logo} alt="LausAutoGroup" className="h-14 w-auto md:h-16" />
-        </Link>
+        <Reveal direction="right">
+          <Link
+            to="/"
+            onClick={() => window.scrollTo({ top: 0 })}
+            aria-label="LausAutoGroup home"
+            className="inline-block transition-transform duration-300 hover:scale-105"
+          >
+            <img src={logo} alt="LausAutoGroup" className="h-14 w-auto md:h-16" />
+          </Link>
+        </Reveal>
         <div className="mt-5 h-px w-full bg-[#3a3d48]" />
       </div>
 
       <div className="mx-auto w-[92%] max-w-[1180px] py-10">
-        {/* search (dealer brands only) */}
-        <h3 className="mb-4 text-xl">Search for:</h3>
-        <div className="relative w-full max-w-xl">
-          <svg
-            className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-neutral-400"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          >
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-4-4" />
-          </svg>
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search for dealer brands"
-            aria-label="Search for dealer brands"
-            className="w-full bg-white py-3.5 pr-11 pl-11 text-sm text-neutral-800 outline-none transition-shadow placeholder:text-neutral-400 focus:ring-2 focus:ring-lag-red"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              aria-label="Clear search"
-              className="absolute top-1/2 right-3 grid h-6 w-6 -translate-y-1/2 cursor-pointer place-items-center rounded-full text-neutral-500 transition-colors hover:bg-lag-red hover:text-white"
-            >
-              ✕
-            </button>
-          )}
-        </div>
-
-        {/* dealer links: matching brands show up as badges */}
-        <div className="mt-10 mb-4 flex items-center gap-3">
-          <h3 className="text-xl">Dealer Links</h3>
-          {results.length > 0 && (
+        {/* dealer links */}
+        <Reveal direction="left">
+          <div className="mb-4 flex items-center gap-3">
+            <h3 className="text-xl">Dealer Links</h3>
             <span className="rounded-full bg-lag-red px-2.5 py-0.5 text-xs font-bold">
-              {results.length}
+              {dealers.length}
             </span>
-          )}
-        </div>
-        <div className="mb-1 h-[3px] w-12 rounded bg-lag-red" />
+          </div>
+          <div className="mb-1 h-[3px] w-12 rounded bg-lag-red" />
+        </Reveal>
 
-        <div className="mt-5 flex min-h-[48px] flex-wrap items-center gap-3" aria-live="polite">
-          {results.map((d) => (
-            <DealerBadge key={d.label} dealer={d} />
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          {dealers.map((d, i) => (
+            <Reveal key={d.label} direction="zoom" delay={(i % 6) * 70}>
+              <DealerBadge dealer={d} />
+            </Reveal>
           ))}
-          {q && results.length === 0 && (
-            <p className="text-sm text-neutral-400">No dealer brand found for “{query.trim()}”.</p>
-          )}
         </div>
       </div>
 
-      <div className="border-t border-[#3a3d48] py-7 text-center text-sm">
-        Copyright © 2026 LausAutoGroup All Rights Reserved.
-      </div>
+      <Reveal direction="up">
+        <div className="border-t border-[#3a3d48] py-7 text-center text-sm">
+          Copyright © 2026 LausAutoGroup All Rights Reserved.
+        </div>
+      </Reveal>
     </footer>
   )
 }

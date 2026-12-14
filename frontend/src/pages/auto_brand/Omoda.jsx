@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal from '../../components/Reveal'
 import FacebookPage from '../../components/FacebookPage'
@@ -19,12 +18,11 @@ const omoda = {
   logo: 'omoda.png', // wide logo in the banner box
   inquireHref: '/omoda-contact-us',
   privacyHref: '#', // replace with the real Data Privacy Notice link
-  categories: ['SUV'],
   models: [
-    { name: 'Jaecoo J5', category: 'SUV', slug: null, image: 'J5.png' },
-    { name: 'Jaecoo J5 EV', category: 'SUV', slug: null, image: 'J5 EV.png' },
-    { name: 'Jaecoo J5 SHS', category: 'SUV', slug: null, image: 'J5 SHS.png' },
-    { name: 'Jaecoo J6', category: 'SUV', slug: null, image: 'J6.png' },
+    { name: 'Jaecoo J5', slug: null, image: 'J5.png' },
+    { name: 'Jaecoo J5 EV', slug: null, image: 'J5 EV.png' },
+    { name: 'Jaecoo J5 SHS', slug: null, image: 'J5 SHS.png' },
+    { name: 'Jaecoo J6', slug: null, image: 'J6.png' },
   ],
   dealer: {
     name: 'Omoda & Jaecoo Clark',
@@ -37,7 +35,7 @@ const omoda = {
     facebook: {
       name: 'Omoda & Jaecoo Clark',
       href: 'https://www.facebook.com/omodajaecooclark',
-      height: 500,
+      height: 150,
     },
   },
 }
@@ -85,14 +83,10 @@ function ModelCard({ model }) {
 }
 
 export default function Omoda() {
-  const [active, setActive] = useState(ALL)
   const logo = getImg(omoda.logo)
   const d = omoda.dealer
 
-  const shown =
-    active === ALL ? omoda.models : omoda.models.filter((m) => m.category === active)
-  const countOf = (c) =>
-    c === ALL ? omoda.models.length : omoda.models.filter((m) => m.category === c).length
+  const shown = omoda.models
 
   return (
     <main className="overflow-x-clip">
@@ -148,41 +142,21 @@ export default function Omoda() {
             {/* models panel */}
             <Reveal direction="up" delay={100}>
               <div className="mt-10 overflow-hidden border border-neutral-200 bg-[#f8f8f8] md:mt-14 md:grid md:grid-cols-[190px_1fr]">
-                {/* categories */}
                 <div>
-                  <div className="flex items-center gap-3 px-5 py-4 text-sm text-[#555]">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                      <path d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                    All Models
-                  </div>
                   <ul className="flex overflow-x-auto md:block md:overflow-visible">
-                    {[ALL, ...omoda.categories].map((c) => (
-                      <li key={c} className="shrink-0 md:shrink">
-                        <button
-                          type="button"
-                          onClick={() => setActive(c)}
-                          aria-pressed={active === c}
-                          className={`flex w-full cursor-pointer items-center justify-between gap-3 border-b border-l-4 border-b-white/20 px-5 py-4 text-left text-sm whitespace-nowrap transition-all duration-300 md:whitespace-normal ${active === c
-                            ? 'border-l-lag-red bg-lag-red text-white'
-                            : 'border-l-transparent bg-[#2b2b2b] text-white hover:border-l-lag-red hover:bg-neutral-700 hover:pl-7'
-                            }`}
-                        >
-                          <span>{c}</span>
-                          <span
-                            className={`rounded-full px-2 py-0.5 text-[11px] ${active === c ? 'bg-white/25' : 'bg-white/10 text-neutral-300'
-                              }`}
-                          >
-                            {countOf(c)}
-                          </span>
-                        </button>
-                      </li>
-                    ))}
+                    <li className="shrink-0 md:shrink">
+                      <div className="flex w-full items-center justify-between gap-3 border-b border-l-4 border-b-white/20 border-l-lag-red bg-lag-red px-5 py-4 text-left text-sm whitespace-nowrap text-white md:whitespace-normal">
+                        <span>{ALL}</span>
+                        <span className="rounded-full bg-white/25 px-2 py-0.5 text-[11px]">
+                          {omoda.models.length}
+                        </span>
+                      </div>
+                    </li>
                   </ul>
                 </div>
 
                 {/* model grid: replays the reveal when the category changes */}
-                <div key={active} className="min-h-[300px] p-3 md:p-4">
+                <div className="min-h-[300px] p-3 md:p-4">
                   {shown.length === 0 ? (
                     <p className="py-16 text-center text-[#888]">No models in this category yet.</p>
                   ) : (

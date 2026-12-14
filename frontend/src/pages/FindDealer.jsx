@@ -4,11 +4,12 @@ import Reveal from '../components/Reveal'
 /* ---------- DATA ----------
    D(brand, name, address, [[label, 'line | line'], ...], email)
    Lines with a real phone number become tap-to-call links; the rest ("Local Nos: 112", "to 42") stay plain text. */
-const D = (brand, name, address, phones, email) => ({
+const D = (brand, name, address, phones, email, map) => ({
   brand,
   name,
   address,
   email,
+  map, 
   phones: phones.map(([label, nums]) => ({ label, lines: nums.split(' | ') })),
 })
 
@@ -21,9 +22,6 @@ const REGIONS = [
         ['Mobile No:', '+63 918 854 2453'],
         ['Service / Parts & Accessories:', '+63 918 854 2213'],
       ]),
-      D('Nissan', 'Nissan Baguio', 'Marcos Highway, Tuba, Benguet, Philippines 2603', [
-        ['Mobile No:', '+63 918 854 2370 | +63 917 805 1525'],
-      ]),
       D('Chevrolet', 'Chevrolet Baguio', '125 Marcos Highway, Brgy. Poblacion, Tuba, Benguet, Philippines 2603', [
         ['Mobile No:', '+63 918 854 2708'],
       ]),
@@ -32,12 +30,6 @@ const REGIONS = [
   {
     id: 'Bataan',
     dealers: [
-      D('Nissan', 'Nissan Bataan', 'Mc Arthur Highway, Culis, Hermosa, Bataan, Philippines 2111', [
-        ['Sales:', '+63 918 854 2762'],
-        ['After Sales:', '+63 918 854 2749'],
-        ['Parts:', '+63 908 814 8024'],
-        ['Customer Service:', '+63 918 854 2751'],
-      ]),
       D('Haima', 'Haima Bataan', 'Roman Highway, Palihan, Hermosa, Bataan, Philippines 2111', [
         ['Trunk Line:', '+63 47 491 4501'],
         ['Mobile No:', '+63 918 854 2943'],
@@ -114,9 +106,6 @@ const REGIONS = [
         ['After Sales:', '+63 918 854 2707 | +63 918 854 2327'],
         ['Parts:', '+63 999 223 0335'],
         ['Customer Service:', '+63 919 065 8864'],
-      ]),
-      D('Nissan', 'Nissan Ilocos Norte', 'National Highway, Brgy. 19, San Lorenzo, San Nicolas, Ilocos Norte, Philippines', [
-        ['Sales:', '+63 999 229 7681 | 077 600 2921 | +63 998 587 8285 | 077 670 2921'],
       ]),
     ],
   },
@@ -263,11 +252,6 @@ const REGIONS = [
       D('Kia', 'Kia Clark', 'LGC Automotive Services Building, M.A. Roxas Avenue, Clark, Pampanga, Philippines', [
         ['Business Manager:', '+63 998 587 8258'],
       ]),
-      D('Nissan', 'Nissan Clark', 'LGC Automotive Services Building, M.A. Roxas Highway, Clark Freeport Zone, Pampanga, Philippines', [
-        ['Sales:', '0919 065 8130 | 0918 854 2997'],
-        ['Parts:', '0998 539 7266'],
-        ['Customer Service:', '0919 065 0013 | 0999 226 6049'],
-      ]),
       D('Suzuki', 'Suzuki Auto Clark Satellite', 'LGC Automotive Services Bldg., M.A. Roxas Highway, Clark Freeport Zone 2009, Pampanga', [
         ['Sales:', '+63 918 854 2967 | +63 918 854 2978'],
         ['After Sales:', '+63 918 854 2252'],
@@ -290,21 +274,6 @@ const REGIONS = [
         ['Parts:', '+63 908 889 4095'],
         ['Customer Service:', '+63 919 065 0028'],
       ]),
-      D('Jeep', 'Jeep Pampanga', 'Levy P. Laus Corporate Center, Event Centre Blvd., LausGroup Complex, San Fernando, Pampanga 2000', [
-        ['Mobile Number:', '+63 919 069 7716'],
-      ]),
-      D('Jeep', 'Jeep Clark', 'LGC Automotive Services Bldg., MA Roxas Highway, Clark Freeport Zone, Pampanga', [
-        ['Sales:', '+63 998 590 2658 | +63 999 223 0297'],
-        ['After Sales:', '045 499 5562'],
-        ['Parts:', '+63 999 223 0296'],
-        ['Customer Service:', '+63 999 223 0298'],
-      ]),
-      D('Volkswagen', 'Volkswagen Pampanga', 'McArthur Highway, Dolores, City of San Fernando, Pampanga', [
-        ['Sales:', '+63 918 854 2163 | +63 918 854 2162'],
-        ['After Sales:', '+63 918 854 2162 | +63 918 854 2976'],
-        ['Parts:', '+63 918 854 2976'],
-        ['Customer Service:', '+63 918 854 2134'],
-      ]),
       D('Haima', 'Haima Pampanga', 'Jose Abad Santos Avenue, City of San Fernando, Pampanga, Philippines 2000', [
         ['Sales:', '+63 918 854 2215'],
         ['After Sales:', '+63 999 885 0919'],
@@ -314,6 +283,25 @@ const REGIONS = [
       D('Geely', 'Geely Pampanga', 'Jose Abad Santos Avenue, Macabacle, Bacolor, Pampanga', [
         ['Sales:', '0918 854 2766'],
       ]),
+      D(
+        'BAIC',
+        'BAIC Bacolor',
+        'Jose Abad Santos Avenue (JASA), Brgy. Cabalantian, Bacolor, Pampanga',
+        [
+          ['Hotline:', '0917 189 2242'],
+          ['Mobile No:', '0920 972 9027'],
+        ],
+        undefined, // no email
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3005.5340692533673!2d120.6656305737722!3d15.020096666671085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f700676d1613%3A0xf809e4e02e89f396!2sBAIC%20Bacolor!5e1!3m2!1sen!2sph!4v1797209597797!5m2!1sen!2sph'
+      ),
+            D(
+        'Omoda & Jaecoo',
+        'Omoda & Jaecoo Clark',
+        'LGC Automotive Services Bldg., Manuel A. Roxas Highway, Clark Freeport Zone, Pampanga 2009',
+        [['Mobile No:', '0919 062 0753']],
+        'rpdungo@lausgroup.com.ph',
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3003.42655631183!2d120.56350187377603!3d15.169105062908288!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f30063b658b9%3A0x2db407d448660596!2sOmoda%20%26%20Jaecoo%20Clark!5e1!3m2!1sen!2sph!4v1797209953468!5m2!1sen!2sph'
+      ),
       D('Foton', 'Foton Bacolor', 'Jose Abad Santos Avenue, Bacolor, Pampanga', [
         ['Sales:', '+63 908 810 8573'],
         ['After Sales:', '+63 908 865 4402'],
@@ -325,9 +313,6 @@ const REGIONS = [
         ['After Sales:', '0918 854 2904'],
         ['Parts:', '0919 065 0054'],
         ['Customer Service:', '0919 065 0054 | 0918 854 2904'],
-      ]),
-      D('Peugeot', 'Peugeot Pampanga', 'Levy P. Laus Corporate Center, Event Centre Blvd., LausGroup Complex, Jose Abad Santos Ave., San Fernando, Pampanga 2000', [
-        ['Sales:', '+63 999 223 0313'],
       ]),
       D('Changhe', 'Changhe Automobile Angeles', 'McArthur Highway, corner San Pablo St., Brgy. Claro M. Recto, Angeles City, Pampanga', [
         ['Telephone:', '(045) 409 0794'],
@@ -415,6 +400,7 @@ const ALL = 'All'
 const isPhone = (s) => s.replace(/\D/g, '').length >= 9 && !/\bto\b/i.test(s)
 const telHref = (s) => `tel:${s.replace(/[^+\d]/g, '')}`
 const mapSrc = (d) =>
+  d.map ||
   `https://maps.google.com/maps?q=${encodeURIComponent(`${d.name} ${d.address}`)}&t=&z=15&ie=UTF8&iwloc=&output=embed`
 
 /* ---------- ONE DEALER CARD ---------- */

@@ -9,6 +9,7 @@ import Home from './pages/Home'
 import AboutUs from './pages/AboutUs'
 import Awards from './pages/Awards'
 import AutoPartners from './pages/AutoPartners'
+import Baic from './pages/auto_brand/BAIC'
 import Brand from './pages/auto_brand/BMW'
 import BMWModel from './pages/auto_brand/BMWModel'
 import Carmix from './pages/auto_brand/Carmix'
@@ -106,8 +107,8 @@ const TITLES = {
   [ADMIN_PATH]: 'LausAutoGroup Login',
 }
 
-// brand names that are not plain "First-letter-capital" words
 const BRAND_NAMES = {
+  baic: 'BAIC',
   bmw: 'BMW',
   mini: 'MINI',
   fuso: 'FUSO',
@@ -150,8 +151,8 @@ function PageTitle() {
   return null
 }
 
-/* ---------- CLEAN CONTACT ADDRESSES: /bmw-contact-us ---------- */
 const CONTACTS = [
+  { path: 'baic-contact-us', code: 'BAIC', label: 'BAIC' },
   { path: 'bmw-contact-us', code: 'BMW', label: 'Premier Cars BMW' },
   { path: 'carmix-contact-us', code: 'MIX', label: 'Carmix' },
   { path: 'changhe-contact-us', code: 'CGH', label: 'Changhe' },
@@ -318,6 +319,7 @@ export default function App() {
         <Route path="/find-dealer-location" element={<FindDealer />} />
 
         {/* brands: every specific route stays above /brands/:slug */}
+        <Route path="/brands/baic" element={<Baic />} />
         <Route path="/brands/carmix" element={<Carmix />} />
         <Route path="/brands/changhe" element={<Changhe />} />
         <Route path="/brands/changhe/:model" element={<ChangheModel />} />
