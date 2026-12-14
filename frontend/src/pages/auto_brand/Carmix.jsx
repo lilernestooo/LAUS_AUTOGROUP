@@ -25,6 +25,7 @@ const carmix = {
     { label: 'Trunk Line:', numbers: ['+63 45 861 4775', '+63 45 961 7746'] },
     { label: 'Ext Lines-Fax:', numbers: ['+63 45 963 9622', '+63 45 961 3937'] },
   ],
+  email: 'edolalia@lausgroup.com.ph',
     //inquireHref: '/contact-us?brand=MIX&name=Carmix', 
     inquireHref: '/carmix-contact-us',
   privacyHref: 'https://carmixlausgroup.com.ph/data-privacy-notice/', 
@@ -140,6 +141,17 @@ export default function Carmix() {
                       ))}
                     </p>
                   ))}
+                  {carmix.email && (
+                    <p>
+                      e-Mail Address:
+                      <a
+                        href={`mailto:${carmix.email}`}
+                        className="block break-all transition-colors hover:text-lag-red"
+                      >
+                        {carmix.email}
+                      </a>
+                    </p>
+                  )}
                 </div>
               </Reveal>
 

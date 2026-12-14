@@ -47,8 +47,9 @@ const brand = {
   ],
   dealer: {
     name: 'Chery Pampanga',
-    address: ['Jose Abad Santos Street, San Fernando', 'City, Pampanga, Bacolor, Philippines'],
+    address: ['Jose Abad Santos Ave, Bacolor, Pampanga , 2001'],
     phones: [{ label: 'Sales:', numbers: ['0918 854 2256'] }],
+    email: 'emdelrosario@lausgroup.com.ph',
     facebook: {
       name: 'Chery Bacolor Pampanga',
       href: 'https://www.facebook.com/CheryBacolorPampanga/',
@@ -233,6 +234,17 @@ export default function Chery() {
                       ))}
                     </p>
                   ))}
+                  {dealer.email && (
+                    <p>
+                      e-Mail Address:
+                      <a
+                        href={`mailto:${dealer.email}`}
+                        className="block break-all transition-colors hover:text-lag-red"
+                      >
+                        {dealer.email}
+                      </a>
+                    </p>
+                  )}
                 </div>
               </Reveal>
 

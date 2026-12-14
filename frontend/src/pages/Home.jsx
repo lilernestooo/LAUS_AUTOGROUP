@@ -35,6 +35,7 @@ import cf_moto from '../assets/brand/cf-moto.png'
 import ape from '../assets/brand/piaggio.png'
 import omoda from "../assets/omoda/omoda.png";
 import icaur from "../assets/icaur/icaur.png";
+import baic from "../assets/baic/Baic.png";
 
 import carmix from '../assets/partners/carmix.png'
 import cg_partners from '../assets/partners/cg-partners.jpg'
@@ -114,6 +115,7 @@ const cars = [
   { name: 'Geely', src: geely },
   { name: 'Omoda and Jaecoo ', src: omoda }, 
   { name: 'icaur', src: icaur },
+  { name: 'BAIC', src: baic, invert: true, small: true }, 
 ]
 
 const bikes = [
@@ -421,9 +423,15 @@ function BrandGroup({ title, items }) {
             <div
               role="img"
               aria-label={b.name}
-              className="relative flex h-[96px] items-center justify-center overflow-hidden p-1.5 md:h-[130px] md:p-2"
+              className={`relative flex h-[96px] items-center justify-center overflow-hidden p-1.5 md:h-[130px] md:p-2 ${b.small ? 'px-6 md:px-10' : ''}`}
             >
-              <Photo src={b.src} alt={b.name} label={`LOGO – ${b.name}`} fit="contain" />
+              <Photo
+                src={b.src}
+                alt={b.name}
+                label={`LOGO – ${b.name}`}
+                fit="contain"
+                className={b.invert ? 'brightness-0' : ''}
+              />
               <LogoShine delay={idx * 0.35} />
             </div>
 

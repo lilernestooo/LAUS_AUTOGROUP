@@ -20,6 +20,7 @@ import Lynk from '../assets/brand/Lynk.png'
 import geely from '../assets/brand/Geely.png'
 import omoda from '../assets/omoda/omoda.png'
 import icaur from '../assets/icaur/icaur.png'
+import baic from '../assets/baic/Baic.png'
 
 import harley from '../assets/brand/HarleyDavidson.png'
 import bmw_motorrad from '../assets/brand/BMW_Motorrad.png'
@@ -43,7 +44,7 @@ const cars = [
   { name: 'Hyundai', src: hyundai },
   { name: 'Kia', src: kia },
   { name: 'Mazda', src: mazda },
-  { name: 'BMW', src: bmw },
+  { name: 'BMW', src: bmw, badge: true },
   { name: 'Changhe', src: changhe },
   { name: 'Jetour', src: jetour },
   { name: 'Fuso', src: fuso },
@@ -51,8 +52,9 @@ const cars = [
   { name: 'MINI', src: mini },
   { name: 'Lynk & Co', src: Lynk },
   { name: 'Geely', src: geely },
-  { name: 'Omoda and Jaecoo', src: omoda, dark: true },
+  { name: 'Omoda and Jaecoo', src: omoda, invert: true },
   { name: 'icaur', src: icaur },
+  { name: 'BAIC', src: baic, invert: true },
 ]
 
 const bikes = [
@@ -68,16 +70,37 @@ const bikes = [
 
 function BrandGroup({ title, items }) {
   return (
-    <div className="mb-8 last:mb-0">
-      <h3 className="mb-4 text-sm font-semibold text-[#555]">{title}</h3>
+    <div className="mb-10 last:mb-0">
+      {/* group heading with a red dot and a line */}
+      <div className="mb-5 flex items-center gap-3">
+        <span className="h-2 w-2 rounded-full bg-lag-red" />
+        <h3 className="text-sm font-bold tracking-[0.2em] text-[#111] uppercase">{title}</h3>
+        <span className="h-px flex-1 bg-neutral-200" />
+      </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
         {items.map((b) => (
           <div
             key={b.name}
-            className={`flex h-24 items-center justify-center border border-neutral-200 p-3 ${b.dark ? 'bg-neutral-500' : 'bg-white'}`}
+            className="flex flex-col overflow-hidden border border-neutral-200 bg-neutral-100"
           >
-            <img src={b.src} alt={b.name} loading="lazy" className="h-full w-full object-contain" />
+            {/* logo area: same size for every brand */}
+            <div className={`flex h-24 items-center justify-center p-4 ${b.tile || ''}`}>
+              <img
+                src={b.src}
+                alt={b.name}
+                loading="lazy"
+                className={
+                  b.badge
+                    ? 'aspect-square h-full w-auto rounded-full bg-black object-contain p-1'
+                    : `h-full w-full object-contain ${b.invert ? 'brightness-0' : ''}`
+                }
+              />
+            </div>
+            {/* name strip */}
+            <p className="border-t border-neutral-200 bg-white px-2 py-1.5 text-center text-[11px] font-semibold tracking-wide text-[#666] uppercase">
+              {b.name}
+            </p>
           </div>
         ))}
       </div>
