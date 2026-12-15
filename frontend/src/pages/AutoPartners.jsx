@@ -28,6 +28,9 @@ const partners = [
   { name: 'Laus Auto Services', image: 'las-websticky-logo.jpg', fixed: true },
 ]
 
+const sortByName = (list) =>
+  [...list].sort((a, b) => a.name.trim().localeCompare(b.name.trim(), 'en', { sensitivity: 'base' }))
+
 const story = [
   'Is the group’s guiding philosophy that continues to transform the way every dealership conducts business. The dealerships have garnered the special distinction both in the sales and aftersales categories as a testament to their commitment and dedication to excellence, innovation and customer satisfaction.',
   'Through the years, capitalizing on its core values and pursuit of excellence, the LausGroup successfully expanded with other ancillary business units complementing the dynamic growth of its auto dealership. These include CGIC, a non-life insurance company with ISO 9001: 2008 certification, auto financing, Huper-Optik nano-ceramic films, Voltronic motor oil, Carworld Caltex, Goodyear Tire City and Yokohama Pampanga.',
@@ -176,7 +179,7 @@ export default function AutoPartners() {
           </Reveal>
 
           <div className="mt-12 grid grid-cols-2 gap-4 md:mt-16 md:gap-6 lg:grid-cols-4">
-            {partners.map((p, i) => (
+            {sortByName(partners).map((p, i) => (
               <Reveal key={p.name} direction="zoom" delay={(i % 4) * 100} className="h-full">
                 <PartnerCard partner={p} />
               </Reveal>

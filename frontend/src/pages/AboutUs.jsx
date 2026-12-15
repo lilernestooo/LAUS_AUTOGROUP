@@ -68,6 +68,9 @@ const bikes = [
   { name: 'Piaggio Ape', src: ape },
 ]
 
+const sortByName = (list) =>
+  [...list].sort((a, b) => a.name.trim().localeCompare(b.name.trim(), 'en', { sensitivity: 'base' }))
+
 function BrandGroup({ title, items }) {
   return (
     <div className="mb-10 last:mb-0">
@@ -85,11 +88,12 @@ function BrandGroup({ title, items }) {
             className="flex flex-col overflow-hidden border border-neutral-200 bg-neutral-100"
           >
             {/* logo area: same size for every brand */}
-            <div className={`flex h-24 items-center justify-center p-4 ${b.tile || ''}`}>
+            <div className={`flex h-28 items-center justify-center overflow-hidden p-2 ${b.tile || ''}`}>
               <img
                 src={b.src}
                 alt={b.name}
                 loading="lazy"
+                style={b.scale ? { transform: `scale(${b.scale})` } : undefined}
                 className={
                   b.badge
                     ? 'aspect-square h-full w-auto rounded-full bg-black object-contain p-1'
@@ -222,8 +226,8 @@ export default function AboutUs() {
 
           <Reveal direction="up" delay={100}>
             <div className="rounded-xl bg-white p-5 shadow-sm ring-1 ring-black/10 md:p-8">
-              <BrandGroup title="Automobiles" items={cars} />
-              <BrandGroup title="Motorcycles" items={bikes} />
+              <BrandGroup title="Automobiles" items={sortByName(cars)} />
+              <BrandGroup title="Motorcycles" items={sortByName(bikes)} />
             </div>
           </Reveal>
 
