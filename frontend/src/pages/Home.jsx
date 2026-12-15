@@ -133,6 +133,9 @@ const partners = [
   { name: 'Laus Auto Services', src: las_partners, text: 'We offer quality parts and comprehensive service for your satisfaction.', cta: 'VISIT LausAutoServices' },
 ]
 
+const sortByName = (list) =>
+  [...list].sort((a, b) => a.name.trim().localeCompare(b.name.trim(), 'en', { sensitivity: 'base' }))
+
 const container = 'mx-auto w-[92%] max-w-[1180px]'
 
 /* ---------- HERO / BANNER CAROUSEL ----------
@@ -446,8 +449,8 @@ function Brands() {
   return (
     <section className="bg-neutral-400 pt-12 pb-[70px]">
       <div className={container}>
-        <BrandGroup title="Automobiles" items={cars} />
-        <BrandGroup title="Motorcycles" items={bikes} />
+        <BrandGroup title="Automobiles" items={sortByName(cars)} />
+        <BrandGroup title="Motorcycles" items={sortByName(bikes)} />
       </div>
     </section>
   )

@@ -61,13 +61,31 @@ const brand = {
         { label: 'Trunk Line:', numbers: ['+63 44 464 0111'] },
         { label: 'Service:', numbers: ['+63 918 854 2986'] },
       ],
+      hours: [
+        {
+          label: 'Parts Hours:',
+          rows: [
+            { day: 'Monday – Friday', time: '08:30AM – 05:30PM' },
+            { day: 'Saturday', time: '08:30AM – 05:00PM' },
+            { day: 'Sunday', time: 'Closed' },
+          ],
+        },
+      ],
+      email: 'ngherrera@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/fordcabanatuanofficial/',
       fbHeight: 330,
     },
+
     {
       name: 'Ford Clark',
       address: ['LGC Automotive Services Bldg., M.A.', 'Roxas Highway, Clark Freeport Zone 2009'],
-      phones: [{ label: 'Sales:', numbers: ['+63 998 590 0383'] }],
+      phones: [
+        { label: 'Sales:', numbers: ['0998-590-0383'] },
+        { label: 'Service:', numbers: ['0998-587-8486'] },
+        { label: 'Customer Relation:', numbers: ['0998-967-2757', '0998-966-8937'] },
+        { label: 'Parts:', numbers: ['0998-967-0826'] },
+      ],
+      email: 'tpangeles@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/FordClarkOfficial/',
       fbHeight: 330,
     },
@@ -79,6 +97,7 @@ const brand = {
         { label: 'Trunk Line:', numbers: ['+63 75 522 2222'] },
         { label: 'Service:', numbers: ['+63 918 854 2145', '+63 918 854 2165'] },
       ],
+      email: 'dvelasco@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/FordDagupanPage/',
       fbHeight: 330,
     },
@@ -90,6 +109,7 @@ const brand = {
         { label: 'Trunk Line:', numbers: ['+63 77 617 1063'] },
         { label: 'Service:', numbers: ['+63 918 854 2275'] },
       ],
+      email: 'jdduya@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/fordilocosnorte/',
       fbHeight: 330,
     },
@@ -97,9 +117,10 @@ const brand = {
       name: 'Ford Isabela',
       address: ['National Highway, Batal, Santiago City,', 'Isabela 3311, Philippines'],
       phones: [
-        { label: 'Sales:', numbers: ['+63 928 550 0803', '+63 918 854 2374'] },
-        { label: 'Service:', numbers: ['+63 918 854 2398'] },
+        { label: 'Sales:', numbers: ['+63 928 550 0803'] },
+        { label: 'Service:', numbers: ['0917-551-5853', '0918-854-2398'] },
       ],
+      email: 'jmrimando@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/FordIsabelaPage/',
       fbHeight: 330,
     },
@@ -107,11 +128,13 @@ const brand = {
       name: 'Ford Libis',
       address: ['186 E. Rodriguez Jr. Ave., Bagumbayan,', 'Quezon City, 1110, Philippines'],
       phones: [
-        { label: 'Sales:', numbers: ['+63 998 954 2814'] },
-        { label: 'Tel Number:', numbers: ['02 – 86372044'] },
-        { label: 'Service:', numbers: ['+63 998 587 8331'] },
-        { label: 'Parts:', numbers: ['+63 918 8542 239'] },
+        { label: 'Sales:', numbers: ['09989542814'] },
+        { label: 'Service:', numbers: ['09985878331'] },
+        { label: 'CRM:', numbers: ['09989542814', '09178983673', '09188542728'] },
+        { label: 'Parts & Accessories:', numbers: ['09188542239'] },
+        { label: 'Operations:', numbers: ['09188542724', '09188542730'] },
       ],
+      email: 'kslim@fordlibis.com.ph',
       facebook: 'https://www.facebook.com/OfficialFordLibisPage/',
       fbHeight: 330,
     },
@@ -119,22 +142,25 @@ const brand = {
       name: 'Ford Metro Baguio',
       address: ['Marcos Highway, Tuba, Benguet', 'Philippines 2603'],
       phones: [
-        { label: 'Trunk Line:', numbers: ['+63 74 423 1641 to 42'] },
-        { label: 'Tel Number:', numbers: ['02 – 86372044'] },
         { label: 'Sales:', numbers: ['+63 918 854 2453'] },
         { label: 'Service:', numbers: ['+63 918 854 2213'] },
+        { label: 'Tel Number:', numbers: ['02 – 86372044'] },
+        { label: 'Trunk Line:', numbers: ['+63 74 423 1641 to 42'] },
       ],
+      email: 'gcverinio@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/fordmetrobaguio/',
       fbHeight: 330,
     },
     {
       name: 'Ford Pampanga',
+      name: 'Ford Pampanga',
       address: ['Jose Abad Santos Avenue, City of San', 'Fernando, Pampanga, 2000, Philippines'],
       phones: [
-        { label: 'Sales:', numbers: ['+63 998 954 2814', '+63 918 854 2251', '+63 917 569 9876'] },
-        { label: 'Trunk Line:', numbers: ['+63 45 961 5888', '+63 45 961 2888'] },
+        { label: 'Sales:', numbers: ['+63 998 551 8791', '+63 998 587 8665', '+63 918 854 2169  '] },
         { label: 'Service:', numbers: ['0918 854 2947', '0918 854 2402', '0918 854 2767'] },
+        { label: 'Parts:', numbers: ['+63 918 854 2365', '+63 998 587 8235'] },
       ],
+      email: 'iddelacruz@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/fordpampangalausgroup/',
       fbHeight: 330,
     },
@@ -142,10 +168,14 @@ const brand = {
       name: 'Ford Subic',
       address: ['Lot C-2, Subic Bay Gateway Park, Phase', '1, Commercial Area, Subic Bay Freeport', 'Zone, 2209, Philippines'],
       phones: [
-        { label: 'Sales:', numbers: ['+63 918 854 2421', '+63 917 818 5100'] },
+        { label: 'Sales:', numbers: ['+63 918 854 2421', '+63 918 854 2354'] },
         { label: 'Trunk Line:', numbers: ['+63 47 250 3673'] },
-        { label: 'Service:', numbers: ['+63 918 854 2271', '+63 998 587 8211'] },
+        { label: 'Service:', numbers: ['0998-587-8211', '0918-854-2217'] },
+        { label: 'Parts:', numbers: ['0939-901-7195'] },
+        { label: 'Customer Service:', numbers: ['0919-065-0310'] },
+        { label: 'Bodyworks / Insurance:', numbers: ['0939-901-6899'] },
       ],
+      email: 'aclicudine@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/FordSubicPage/',
       fbHeight: 150,
     },
@@ -155,12 +185,50 @@ const brand = {
       phones: [
         { label: 'Sales:', numbers: ['+63 918 854 2322'] },
         { label: 'Fax:', numbers: ['+63 45 491 3904'] },
-        { label: 'Service:', numbers: ['+63 918 854 2452', '+63 918 854 2362'] },
+        { label: 'Service:', numbers: ['0918-854-2934', '0919-003-6317'] },
       ],
+      email: 'jspagco@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/FordTarlacPage/',
       fbHeight: 150,
     },
   ],
+}
+
+/* ---------- SIDEBAR HELPERS ---------- */
+const PinIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0116 0z" />
+    <circle cx="12" cy="10" r="3" />
+  </svg>
+)
+const PhoneIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z" />
+  </svg>
+)
+const ClockIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </svg>
+)
+const MailIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="M3 7l9 6 9-6" />
+  </svg>
+)
+
+function InfoRow({ icon, label, children }) {
+  return (
+    <div className="py-3.5 first:pt-0 last:pb-0">
+      <div className="mb-1.5 flex items-center gap-2 text-lag-red">
+        <span className="shrink-0">{icon}</span>
+        <p className="text-[11px] font-bold tracking-[0.18em] text-[#777] uppercase">{label}</p>
+      </div>
+      <div className="text-[14px] leading-6 text-[#555]">{children}</div>
+    </div>
+  )
 }
 
 const ALL = 'All Models'
@@ -214,34 +282,64 @@ function DealerBlock({ dealer, first }) {
       </Reveal>
 
       <Reveal direction="right" delay={100}>
-        <div className="space-y-5 text-[15px] leading-7 text-[#666]">
-          <p>
+        <div className="divide-y divide-neutral-100 border-t-4 border-lag-red bg-white p-4 shadow-[0_6px_24px_-10px_rgba(0,0,0,0.2)] ring-1 ring-black/5">
+          <InfoRow icon={<PinIcon />} label="Address">
             {dealer.address.map((line) => (
               <span key={line} className="block">
                 {line}
               </span>
             ))}
-          </p>
+          </InfoRow>
+
           {dealer.phones.map((group) => (
-            <p key={group.label}>
-              {group.label}
+            <InfoRow key={group.label} icon={<PhoneIcon />} label={group.label.replace(':', '')}>
               {group.numbers.map((n) => (
                 <a
                   key={n}
                   href={telHref(n)}
-                  className="block transition-colors hover:text-lag-red"
+                  className="block font-medium text-[#222] transition-colors hover:text-lag-red"
                 >
                   {n}
                 </a>
               ))}
-            </p>
+            </InfoRow>
           ))}
+
+          {dealer.hours &&
+            dealer.hours.map((h) => (
+              <InfoRow key={h.label} icon={<ClockIcon />} label={h.label.replace(':', '')}>
+                <ul className="divide-y divide-neutral-100">
+                  {h.rows.map((r) => (
+                    <li
+                      key={r.day}
+                      className="flex flex-wrap items-baseline justify-between gap-x-3 py-1.5 text-[13px] first:pt-0 last:pb-0"
+                    >
+                      <span className="text-[#222]">{r.day}</span>
+                      <span className={r.time === 'Closed' ? 'font-medium text-lag-red' : ''}>
+                        {r.time}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </InfoRow>
+            ))}
+
+          {dealer.email && (
+            <InfoRow icon={<MailIcon />} label="E-mail">
+              <a
+                href={`mailto:${dealer.email}`}
+                className="block text-[13px] font-medium text-[#222] transition-colors [overflow-wrap:anywhere] hover:text-lag-red"
+              >
+                {dealer.email}
+              </a>
+            </InfoRow>
+          )}
         </div>
       </Reveal>
 
       {/* real live facebook page embed */}
       <Reveal direction="up" delay={150}>
-        <div className="mt-5 overflow-hidden rounded-xl bg-white shadow-[0_6px_24px_-10px_rgba(0,0,0,0.25)] ring-1 ring-black/5 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)] hover:ring-lag-red/40">
+        <div className="mt-6 overflow-hidden rounded-xl bg-white shadow-[0_6px_24px_-10px_rgba(0,0,0,0.25)] ring-1 ring-black/5 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)] hover:ring-lag-red/40">
           <FacebookPage
             href={dealer.facebook}
             title={`${dealer.name} Facebook Page`}

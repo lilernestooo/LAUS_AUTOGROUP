@@ -40,6 +40,43 @@ const omoda = {
   },
 }
 
+/* ---------- SIDEBAR HELPERS ---------- */
+const PinIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0116 0z" />
+    <circle cx="12" cy="10" r="3" />
+  </svg>
+)
+const PhoneIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z" />
+  </svg>
+)
+const ClockIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </svg>
+)
+const MailIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="M3 7l9 6 9-6" />
+  </svg>
+)
+
+function InfoRow({ icon, label, children }) {
+  return (
+    <div className="py-3.5 first:pt-0 last:pb-0">
+      <div className="mb-1.5 flex items-center gap-2 text-lag-red">
+        <span className="shrink-0">{icon}</span>
+        <p className="text-[11px] font-bold tracking-[0.18em] text-[#777] uppercase">{label}</p>
+      </div>
+      <div className="text-[14px] leading-6 text-[#555]">{children}</div>
+    </div>
+  )
+}
+
 const ALL = 'All Models'
 
 function ModelCard({ model }) {
@@ -202,34 +239,56 @@ export default function Omoda() {
               </Reveal>
 
               <Reveal direction="right" delay={100}>
-                <div className="space-y-5 text-[15px] leading-7 text-[#666]">
-                  <p>
+                <div className="divide-y divide-neutral-100 border-t-4 border-lag-red bg-white p-4 shadow-[0_6px_24px_-10px_rgba(0,0,0,0.2)] ring-1 ring-black/5">
+                  <InfoRow icon={<PinIcon />} label="Address">
                     {d.address.map((line) => (
                       <span key={line} className="block">
                         {line}
                       </span>
                     ))}
-                  </p>
+                  </InfoRow>
+
                   {d.phoneGroups.map((g) => (
-                    <p key={g.label}>
-                      {g.label}
+                    <InfoRow key={g.label} icon={<PhoneIcon />} label={g.label.replace(':', '')}>
                       {g.numbers.map((n) => (
                         <a
                           key={n}
                           href={`tel:${n.replace(/[^\d+]/g, '')}`}
-                          className="block transition-colors hover:text-lag-red"
+                          className="block font-medium text-[#222] transition-colors hover:text-lag-red"
                         >
                           {n}
                         </a>
                       ))}
-                    </p>
+                    </InfoRow>
                   ))}
+
+                  {d.hours &&
+                    d.hours.map((h) => (
+                      <InfoRow key={h.label} icon={<ClockIcon />} label={h.label.replace(':', '')}>
+                        {h.lines.map((line) => (
+                          <span key={line} className="block text-[13px]">
+                            {line}
+                          </span>
+                        ))}
+                      </InfoRow>
+                    ))}
+
+                  {d.email && (
+                    <InfoRow icon={<MailIcon />} label="E-mail">
+                      <a
+                        href={`mailto:${d.email}`}
+                        className="block text-[13px] font-medium text-[#222] transition-colors [overflow-wrap:anywhere] hover:text-lag-red"
+                      >
+                        {d.email}
+                      </a>
+                    </InfoRow>
+                  )}
                 </div>
               </Reveal>
 
               {d.facebook && (
                 <Reveal direction="up" delay={150}>
-                  <div className="mt-8 overflow-hidden rounded-lg bg-white shadow-[0_6px_24px_-10px_rgba(0,0,0,0.25)] ring-1 ring-black/5">
+                  <div className="mt-6 overflow-hidden rounded-xl bg-white shadow-[0_6px_24px_-10px_rgba(0,0,0,0.25)] ring-1 ring-black/5 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)] hover:ring-lag-red/40">
                     <FacebookPage
                       href={d.facebook.href}
                       title={d.facebook.name}
