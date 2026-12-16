@@ -297,14 +297,7 @@ export default function Baic() {
                                     </ul>
                                 </div>
 
-                                {/* model grid: replays the reveal when the category changes */}
                                 <div key={active} className="min-h-[300px] p-3 md:p-4">
-                                    <div className="px-2 pt-1 pb-6">
-                                        <h2 className="text-3xl font-bold tracking-tight text-[#222] uppercase md:text-4xl">
-                                            Vehicle <span className="text-lag-red">Models</span>
-                                        </h2>
-                                        <div className="mt-3 h-1 w-16 rounded bg-lag-red" />
-                                    </div>
                                     {shown.length === 0 ? (
                                         <p className="py-16 text-center text-[#888]">No models in this category yet.</p>
                                     ) : (
@@ -358,8 +351,6 @@ export default function Baic() {
                             </div>
                         </Reveal>
                     </div>
-
-                    {/* ================= SIDEBAR: DEALERS (scrolls inside itself) ================= */}
                     <aside className="lg:col-span-3 lg:border-l lg:border-neutral-200 lg:pl-4">
                         <div className="lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-x-hidden lg:overflow-y-auto lg:p-2 [scrollbar-color:#b5b5b5_#e5e5e5] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb]:bg-neutral-400 [&::-webkit-scrollbar-thumb:hover]:bg-neutral-500 [&::-webkit-scrollbar-track]:bg-neutral-200">
                             {brand.dealers.map((d, i) => (

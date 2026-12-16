@@ -94,7 +94,7 @@ function Photo({ src, alt = '', label = 'Photo', size, className = '', fit = 'co
 
 /* ---------- BANNERS: the carousel shows them in this order ---------- */
 const banners = [
-  banner02, banner2, banner03, banner4, banner005, banner04,
+  banner01, banner2, banner03, banner4, banner005, banner04,
   banner08, banner07, banner06, banner10, banner11, banner12,
 ]
 
