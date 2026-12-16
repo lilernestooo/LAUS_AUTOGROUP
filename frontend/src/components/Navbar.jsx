@@ -22,9 +22,11 @@ const links = [
       { label: 'Geely', to: '/brands/geely' },
       { label: 'Haima', to: '/brands/haima' },
       { label: 'Hyundai', children: [{ label: 'Passenger Cars', to: '/brands/hyundai-passenger-cars' }, { label: 'Trucks and Buses', to: '/brands/hyundai-trucks-and-buses' }] },
-      { label: 'iCAUR', comingSoon: true }, // no page yet: shows a "Coming soon" message
+      { label: 'iCAUR', comingSoon: true }, 
+      { label: 'Jetour', to: '/brands/jetour' },
       //{ label: 'Jeep', to: '/brands/jeep' },
       { label: 'Kia', to: '/brands/kia' },
+      { label: 'Lynk & Co', to: '/brands/lynk&co' },
       { label: 'Mazda', to: '/brands/mazda' },
       { label: 'MINI', to: '/brands/mini' },
       { label: 'Mitsubishi', to: '/brands/mitsubishi' },

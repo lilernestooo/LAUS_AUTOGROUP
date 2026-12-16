@@ -1,5 +1,6 @@
 import Reveal from '../components/Reveal'
-import dealerMap from '../assets/about/Dealership-Map-5-19-2026.jpg'
+//import dealerMap from '../assets/about/Dealership-Map-5-19-2026.jpg'
+import dealerMap from '../assets/dealership/LAG_DealershipMap_December.jpg'
 
 import mitsubishi from '../assets/brand/mitsubishi.png'
 import suzuki from '../assets/brand/suzuki.png'

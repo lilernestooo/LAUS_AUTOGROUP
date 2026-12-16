@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal from '../../components/Reveal'
 import FacebookPage from '../../components/FacebookPage'
@@ -93,7 +93,7 @@ const telHref = (n) => `tel:${n.replace(/[^+\d]/g, '')}`
 const isPhone = (n) => n.replace(/\D/g, '').length >= 7
 
 /* ---------- MODEL CARD ---------- */
-function ModelCard({ model, to }) {
+function ModelCard({ model, to, onZoom }) { 
     const src = getImg(model.image)
 
     const card = (
@@ -104,7 +104,7 @@ function ModelCard({ model, to }) {
                         src={src}
                         alt={model.name}
                         loading="lazy"
-                        className="aspect-[16/10] w-full object-contain transition duration-700 group-hover:scale-105"
+                        className="aspect-[16/10] w-full object-contain p-1 transition duration-700 group-hover:scale-105 md:p-2"
                     />
                 ) : (
                     <div className="flex aspect-[16/10] w-full items-center justify-center bg-neutral-200 px-2 text-center text-xs text-neutral-500">
@@ -120,13 +120,20 @@ function ModelCard({ model, to }) {
         </div>
     )
 
-    // only models that have a detail page are links
+    // models with a detail page are links, the others open the zoom view
     return to ? (
         <Link to={to} className="block outline-none focus-visible:ring-2 focus-visible:ring-lag-red">
             {card}
         </Link>
     ) : (
-        card
+        <button
+            type="button"
+            onClick={() => onZoom?.(model)}
+            aria-label={`View ${model.name} larger`}
+            className="block w-full cursor-zoom-in text-left outline-none focus-visible:ring-2 focus-visible:ring-lag-red"
+        >
+            {card}
+        </button>
     )
 }
 
@@ -214,10 +221,123 @@ function DealerBlock({ dealer, first }) {
     )
 }
 
+/* ---------- ZOOM VIEW ---------- */
+function Lightbox({ models, index, onChange, onClose }) {
+    const model = models[index]
+    const src = getImg(model.image)
+    const total = models.length
+    const touchX = useRef(null)
+
+    const go = (d) => onChange((index + d + total) % total)
+
+    useEffect(() => {
+        const onKey = (e) => {
+            if (e.key === 'Escape') onClose()
+            if (e.key === 'ArrowLeft') go(-1)
+            if (e.key === 'ArrowRight') go(1)
+        }
+        window.addEventListener('keydown', onKey)
+        const prev = document.body.style.overflow
+        document.body.style.overflow = 'hidden' // stop the page scrolling behind
+        return () => {
+            window.removeEventListener('keydown', onKey)
+            document.body.style.overflow = prev
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [index, total, onClose])
+
+    // swipe: finger or mouse drag, needs at least 50px to count
+    const onPointerDown = (e) => {
+        touchX.current = e.clientX
+    }
+    const onPointerUp = (e) => {
+        if (touchX.current === null) return
+        const dx = e.clientX - touchX.current
+        touchX.current = null
+        if (dx > 50) go(-1)
+        else if (dx < -50) go(1)
+    }
+
+    const arrow =
+        'absolute top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-black/50 text-2xl text-white transition-colors duration-200 hover:bg-lag-red md:h-12 md:w-12'
+
+    return (
+        <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={model.name}
+            onClick={onClose}
+            className="fixed inset-0 z-[300] flex items-center justify-center bg-black/80 p-4"
+        >
+            {/* close */}
+            <button
+                type="button"
+                onClick={(e) => {
+                    e.stopPropagation()
+                    onClose()
+                }}
+                aria-label="Close"
+                className="absolute top-4 right-4 z-10 grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-black/50 text-3xl leading-none text-white transition-colors duration-200 hover:bg-lag-red"
+            >
+                ×
+            </button>
+
+            {/* arrows */}
+            {total > 1 && (
+                <>
+                    <button
+                        type="button"
+                        onClick={(e) => {
+                            e.stopPropagation()
+                            go(-1)
+                        }}
+                        aria-label="Previous photo"
+                        className={`${arrow} left-3 md:left-6`}
+                    >
+                        ❮
+                    </button>
+                    <button
+                        type="button"
+                        onClick={(e) => {
+                            e.stopPropagation()
+                            go(1)
+                        }}
+                        aria-label="Next photo"
+                        className={`${arrow} right-3 md:right-6`}
+                    >
+                        ❯
+                    </button>
+                </>
+            )}
+
+            <figure
+                onClick={(e) => e.stopPropagation()}
+                onPointerDown={onPointerDown}
+                onPointerUp={onPointerUp}
+                onPointerCancel={() => (touchX.current = null)}
+                className="w-full max-w-4xl touch-pan-y select-none"
+            >
+                <img
+                    key={model.image}
+                    src={src}
+                    alt={model.name}
+                    draggable="false"
+                    className="max-h-[80vh] w-full rounded bg-white object-contain"
+                />
+                <figcaption className="mt-3 text-center text-sm font-medium text-white">
+                    {model.name}
+                    {total > 1 && <span className="ml-2 text-white/60">{index + 1} / {total}</span>}
+                </figcaption>
+            </figure>
+        </div>
+    )
+}
+
 /* ---------- THE PAGE ---------- */
 export default function Baic() {
     // starts on "All Models" (everything shown); click a category to filter, click "All Models" to show everything again
     const [active, setActive] = useState(ALL)
+    const [zoomed, setZoomed] = useState(null) // position of the open photo, null = closed
     const logo = getImg(brand.logo)
 
     const shown = active === ALL ? brand.models : brand.models.filter((m) => [].concat(m.category).includes(active))
@@ -307,6 +427,7 @@ export default function Baic() {
                                                     <ModelCard
                                                         model={m}
                                                         to={m.slug ? `/brands/baic/${m.slug}` : null}
+                                                        onZoom={() => setZoomed(i)}
                                                     />
                                                 </Reveal>
                                             ))}
@@ -360,6 +481,15 @@ export default function Baic() {
                     </aside>
                 </div>
             </section>
+
+            {zoomed !== null && (
+                <Lightbox
+                    models={shown}
+                    index={zoomed}
+                    onChange={setZoomed}
+                    onClose={() => setZoomed(null)}
+                />
+            )}
         </main>
     )
 }

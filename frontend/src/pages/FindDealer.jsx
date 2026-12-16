@@ -188,6 +188,17 @@ const REGIONS = [
         //['Sales:', '+63 918 854 2755 | +63 998 587 8663'],
         //['Customer Service:', '+63 998 587 8663'],
       //]),
+      D(
+        'Jetour',
+        'Jetour Calasiao',
+        'Mc Arthur Highway, Brgy. Ambonao, Calasiao, Pangasinan, Philippines 2418',
+        [
+          ['Sales:', '0918-854-2755 | 0998-587-8663'],
+          ['Landline:', '(075) 653-5336'],
+        ],
+        'jpdeguzman@lausgroup.com.ph',
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2990.982042485301!2d120.365331575135!3d16.021403884651043!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3391429595ef8cdd%3A0x5dcc0b7c55fe608c!2sJetour%20Auto%20Calasiao!5e1!3m2!1sen!2sph!4v1797406802164!5m2!1sen!2sph'
+      ),
       D('Kia', 'Kia Pangasinan', 'McArthur Highway, Barangay Ambonao, Calasiao, Pangasinan, Philippines 2418', [
         ['Sales:', '+63 918 854 2426 | +63 918 854 2346'],
         ['After Sales:', '+63 918 854 2378'],
@@ -301,6 +312,22 @@ const REGIONS = [
         [['Mobile No:', '0919 062 0753']],
         'rpdungo@lausgroup.com.ph',
         'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3003.42655631183!2d120.56350187377603!3d15.169105062908288!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f30063b658b9%3A0x2db407d448660596!2sOmoda%20%26%20Jaecoo%20Clark!5e1!3m2!1sen!2sph!4v1797209953468!5m2!1sen!2sph'
+      ),
+      D(
+        'Jetour',
+        'Jetour Auto Dau',
+        'Tire City Bldg., McArthur Highway, Dau, Mabalacat, Pampanga, Philippines 2009',
+        [['Sales:', '0919 065 7246']],
+        'jetourdau@lausgroup.com.ph',
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3003.3522958843796!2d120.58518527377583!3d15.174329462775553!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396ed8f1981a4eb%3A0xd8d2f7620c47fd03!2sJetour%20Auto%20Dau!5e1!3m2!1sen!2sph!4v1797406829473!5m2!1sen!2sph'
+      ),
+      D(
+        'Lynk & Co',
+        'Lynk & Co Angeles',
+        'Mc Arthur Hiway, corner San Pablo Street, Brgy. Claro M. Recto, Angeles City, Pampanga, Philippines 2009',
+        [['Sales:', '0918 854 2111']],
+        'kyreyes@lausgroup.com.ph',
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3003.731789923489!2d120.59144007377562!3d15.147612663453252!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f38f723cdb2f%3A0x1984a7818d470cf0!2sLynk%20%26%20Co%20Auto%20Angeles!5e1!3m2!1sen!2sph!4v1797406875297!5m2!1sen!2sph'
       ),
       D('Foton', 'Foton Bacolor', 'Jose Abad Santos Avenue, Bacolor, Pampanga', [
         ['Sales:', '+63 908 810 8573'],
