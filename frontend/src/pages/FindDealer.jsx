@@ -55,13 +55,13 @@ const REGIONS = [
         ['Service:', 'Local Nos: 112 | Local Nos: 109 & 112 | SMART: +63 999 343 6010 | GLOBE: +63 905 212 5680 | SUN: +63 923 747 9281'],
         ['Parts:', 'Local Nos: 115'],
       ]),
-      D('Haima', 'Haima Baliwag', 'DRT Highway, Pagala, Baliwag, Bulacan, Philippines 3006 (in front of SM Baliwag)', [
-        ['Sales:', '+63 918 854 2907'],
-        ['After Sales:', '+63 998 587 8231'],
-      ]),
-      D('Haima', 'Haima Marilao', 'McArthur Highway, Tabing Ilog, Marilao, Bulacan, Philippines 3006', [
-        ['Mobile No:', '+63 918 854 2386'],
-      ]),
+      //D('Haima', 'Haima Baliwag', 'DRT Highway, Pagala, Baliwag, Bulacan, Philippines 3006 (in front of SM Baliwag)', [
+        //['Sales:', '+63 918 854 2907'],
+        //['After Sales:', '+63 998 587 8231'],
+      //]),
+      //D('Haima', 'Haima Marilao', 'McArthur Highway, Tabing Ilog, Marilao, Bulacan, Philippines 3006', [
+        //['Mobile No:', '+63 918 854 2386'],
+      //]),
       D('Kia', 'Kia Baliwag', 'DRT Highway, Pagala, Baliuag, Bulacan, Philippines 3006', [
         ['Sales:', '+63 918 854 2412'],
         ['After Sales:', '+63 998 587 8231'],
@@ -184,10 +184,10 @@ const REGIONS = [
       D('Haima', 'Haima Urdaneta', 'McArthur Highway, Urdaneta City, Pangasinan, Philippines 2428', [
         ['Sales:', '+63 918 854 2755 | +63 918 854 2942'],
       ]),
-      D('Haima', 'Haima Calasiao', 'MacArthur Highway, Calasiao, Pangasinan, Philippines', [
-        ['Sales:', '+63 918 854 2755 | +63 998 587 8663'],
-        ['Customer Service:', '+63 998 587 8663'],
-      ]),
+      //D('Haima', 'Haima Calasiao', 'MacArthur Highway, Calasiao, Pangasinan, Philippines', [
+        //['Sales:', '+63 918 854 2755 | +63 998 587 8663'],
+        //['Customer Service:', '+63 998 587 8663'],
+      //]),
       D('Kia', 'Kia Pangasinan', 'McArthur Highway, Barangay Ambonao, Calasiao, Pangasinan, Philippines 2418', [
         ['Sales:', '+63 918 854 2426 | +63 918 854 2346'],
         ['After Sales:', '+63 918 854 2378'],
@@ -314,10 +314,10 @@ const REGIONS = [
         ['Parts:', '0919 065 0054'],
         ['Customer Service:', '0919 065 0054 | 0918 854 2904'],
       ]),
-      D('Changhe', 'Changhe Automobile Angeles', 'McArthur Highway, corner San Pablo St., Brgy. Claro M. Recto, Angeles City, Pampanga', [
-        ['Telephone:', '(045) 409 0794'],
-        ['Mobile:', '+63 918 854 2386'],
-      ]),
+      //D('Changhe', 'Changhe Automobile Angeles', 'McArthur Highway, corner San Pablo St., Brgy. Claro M. Recto, Angeles City, Pampanga', [
+        //['Telephone:', '(045) 409 0794'],
+        //['Mobile:', '+63 918 854 2386'],
+      //]),
       D('Changhe', 'Changhe Automobile Pampanga', 'Jose Abad Santos Ave., Macabacle, Bacolor, Pampanga', [
         ['Telephone:', '(045) 981 4411'],
         ['Mobile:', '+63 918 854 2256'],
