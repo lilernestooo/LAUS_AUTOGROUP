@@ -32,10 +32,12 @@ import HaimaModel from './pages/auto_brand/HaimaModel'
 import HyundaiPassenger from './pages/auto_brand/HyundaiPassenger'
 import HyundaiTrucks from './pages/auto_brand/HyundaiTrucks'
 import HyundaiPassengerModel from './pages/auto_brand/HyundaiPassengerModel'
+import Jetour from './pages/auto_brand/Jetour'
 import Jeep from './pages/auto_brand/Jeep'
 import JeepModel from './pages/auto_brand/JeepModel'
 import Kia from './pages/auto_brand/Kia'
 import KiaModel from './pages/auto_brand/KiaModel'
+import LynkCo from './pages/auto_brand/Lynk&Co'
 import Mazda from './pages/auto_brand/Mazda'
 import MazdaModel from './pages/auto_brand/MazdaModel'
 import Mini from './pages/auto_brand/Mini'
@@ -166,7 +168,9 @@ const CONTACTS = [
   { path: 'geely-contact-us', code: 'GLY', label: 'Geely' },
   { path: 'haima-contact-us', code: 'HMA', label: 'Haima' },
   { path: 'jeep-contact-us', code: 'JEEP', label: 'Jeep' },
+  { path: 'jetour-contact-us', code: 'JTR', label: 'Jetour' }, // JTR is a guess: use the real CRM brand code
   { path: 'kia-contact-us', code: 'KIA', label: 'Kia' },
+  { path: 'lynkco-contact-us', code: 'LNK', label: 'Lynk & Co' },
   { path: 'mazda-contact-us', code: 'MZD', label: 'Mazda' },
   { path: 'mini-contact-us', code: 'MINI', label: 'MINI' },
   { path: 'mitsubishi-contact-us', code: 'MITS', label: 'Mitsubishi Carworld' },
@@ -342,8 +346,10 @@ export default function App() {
         <Route path="/brands/hyundai-trucks-and-buses" element={<HyundaiTrucks />} />
         <Route path="/brands/jeep" element={<Jeep />} />
         <Route path="/brands/jeep/:model" element={<JeepModel />} />
+        <Route path="/brands/jetour" element={<Jetour />} />
         <Route path="/brands/kia" element={<Kia />} />
         <Route path="/brands/kia/:model" element={<KiaModel />} />
+        <Route path="/brands/lynk&co" element={<LynkCo />} />
         <Route path="/brands/mazda" element={<Mazda />} />
         <Route path="/brands/mazda/:model" element={<MazdaModel />} />
         <Route path="/brands/mini" element={<Mini />} />

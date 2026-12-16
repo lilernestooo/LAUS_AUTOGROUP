@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal from './Reveal'
 import logo from '../assets/logo/LAG_WhiteRed_Logo.png'
@@ -17,9 +18,11 @@ const dealers = [
   { label: 'Haima', to: '/brands/haima' },
   { label: 'Hyundai Passenger Cars', to: '/brands/hyundai-passenger-cars' },
   { label: 'Hyundai Trucks and Buses', to: '/brands/hyundai-trucks-and-buses' },
-  { label: 'iCAUR' }, // no page yet (renders as a non-clickable badge)
+    { label: 'iCAUR', comingSoon: true }, 
   //{ label: 'Jeep', to: '/brands/jeep' },
+  { label: 'Jetour', to: '/brands/jetour' },
   { label: 'Kia', to: '/brands/kia' },
+  { label: 'Lynk & Co', to: '/brands/lynk-co' },
   { label: 'Mazda', to: '/brands/mazda' },
   { label: 'MINI', to: '/brands/mini' },
   { label: 'Mitsubishi', to: '/brands/mitsubishi' },
@@ -34,6 +37,7 @@ const badgeClass =
   'group inline-flex items-center gap-2 rounded-full border border-white/15 bg-lag-darker py-2 pr-4 pl-3 text-sm font-medium tracking-wide text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:border-lag-red hover:bg-lag-red hover:shadow-lg hover:shadow-lag-red/30'
 
 function DealerBadge({ dealer }) {
+  const [soon, setSoon] = useState(false)
   const content = (
     <>
       <span className="h-2 w-2 rounded-full bg-lag-red transition-colors duration-300 group-hover:bg-white" />
@@ -55,6 +59,32 @@ function DealerBadge({ dealer }) {
       )}
     </>
   )
+
+  // brand without a page yet: clicking it shows a small "Coming soon" note
+  if (dealer.comingSoon) {
+    return (
+      <span className="relative inline-block">
+        <button
+          type="button"
+          onClick={() => {
+            setSoon(true)
+            setTimeout(() => setSoon(false), 2000)
+          }}
+          className={`${badgeClass} cursor-pointer`}
+        >
+          {content}
+        </button>
+        {soon && (
+          <span
+            role="status"
+            className="absolute -top-9 left-1/2 -translate-x-1/2 rounded-full bg-lag-red px-3 py-1 text-[11px] font-bold tracking-wider whitespace-nowrap text-white uppercase shadow-lg"
+          >
+            Coming soon
+          </span>
+        )}
+      </span>
+    )
+  }
 
   return dealer.to ? (
     <Link to={dealer.to} onClick={() => window.scrollTo({ top: 0 })} className={badgeClass}>
