@@ -1,5 +1,6 @@
 import Reveal from '../components/Reveal'
-//import dealerMap from '../assets/about/Dealership-Map-5-19-2026.jpg'
+import { isBrandActive } from '../config/brands'
+//import dealerMap from'../assets/about/Dealership-Map-5-19-2026.jpg'
 import dealerMap from '../assets/dealership/LAG_DealershipMap_December.jpg'
 
 import mitsubishi from '../assets/brand/mitsubishi.png'
@@ -46,10 +47,10 @@ const cars = [
   { name: 'Kia', src: kia },
   { name: 'Mazda', src: mazda },
   { name: 'BMW', src: bmw, badge: true },
-  { name: 'Changhe', src: changhe },
+  { name: 'Changhe', src: changhe, brand: 'changhe' },
   { name: 'Jetour', src: jetour },
   { name: 'Fuso', src: fuso },
-  { name: 'Haima', src: haima },
+  { name: 'Haima', src: haima, brand: 'haima' },
   { name: 'MINI', src: mini },
   { name: 'Lynk & Co', src: Lynk },
   { name: 'Geely', src: geely },
@@ -72,7 +73,11 @@ const bikes = [
 const sortByName = (list) =>
   [...list].sort((a, b) => a.name.trim().localeCompare(b.name.trim(), 'en', { sensitivity: 'base' }))
 
-function BrandGroup({ title, items }) {
+// checked at render time (see src/config/brands.js)
+const visibleCars = () => cars.filter((c) => !c.brand || isBrandActive(c.brand))
+
+function BrandGroup
+({ title, items }) {
   return (
     <div className="mb-10 last:mb-0">
       {/* group heading with a red dot and a line */}
@@ -173,7 +178,7 @@ export default function AboutUs() {
                 <p>
                   Over nearly four decades, the LausAutoGroup has steadily grown into more than 60 branches spanning
                   three regions — Metro Manila, Central and Northern Luzon — making it the nation’s leading automotive
-                  powerhouse thus far. The LausAutoGroup currently has 20 of the world’s best automobile brands, and
+                  powerhouse thus far. The LausAutoGroup currently has {visibleCars().length} of the world’s best automobile brands, and
                   it also caters to motorcycle enthusiasts with the best motorbike brands in the world.
                 </p>
               </div>
@@ -199,7 +204,7 @@ export default function AboutUs() {
                 <div className="relative mt-8 grid grid-cols-3 divide-x divide-neutral-200 border-t border-neutral-200 pt-5 text-center">
                   {[
                     ['60+', 'Branches'],
-                    ['20', 'Car brands'],
+                    [String(visibleCars().length), 'Car brands'],
                     ['3', 'Regions'],
                   ].map(([n, label]) => (
                     <div key={label} className="px-2">
@@ -227,7 +232,7 @@ export default function AboutUs() {
 
           <Reveal direction="up" delay={100}>
             <div className="rounded-xl bg-white p-5 shadow-sm ring-1 ring-black/10 md:p-8">
-              <BrandGroup title="Automobiles" items={sortByName(cars)} />
+              <BrandGroup title="Automobiles" items={sortByName(visibleCars())} />
               <BrandGroup title="Motorcycles" items={sortByName(bikes)} />
             </div>
           </Reveal>

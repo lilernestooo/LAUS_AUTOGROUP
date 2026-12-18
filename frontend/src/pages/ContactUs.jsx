@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
 import Reveal from '../components/Reveal'
+import { isBrandActive } from '../config/brands'
 
 const BASE = 'https://crm.lausgroup.com.ph/ContactUsNew/'
 
@@ -8,8 +9,10 @@ const safe = (s, fallback) => (s || fallback).replace(/[^\w &.\-]/g, '').slice(0
 
 export default function ContactUs({ code, label }) {
   const [params] = useSearchParams()
-  const brand = safe(code || params.get('brand'), 'allbrands')
-  const name = safe(label || params.get('name'), 'Us')
+  // a switched-off brand (src/config/brands.js) falls back to the general form
+  const off = !isBrandActive(label || params.get('name'))
+  const brand = off ? 'allbrands' : safe(code || params.get('brand'), 'allbrands')
+  const name = off ? 'Us' : safe(label || params.get('name'), 'Us')
 
   // brand=BMW:Contact Premier Cars BMW:lausautogroup.com (colons stay as they are, spaces become %20)
   const src = `${BASE}?brand=${encodeURIComponent(brand)}:Contact%20${encodeURIComponent(name)}:lausautogroup.com`

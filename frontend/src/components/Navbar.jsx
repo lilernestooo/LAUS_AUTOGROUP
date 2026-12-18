@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { SearchModal } from './SearchBox'
+import { isBrandActive } from '../config/brands'
 import logo from '../assets/logo/LAG_WhiteRed_Logo.png'
 
 const links = [
@@ -13,14 +14,14 @@ const links = [
       { label: 'BAIC', to: '/brands/baic' },
       { label: 'BMW', to: '/brands/bmw' },
       { label: 'Carmix', to: '/brands/carmix' },
-      { label: 'Changhe', to: '/brands/changhe' },
+      { label: 'Changhe', to: '/brands/changhe', brand: 'changhe' },
       { label: 'Chery', to: '/brands/chery' },
       { label: 'Chevrolet', to: '/brands/chevrolet' },
       { label: 'Ford', to: '/brands/ford' },
       { label: 'Foton', to: '/brands/foton' },
       { label: 'FUSO', to: '/brands/fuso' },
       { label: 'Geely', to: '/brands/geely' },
-      { label: 'Haima', to: '/brands/haima' },
+      { label: 'Haima', to: '/brands/haima', brand: 'haima' },
       { label: 'Hyundai', children: [{ label: 'Passenger Cars', to: '/brands/hyundai-passenger-cars' }, { label: 'Trucks and Buses', to: '/brands/hyundai-trucks-and-buses' }] },
       { label: 'iCAUR', comingSoon: true }, 
       { label: 'Jetour', to: '/brands/jetour' },
@@ -170,7 +171,14 @@ export default function Navbar() {
   const [openIdx, setOpenIdx] = useState(null) // mobile accordion
   const [scrolled, setScrolled] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
-  const { pathname } = useLocation() 
+  const { pathname } = useLocation()
+
+  // drop brands that are switched off (see src/config/brands.js)
+  const visibleLinks = links.map((l) =>
+    l.sub
+      ? { ...l, sub: l.sub.filter((s) => typeof s === 'string' || !s.brand || isBrandActive(s.brand)) }
+      : l
+  )
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
@@ -225,7 +233,7 @@ export default function Navbar() {
             }`}
         >
           <ul className="flex flex-col py-2 lg:flex-row lg:items-center lg:gap-1 lg:py-0">
-            {links.map((l, idx) => {
+            {visibleLinks.map((l, idx) => {
               const isActive =
                 l.to === pathname ||
                 (l.match && pathname.startsWith(l.match)) ||

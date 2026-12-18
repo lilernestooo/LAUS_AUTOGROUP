@@ -64,6 +64,7 @@ import banner11 from '../assets/banners/Harley-D.jpg'
 import banner12 from '../assets/banners/Triumph-Banner.jpg'
 import Reveal from '../components/Reveal'
 import DpoCarousel from '../components/DpoCarousel'
+import { isBrandActive } from '../config/brands'
 
 /* ---------- PHOTO PLACEHOLDER ---------- */
 function Photo({ src, alt = '', label = 'Photo', size, className = '', fit = 'cover', children }) {
@@ -105,9 +106,9 @@ const cars = [
   { name: 'Mitsubishi Motors', src: mitsubishi }, { name: 'Suzuki', src: suzuki }, { name: 'Chevrolet', src: chevrolet },
   { name: 'Ford', src: ford }, { name: 'Foton', src: foton },
   { name: 'Chery', src: chery }, { name: 'Hyundai', src: hyundai }, { name: 'Kia', src: kia },
-  { name: 'Mazda', src: mazda }, { name: 'BMW', src: bmw }, { name: 'Changhe', src: changhe },
+  { name: 'Mazda', src: mazda }, { name: 'BMW', src: bmw }, { name: 'Changhe', src: changhe, brand: 'changhe' },
   { name: 'Jetour', src: jetour }, { name: 'Fuso', src: fuso }, 
-  { name: 'Haima', src: haima },
+  { name: 'Haima', src: haima, brand: 'haima' },
   //{ name: 'Jeep', src: jeep }, 
   { name: 'MINI', src: mini }, 
   //{ name: 'Peugeot', src: peugeot },
@@ -141,6 +142,9 @@ const partners = [
 
 const sortByName = (list) =>
   [...list].sort((a, b) => a.name.trim().localeCompare(b.name.trim(), 'en', { sensitivity: 'base' }))
+
+// checked at render time, so the date is evaluated when the page loads
+const visibleCars = () => cars.filter((c) => !c.brand || isBrandActive(c.brand))
 
 const container = 'mx-auto w-[92%] max-w-[1180px]'
 
@@ -455,7 +459,7 @@ function Brands() {
   return (
     <section className="bg-neutral-400 pt-12 pb-[70px]">
       <div className={container}>
-        <BrandGroup title="Automobiles" items={sortByName(cars)} />
+        <BrandGroup title="Automobiles" items={sortByName(visibleCars())} />
         <BrandGroup title="Motorcycles" items={sortByName(bikes)} />
       </div>
     </section>
@@ -544,9 +548,9 @@ function Highlights() {
 
   // the 3 newest published posts
   const loadNews = useCallback(() => {
-    fetchPosts({ page: 1, limit: 3 })
+    fetchPosts({ page: 1, limit: 20 })
       .then((res) => {
-        setNews(res.data)
+        setNews(res.data.filter((p) => isBrandActive(p.post_category)).slice(0, 3))
         setNewsState('ok')
       })
       .catch(() => setNewsState((s) => (s === 'ok' ? 'ok' : 'error'))) // keep showing the old news if a refresh fails
@@ -560,8 +564,8 @@ function Highlights() {
   const [offerIdx, setOfferIdx] = useState(0)
 
   const loadOffers = useCallback(() => {
-    fetchPosts({ page: 1, limit: 12 })
-      .then((res) => setOffers(res.data.filter((p) => p.hero_image_link).slice(0, 6)))
+    fetchPosts({ page: 1, limit: 30 })
+      .then((res) => setOffers(res.data.filter((p) => p.hero_image_link && isBrandActive(p.post_category)).slice(0, 6)))
       .catch(() => { /* keep what is shown */ })
   }, [])
 
@@ -799,7 +803,7 @@ function About() {
   const stats = [
     { to: 38, suffix: '+', label: 'Years of service' },
     { to: 40, suffix: '', label: 'Dealerships' },
-    { to: cars.length + bikes.length, suffix: '', label: 'Auto brands' },
+    { to: visibleCars().length + bikes.length, suffix: '', label: 'Auto brands' },
   ]
 
   return (

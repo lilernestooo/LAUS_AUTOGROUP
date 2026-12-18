@@ -5,8 +5,23 @@ import DOMPurify from 'dompurify';
 import Reveal from '../components/Reveal';
 import useAutoRefresh from '../hooks/useAutoRefresh';
 import { CATEGORIES, addComment, fetchComments, fetchGallery, fetchPost, fetchPostBySlug, fetchPosts } from '../api/newsApi';
+import { isBrandActive } from '../config/brands';
 
 const PAGE_SIZE = 5;
+
+// every post of a category (50 at a time), without switched-off brands (src/config/brands.js)
+async function fetchAllVisible(category) {
+    const all = [];
+    let p = 1;
+    let pages = 1;
+    do {
+        const res = await fetchPosts({ page: p, limit: 50, category });
+        all.push(...res.data);
+        pages = res.total_pages || 1;
+        p += 1;
+    } while (p <= pages);
+    return all.filter((x) => isBrandActive(x.post_category));
+}
 
 const formatDate = (s) =>
     s ? new Date(s.replace(' ', 'T')).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
@@ -448,9 +463,8 @@ export default function NewsPage({ notFound }) {
     const navigate = useNavigate();
 
     const [category, setCategory] = useState('');
-    const [posts, setPosts] = useState([]);
-    const [page, setPage] = useState(1);
-    const [totalPages, setTotalPages] = useState(1);
+    const [allPosts, setAllPosts] = useState([]);
+    const [shownCount, setShownCount] = useState(PAGE_SIZE); // starts at 5, grows by 5
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [detail, setDetail] = useState(null); // { post, gallery, loading, error, status }
@@ -463,16 +477,14 @@ export default function NewsPage({ notFound }) {
     const postId = params.get('post');
     const key = slug || postId;
 
-    const load = useCallback(async (p, cat, append) => {
+    const load = useCallback(async (cat) => {
         const id = ++reqId.current;
         setLoading(true);
         setError('');
         try {
-            const res = await fetchPosts({ page: p, limit: PAGE_SIZE, category: cat });
+            const list = await fetchAllVisible(cat);
             if (id !== reqId.current) return; // a newer request replaced this one
-            setPosts((prev) => (append ? [...prev, ...res.data] : res.data));
-            setPage(res.page);
-            setTotalPages(res.total_pages);
+            setAllPosts(list);
         } catch (e) {
             if (id === reqId.current) setError(e.message);
         } finally {
@@ -480,7 +492,11 @@ export default function NewsPage({ notFound }) {
         }
     }, []);
 
-    useEffect(() => { load(1, category, false); }, [category, load]);
+    // a new category starts again with 5 posts
+    useEffect(() => {
+        setShownCount(PAGE_SIZE);
+        load(category);
+    }, [category, load]);
 
     // which categories have at least one post (pages through all posts, 50 at a time)
     const loadCategories = useCallback(async () => {
@@ -542,12 +558,8 @@ export default function NewsPage({ notFound }) {
     const refreshList = () => {
         if (loading) return;
         loadCategories();
-        fetchPosts({ page: 1, limit: Math.min(50, page * PAGE_SIZE), category })
-
-            .then((res) => {
-                setPosts(res.data);
-                setTotalPages(Math.ceil(res.total / PAGE_SIZE));
-            })
+        fetchAllVisible(category)
+            .then(setAllPosts) // shownCount stays, so "Load more" is not reset
             .catch(() => { /* try again next time */ });
     };
 
@@ -561,6 +573,11 @@ export default function NewsPage({ notFound }) {
 
     // an address that is not a post: show the 404 page
     if (slug && detail && !detail.loading && detail.status === 404) return notFound || null;
+
+    // a post from a switched-off brand (src/config/brands.js) is treated as not found
+    if (detail && !detail.loading && detail.post?.post_category && !isBrandActive(detail.post.post_category)) {
+        return notFound || <div className="mx-auto max-w-[1200px] px-5 py-16 text-[#444]">Post not found.</div>;
+    }
 
     // the address points to a post but it has not started loading yet: don't flash the list
     if (key && !detail) {
@@ -671,7 +688,7 @@ export default function NewsPage({ notFound }) {
 
             <Reveal direction="up" delay={100}>
                 <div className="my-7 flex flex-wrap justify-center gap-2">
-                    {['', ...CATEGORIES.filter((c) => usedCats && usedCats.has(c))].map((c) => (
+                    {['', ...CATEGORIES.filter((c) => usedCats && usedCats.has(c) && isBrandActive(c))].map((c) => (
                         <button
                             key={c || 'all'}
                             type="button"
@@ -689,9 +706,9 @@ export default function NewsPage({ notFound }) {
             </Reveal>
 
             {error && <p className="py-8 text-center text-red-700">{error}</p>}
-            {!loading && !error && posts.length === 0 && <p className="py-8 text-center">No posts found.</p>}
+            {!loading && !error && allPosts.length === 0 && <p className="py-8 text-center">No posts found.</p>}
 
-            {posts.map((p, i) => (
+            {allPosts.slice(0, shownCount).map((p, i) => (
                 <Reveal
                     as="article"
                     key={p.post_id}
@@ -724,9 +741,9 @@ export default function NewsPage({ notFound }) {
 
             {loading && <p className="py-8 text-center">Loading…</p>}
 
-            {!loading && page < totalPages && (
+            {!loading && shownCount < allPosts.length && (
                 <div className="mb-10 mt-16 text-center">
-                    <button className={btn} onClick={() => load(page + 1, category, true)}>Load more</button>
+                    <button className={btn} onClick={() => setShownCount((c) => c + PAGE_SIZE)}>Load more</button>
                 </div>
             )}
             <div className="border-t border-[#111]" />
