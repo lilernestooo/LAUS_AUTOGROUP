@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import useAutoRefresh from '../hooks/useAutoRefresh'
 import { CATEGORIES, fetchPosts } from '../api/newsApi'
+import { isBrandActive } from '../config/brands'
 import { Lightbox, Shine } from './NewsPage'
 
 // same title style as the other pages
@@ -112,7 +113,7 @@ export default function SpecialOffers() {
   const load = useCallback(() => {
     loadAll()
       .then((list) => {
-        setPosts(list.filter((p) => p.hero_image_link))
+        setPosts(list.filter((p) => p.hero_image_link && isBrandActive(p.post_category)))
         setState('ok')
       })
       .catch(() => setState((s) => (s === 'ok' ? 'ok' : 'error'))) // keep the old wall if a refresh fails

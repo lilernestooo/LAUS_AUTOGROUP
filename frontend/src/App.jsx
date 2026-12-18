@@ -68,6 +68,7 @@ import PeugeotPrivacy from './pages/peugeot-data-privacy-notice'
 import SuzukiPrivacy from './pages/suzuki-auto-san-fernando-data-privacy-notice'
 import VolkswagenPrivacy from './pages/volkswagen-pampanga-data-privacy-notice'
 import FindDealer from './pages/FindDealer'
+import { isBrandActive } from './config/brands'
 
 const ADMIN_PATH = '/lag-admin-login091226'
 
@@ -157,7 +158,7 @@ const CONTACTS = [
   { path: 'baic-contact-us', code: 'BAIC', label: 'BAIC' },
   { path: 'bmw-contact-us', code: 'BMW', label: 'Premier Cars BMW' },
   { path: 'carmix-contact-us', code: 'MIX', label: 'Carmix' },
-  { path: 'changhe-contact-us', code: 'CGH', label: 'Changhe' },
+  { path: 'changhe-contact-us', code: 'CGH', label: 'Changhe', brand: 'changhe' },
   { path: 'hyundai-contact-us', code: 'HYN', label: 'Hyundai Cars' },
   { path: 'hyundai-trucks-contact-us', code: 'HYNT', label: 'Hyundai Trucks and Buses' },
   { path: 'chevrolet-contact-us', code: 'CHV', label: 'Chevrolet' },
@@ -166,7 +167,7 @@ const CONTACTS = [
   { path: 'foton-contact-us', code: 'FTN', label: 'Foton' },
   { path: 'fuso-contact-us', code: 'FUSO', label: 'Fuso' },
   { path: 'geely-contact-us', code: 'GLY', label: 'Geely' },
-  { path: 'haima-contact-us', code: 'HMA', label: 'Haima' },
+  { path: 'haima-contact-us', code: 'HMA', label: 'Haima', brand: 'haima' },
   { path: 'jeep-contact-us', code: 'JEEP', label: 'Jeep' },
   { path: 'jetour-contact-us', code: 'JTR', label: 'Jetour' }, // JTR is a guess: use the real CRM brand code
   { path: 'kia-contact-us', code: 'KIA', label: 'Kia' },
@@ -253,6 +254,11 @@ function NotFound() {
   )
 }
 
+// Shows the 404 page when a brand is switched off (see src/config/brands.js)
+function BrandGate({ brand, children }) {
+  return isBrandActive(brand) ? children : <NotFound />
+}
+
 // BMW needs the :slug parameter. Any slug other than "bmw" shows the 404 page.
 function BrandRoute() {
   const { slug } = useParams()
@@ -304,7 +310,7 @@ export default function App() {
         <Route path="/special-offers" element={<SpecialOffers />} />
         <Route path={ADMIN_PATH} element={<AdminPage />} />
         <Route path="/contact-us" element={<ContactUs />} />
-        {CONTACTS.map((c) => (
+        {CONTACTS.filter((c) => !c.brand || isBrandActive(c.brand)).map((c) => (
           <Route key={c.path} path={`/${c.path}`} element={<ContactUs code={c.code} label={c.label} />} />
         ))}
         <Route path="/bmw-pampanga-data-privacy-notice" element={<BMWPrivacy />} />
@@ -325,8 +331,8 @@ export default function App() {
         {/* brands: every specific route stays above /brands/:slug */}
         <Route path="/brands/baic" element={<Baic />} />
         <Route path="/brands/carmix" element={<Carmix />} />
-        <Route path="/brands/changhe" element={<Changhe />} />
-        <Route path="/brands/changhe/:model" element={<ChangheModel />} />
+        <Route path="/brands/changhe" element={<BrandGate brand="changhe"><Changhe /></BrandGate>} />
+        <Route path="/brands/changhe/:model" element={<BrandGate brand="changhe"><ChangheModel /></BrandGate>} />
         <Route path="/brands/chevrolet" element={<Chevrolet />} />
         <Route path="/brands/chevrolet/:model" element={<ChevroletModel />} />
         <Route path="/brands/chery" element={<Chery />} />
@@ -339,8 +345,8 @@ export default function App() {
         <Route path="/brands/fuso/:model" element={<FusoModel />} />
         <Route path="/brands/geely" element={<Geely />} />
         <Route path="/brands/geely/:model" element={<GeelyModel />} />
-        <Route path="/brands/haima" element={<Haima />} />
-        <Route path="/brands/haima/:model" element={<HaimaModel />} />
+        <Route path="/brands/haima" element={<BrandGate brand="haima"><Haima /></BrandGate>} />
+        <Route path="/brands/haima/:model" element={<BrandGate brand="haima"><HaimaModel /></BrandGate>} />
         <Route path="/brands/hyundai-passenger-cars" element={<HyundaiPassenger />} />
         <Route path="/brands/hyundai-passenger-cars/:model" element={<HyundaiPassengerModel />} />
         <Route path="/brands/hyundai-trucks-and-buses" element={<HyundaiTrucks />} />

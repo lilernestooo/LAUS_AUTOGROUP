@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { fetchPosts } from '../api/newsApi'
 import { PAGES, BRANDS } from '../data/searchIndex'
+import { isBrandActive } from '../config/brands'
 
 /* latest news posts, loaded once and reused for a minute */
 let cache = { at: 0, data: [] }
@@ -37,11 +38,11 @@ export default function SearchBox({ dark = false, autoFocus = false, onDone }) {
     const to = (n) => (n.post_name ? `/${n.post_name}` : `/news?post=${n.post_id}`)
     return [
       { title: 'Pages', items: PAGES.filter((p) => hit(words, p.label, p.keys)).slice(0, 4) },
-      { title: 'Brands', items: BRANDS.filter((b) => hit(words, b.label, b.keys)).slice(0, 6) },
+      { title: 'Brands', items: BRANDS.filter((b) => (!b.brand || isBrandActive(b.brand)) && hit(words, b.label, b.keys)).slice(0, 6) },
       {
         title: 'News',
         items: posts
-          .filter((n) => hit(words, n.post_title, n.post_category, plain(n.post_excerpt)))
+          .filter((n) => isBrandActive(n.post_category) && hit(words, n.post_title, n.post_category, plain(n.post_excerpt)))
           .slice(0, 6)
           .map((n) => ({ label: n.post_title, sub: n.post_category, to: to(n) })),
       },

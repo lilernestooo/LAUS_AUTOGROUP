@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import Reveal from '../components/Reveal'
+import { isBrandActive } from '../config/brands'
 
 /* ---------- DATA ----------
    D(brand, name, address, [[label, 'line | line'], ...], email)
@@ -418,9 +419,16 @@ const REGIONS = [
   },
 ]
 
-// one flat list, each dealer knows its location
-const ALL_DEALERS = REGIONS.flatMap((r) => r.dealers.map((d) => ({ ...d, region: r.id })))
-const BRANDS = [...new Set(ALL_DEALERS.map((d) => d.brand))].sort((a, b) => a.localeCompare(b))
+// one flat list, each dealer knows its location.
+// Built when the page opens, so switched-off brands (src/config/brands.js) are left out.
+const getDealerData = () => {
+  const regions = REGIONS
+    .map((r) => ({ ...r, dealers: r.dealers.filter((d) => isBrandActive(d.brand)) }))
+    .filter((r) => r.dealers.length > 0) // a location with no dealers left disappears too
+  const all = regions.flatMap((r) => r.dealers.map((d) => ({ ...d, region: r.id })))
+  const brands = [...new Set(all.map((d) => d.brand))].sort((a, b) => a.localeCompare(b))
+  return { regions, all, brands }
+}
 const ALL = 'All'
 
 // a line is a phone link only when it has a real number (not "Local Nos: 112" or "... to 42")
@@ -523,21 +531,22 @@ function DealerCard({ dealer }) {
 export default function FindDealer() {
   const [mode, setMode] = useState('location') 
   const [active, setActive] = useState(ALL)
+  const data = useMemo(getDealerData, [])
 
-  const options = mode === 'location' ? REGIONS.map((r) => r.id) : BRANDS
+  const options = mode === 'location' ? data.regions.map((r) => r.id) : data.brands
 
   const shown = useMemo(
     () =>
-      ALL_DEALERS.filter((d) =>
+      data.all.filter((d) =>
         active === ALL ? true : mode === 'location' ? d.region === active : d.brand === active
       ),
-    [mode, active]
+    [mode, active, data]
   )
 
   const countOf = (o) =>
     o === ALL
-      ? ALL_DEALERS.length
-      : ALL_DEALERS.filter((d) => (mode === 'location' ? d.region === o : d.brand === o)).length
+      ? data.all.length
+      : data.all.filter((d) => (mode === 'location' ? d.region === o : d.brand === o)).length
 
   const switchMode = (m) => {
     setMode(m)

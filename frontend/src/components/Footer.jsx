@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal from './Reveal'
+import { isBrandActive } from '../config/brands'
 import logo from '../assets/logo/LAG_WhiteRed_Logo.png'
 
 /* Same routes as the navbar, in alphabetical order. A link without "to" is a placeholder until its page exists. */
@@ -8,14 +9,14 @@ const dealers = [
   { label: 'BAIC', to: '/brands/baic' },
   { label: 'BMW', to: '/brands/bmw' },
   { label: 'Carmix', to: '/brands/carmix' },
-  { label: 'Changhe', to: '/brands/changhe' },
+  { label: 'Changhe', to: '/brands/changhe', brand: 'changhe' },
   { label: 'Chery', to: '/brands/chery' },
   { label: 'Chevrolet', to: '/brands/chevrolet' },
   { label: 'Ford', to: '/brands/ford' },
   { label: 'Foton', to: '/brands/foton' },
   { label: 'Fuso', to: '/brands/fuso' },
   { label: 'Geely', to: '/brands/geely' },
-  { label: 'Haima', to: '/brands/haima' },
+  { label: 'Haima', to: '/brands/haima', brand: 'haima' },
   { label: 'Hyundai Passenger Cars', to: '/brands/hyundai-passenger-cars' },
   { label: 'Hyundai Trucks and Buses', to: '/brands/hyundai-trucks-and-buses' },
     { label: 'iCAUR', comingSoon: true }, 
@@ -96,6 +97,8 @@ function DealerBadge({ dealer }) {
 }
 
 export default function Footer() {
+  const visibleDealers = dealers.filter((d) => !d.brand || isBrandActive(d.brand))
+
   return (
     <footer className="bg-lag-dark text-white">
       {/* logo */}
@@ -119,14 +122,14 @@ export default function Footer() {
           <div className="mb-4 flex items-center gap-3">
             <h3 className="text-xl">Dealer Links</h3>
             <span className="rounded-full bg-lag-red px-2.5 py-0.5 text-xs font-bold">
-              {dealers.length}
+              {visibleDealers.length}
             </span>
           </div>
           <div className="mb-1 h-[3px] w-12 rounded bg-lag-red" />
         </Reveal>
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          {dealers.map((d, i) => (
+          {visibleDealers.map((d, i) => (
             <Reveal key={d.label} direction="zoom" delay={(i % 6) * 70}>
               <DealerBadge dealer={d} />
             </Reveal>
