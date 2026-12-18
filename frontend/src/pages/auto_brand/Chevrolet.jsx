@@ -119,7 +119,7 @@ const brand = {
         followers: '5,225',
         href: 'https://www.facebook.com/chevroletpampanga/?ref=embed_page',
         logo: 'fb-pampanga.jpg',
-        height: 360,
+        height: 130,
       },
     },
   ],

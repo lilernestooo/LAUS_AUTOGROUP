@@ -82,11 +82,11 @@ function BrandGroup({ title, items }) {
         <span className="h-px flex-1 bg-neutral-200" />
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+      <div className="flex flex-wrap justify-center gap-3">
         {items.map((b) => (
           <div
             key={b.name}
-            className="flex flex-col overflow-hidden border border-neutral-200 bg-neutral-100"
+            className="flex w-[calc((100%-0.75rem)/2)] flex-col overflow-hidden border border-neutral-200 bg-neutral-100 sm:w-[calc((100%-1.5rem)/3)] md:w-[calc((100%-3rem)/5)]"
           >
             {/* logo area: same size for every brand */}
             <div className={`flex h-28 items-center justify-center overflow-hidden p-2 ${b.tile || ''}`}>
