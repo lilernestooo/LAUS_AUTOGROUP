@@ -43,7 +43,7 @@ import las_partners from '../assets/partners/las-partners.png'
 import bg_partners from '../assets/partners/cw-service-auto-partners-bg-1.jpg'
 
 import banner1 from '../assets/banners/45thAnniversary_Banner1902x609_1-min.jpg'
-import banner01 from '../assets/banners/50Years LausGroup.png'
+import banner01 from '../assets/banners/50Years LausGroup_.png'
 import banner02 from '../assets/banners/50Years LausGroup_1.png'
 import banner03 from '../assets/banners/Hero-Hyundai.jpg'
 import banner04 from '../assets/banners/HERO-JETOUR.jpg'
@@ -128,9 +128,15 @@ const videoId = 'SlZxLW1_GfQ' // YouTube video ID (from https://youtu.be/SlZxLW1
 const partnersBackground = bg_partners // e.g. a garage photo
 
 const partners = [
-  { name: 'Carmix', src: carmix, text: 'Check out affordable pre-owned vehicles', cta: 'VISIT CARMIX' },
-  { name: 'Corporate Guarantee', src: cg_partners, text: 'Provides non-life insurance such as motor, fire, personal accident, casualty, marine and bond requirements', cta: 'VISIT CGIC' },
-  { name: 'Laus Auto Services', src: las_partners, text: 'We offer quality parts and comprehensive service for your satisfaction.', cta: 'VISIT LausAutoServices' },
+  { name: 'Carmix', src: carmix, text: 'Check out affordable pre-owned vehicles' },
+  {
+    name: 'Corporate Guarantee',
+    src: cg_partners,
+    text: 'Provides non-life insurance such as motor, fire, personal accident, casualty, marine and bond requirements',
+    cta: 'VISIT CGIC',
+    href: 'https://corporateguarantee.com.ph/',
+  },
+  { name: 'Laus Auto Services', src: las_partners, text: 'We offer quality parts and comprehensive service for your satisfaction.' },
 ]
 
 const sortByName = (list) =>
@@ -721,16 +727,24 @@ function Partners() {
                   <Photo src={p.src} alt={p.name} label={`PARTNER LOGO – ${p.name}`} size="290 x 100 px" fit="contain" />
                 </div>
                 <p className="mt-[70px] text-sm [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]">{p.text}</p>
-                <a href="#" className="text-sm text-lag-red transition-colors hover:text-white">
-                  {p.cta}
-                </a>
+                {p.cta && p.href && (
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-lag-red underline-offset-4 hover:underline"
+                  >
+                    {p.cta}
+                  </a>
+                )}
+
               </Reveal>
             ))}
           </div>
 
           <Link
             to="/auto-partners"
-            className="group relative mt-12 inline-block cursor-pointer overflow-hidden bg-neutral-200 px-[34px] py-3.5 text-sm text-neutral-600 transition-colors duration-300 hover:text-white"
+            className="group relative mt-12 inline-block cursor-pointer overflow-hidden border border-lag-red bg-white px-[34px] py-3.5 text-sm font-bold tracking-wide text-lag-red transition-colors duration-500 hover:text-white"
           >
             <span className="absolute inset-0 -translate-x-full bg-lag-red transition-transform duration-500 ease-out group-hover:translate-x-0" />
             <span className="relative">VIEW MORE</span>
