@@ -94,7 +94,7 @@ const SITE = 'LausAutoGroup'
 
 // main pages
 const TITLES = {
-  '/': 'LausAutoGroup | A Passion for Cars and Customer Care',
+  '/': 'LausAutoGroup - A Passion for Cars and Customer Care',
   '/about': 'About Us',
   '/awards': 'Awards & Recognitions',
   '/auto-partners': 'Auto Partners',
@@ -145,10 +145,10 @@ function PageTitle() {
     if (!title && path.startsWith('/brands/')) {
       const [brandSlug, modelSlug] = path.split('/').slice(2)
       const brand = BRAND_NAMES[brandSlug] || words(brandSlug)
-      title = modelSlug ? `${words(modelSlug)} | ${brand}` : brand
+      title = modelSlug ? `${words(modelSlug)} - ${brand}` : brand
     }
 
-    document.title = !title ? SITE : title.includes(SITE) ? title : `${title} | ${SITE}`
+    document.title = !title ? SITE : title.includes(SITE) ? title : `${title} - ${SITE}`
   }, [pathname, search])
 
   return null
@@ -187,7 +187,7 @@ function NotFound() {
 
   // runs after PageTitle's effect, so this title wins
   useEffect(() => {
-    document.title = `Page Not Found | ${SITE}`
+    document.title = `Page Not Found - ${SITE}`
   }, [pathname])
 
   const quick = [
