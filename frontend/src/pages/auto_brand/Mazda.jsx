@@ -57,10 +57,11 @@ const brand = {
             name: 'Mazda Dagupan',
             address: ['Lucao District, Dagupan City, 2400,', 'Philippines'],
             phones: [
-                { label: 'Sales:', numbers: ['+63 918 854 2713'] },
                 { label: 'Trunk Line:', numbers: ['+63 75 522 1111'] },
                 { label: 'Fax:', numbers: ['+63 75 522 1113'] },
+                { label: 'Sales:', numbers: ['+63 918 854 2713', '+63 918 854 2936'] },
                 { label: 'Service:', numbers: ['+63 918 854 2380'] },
+                { label: 'Customer Relation:', numbers: ['+63 919 065 0314'] },
             ],
             facebook: 'https://www.facebook.com/MazdaDagupanPage/',
             fbHeight: 360,
