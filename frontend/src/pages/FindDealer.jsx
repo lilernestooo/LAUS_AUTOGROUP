@@ -51,10 +51,12 @@ const REGIONS = [
         ['Customer Service:', '+63 998 587 8271 | +63 918 854 2611 | +63 918 854 2610'],
       ]),
       D('Mitsubishi', 'Mitsubishi Carworld Marilao', 'McArthur Highway, Tabing-Ilog, Marilao, Bulacan, Philippines 3019', [
+        ['Sales CRM:', '0998-587-8557'],
+        ['Sales Department:', '0928-559-2107 | 0918-854-2716 | 0918-854-2168'],
         ['Trunk Line:', '+63 44 711 2895 to 97'],
-        ['Mobile No:', '+63 918 854 2792'],
-        ['Service:', 'Local Nos: 112 | Local Nos: 109 & 112 | SMART: +63 999 343 6010 | GLOBE: +63 905 212 5680 | SUN: +63 923 747 9281'],
-        ['Parts:', 'Local Nos: 115'],
+        ['Service CRM:', '0918-854-2764 | 0919-087-5833'],
+        ['Service Department:', '0918-854-2612 | 0998-587-8556'],
+        ['Parts Department:', '0918-854-2712'],
       ]),
       //D('Haima', 'Haima Baliwag', 'DRT Highway, Pagala, Baliwag, Bulacan, Philippines 3006 (in front of SM Baliwag)', [
         //['Sales:', '+63 918 854 2907'],
@@ -89,10 +91,12 @@ const REGIONS = [
     id: 'Ilocos Norte',
     dealers: [
       D('Ford', 'Ford Ilocos Norte', 'San Marcos, San Nicolas, Ilocos Norte, Philippines 2901', [
-        ['Business Manager:', '+63 918 854 2300'],
         ['Trunk Line:', '+63 77 617 1063'],
-        ['Sales:', '+63 77 617 1063 | +63 917 571 5742'],
-        ['Service / Parts & Accessories:', '+63 918 854 2275'],
+        ['Sales:', '+63 918 854 2276'],
+        ['Service:', '+63 919 062 1429'],
+        ['Parts & Accessories:', '+63 918 854 2275'],
+        ['Customer Relation:', '+63 917 570 5992'],
+        ['Business Manager:', '+63 918 854 2300'],
       ]),
       D('Chevrolet', 'Chevrolet Ilocos Norte', 'San Marcos, San Nicolas, Ilocos Norte, Philippines 2901', [
         ['Trunk Line:', '+63 77 677 1951 | +63 77 677 1952'],
@@ -146,9 +150,11 @@ const REGIONS = [
     id: 'Metro Manila',
     dealers: [
       D('Ford', 'Ford Libis', '186 E. Rodriguez Jr. Ave., Bagumbayan, Quezon City, Philippines 1110', [
-        ['Sales:', '+63 918 854 2741 | +63 918 854 2724'],
-        ['Parts:', '+63 918 854 2740'],
-        ['Customer Service:', '+63 918 854 2728 | +63 917 898 3673'],
+        ['Sales:', '+63 918 854 2730 | +63 918 854 2292'],
+        ['Service:', '+63 998 587 8331'],
+        ['Customer Service:', '+63 998 954 2814 | +63 917 898 3673 | +63 918 854 2728 | +63 908 874 6734'],
+        ['Parts:', '+63 918 854 2740 | +63 918 854 2239'],
+        ['Operations:', '+63 918 854 2724 | +63 918 854 2730'],
       ]),
     ],
   },
@@ -177,10 +183,11 @@ const REGIONS = [
         ['Service:', '+63 918 854 2309'],
       ]),
       D('Ford', 'Ford Dagupan', 'Lucao District, Dagupan City, Philippines 2400', [
-        ['Business Manager:', '+63 918 854 2948'],
         ['Trunk Line:', '+63 75 522 2222'],
-        ['Sales:', '+63 918 854 2948'],
-        ['Service:', '+63 918 854 2145 | +63 918 854 2165'],
+        ['Sales:', '+63 918 854 2197'],
+        ['Service:', '+63 918 854 2452'],
+        ['Customer Relation:', '+63 918 854 2145 | +63 918 854 2301'],
+        ['Business Manager:', '+63 918 854 2948'],
       ]),
       D('Haima', 'Haima Urdaneta', 'McArthur Highway, Urdaneta City, Pangasinan, Philippines 2428', [
         ['Sales:', '+63 918 854 2755 | +63 918 854 2942'],
@@ -195,9 +202,10 @@ const REGIONS = [
         'Mc Arthur Highway, Brgy. Ambonao, Calasiao, Pangasinan, Philippines 2418',
         [
           ['Sales:', '0918-854-2755 | 0998-587-8663'],
+          ['Service Department & CRM:', '0918-854-2942 | 0998-587-8199'],
           ['Landline:', '(075) 653-5336'],
         ],
-        'jpdeguzman@lausgroup.com.ph',
+        '', 
         'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2990.982042485301!2d120.365331575135!3d16.021403884651043!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3391429595ef8cdd%3A0x5dcc0b7c55fe608c!2sJetour%20Auto%20Calasiao!5e1!3m2!1sen!2sph!4v1797406802164!5m2!1sen!2sph'
       ),
       D('Kia', 'Kia Pangasinan', 'McArthur Highway, Barangay Ambonao, Calasiao, Pangasinan, Philippines 2418', [
@@ -256,10 +264,12 @@ const REGIONS = [
         ['Parts:', '+63 918 854 2490'],
         ['Customer Service:', '+63 918 854 2283'],
       ]),
-      D('Ford', 'Ford Clark', 'LGC Automotive Services Bldg., M.A. Roxas Highway, Clark Freeport Zone, Pampanga, Philippines 2009', [
+        D('Ford', 'Ford Clark', 'LGC Automotive Services Bldg., M.A. Roxas Highway, Clark Freeport Zone, Pampanga, Philippines 2009', [
         ['Sales:', '+63 998 599 0588'],
+        ['Service:', '+63 998 587 8486 | +63 998 967 0827'],
+        ['Customer Service:', '+63 998 967 2757 | +63 998 966 8937'],
         ['Parts:', '+63 998 967 0826'],
-        ['Customer Service:', '+63 998 967 2757'],
+        ['Branch Manager:', '+63 998 590 0383'],
       ]),
       D('Kia', 'Kia Clark', 'LGC Automotive Services Building, M.A. Roxas Avenue, Clark, Pampanga, Philippines', [
         ['Business Manager:', '+63 998 587 8258'],
@@ -295,6 +305,19 @@ const REGIONS = [
       D('Geely', 'Geely Pampanga', 'Jose Abad Santos Avenue, Macabacle, Bacolor, Pampanga', [
         ['Sales:', '0918 854 2766'],
       ]),
+            D(
+        'Chery',
+        'Chery Bacolor',
+        'Jose Abad Santos Avenue, Bacolor, Pampanga, Philippines 2001',
+        [
+          ['Sales:', '0919 065 0051 | 0919 065 6710 | 0919 065 6711 | 0999 226 6049 | 0998 862 7899'],
+          ['Service:', '0918 854 2943'],
+          ['Customer Relation:', '0918 854 2263'],
+          ['Business Manager:', '0918 854 2256'],
+        ],
+        undefined, // no email
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3005.517028916214!2d120.66601307377255!3d15.021307266640958!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f7e35fecfe47%3A0xe31e6b851227f5f9!2sChery%20Bacolor!5e1!3m2!1sen!2sph!4v1797926045568!5m2!1sen!2sph'
+      ),
       D(
         'BAIC',
         'BAIC Bacolor',
@@ -311,7 +334,7 @@ const REGIONS = [
         'Omoda & Jaecoo Clark',
         'LGC Automotive Services Bldg., Manuel A. Roxas Highway, Clark Freeport Zone, Pampanga 2009',
         [['Mobile No:', '0919 062 0753']],
-        'rpdungo@lausgroup.com.ph',
+        //'rpdungo@lausgroup.com.ph',
         'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3003.42655631183!2d120.56350187377603!3d15.169105062908288!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f30063b658b9%3A0x2db407d448660596!2sOmoda%20%26%20Jaecoo%20Clark!5e1!3m2!1sen!2sph!4v1797209953468!5m2!1sen!2sph'
       ),
       D(
@@ -319,7 +342,7 @@ const REGIONS = [
         'Jetour Auto Dau',
         'Tire City Bldg., McArthur Highway, Dau, Mabalacat, Pampanga, Philippines 2009',
         [['Sales:', '0919 065 7246']],
-        'jetourdau@lausgroup.com.ph',
+        //'jetourdau@lausgroup.com.ph',
         'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3003.3522958843796!2d120.58518527377583!3d15.174329462775553!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396ed8f1981a4eb%3A0xd8d2f7620c47fd03!2sJetour%20Auto%20Dau!5e1!3m2!1sen!2sph!4v1797406829473!5m2!1sen!2sph'
       ),
       D(
@@ -327,7 +350,7 @@ const REGIONS = [
         'Lynk & Co Angeles',
         'Mc Arthur Hiway, corner San Pablo Street, Brgy. Claro M. Recto, Angeles City, Pampanga, Philippines 2009',
         [['Sales:', '0918 854 2111']],
-        'kyreyes@lausgroup.com.ph',
+        //'kyreyes@lausgroup.com.ph',
         'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3003.731789923489!2d120.59144007377562!3d15.147612663453252!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f38f723cdb2f%3A0x1984a7818d470cf0!2sLynk%20%26%20Co%20Auto%20Angeles!5e1!3m2!1sen!2sph!4v1797406875297!5m2!1sen!2sph'
       ),
       D('Foton', 'Foton Bacolor', 'Jose Abad Santos Avenue, Bacolor, Pampanga', [
@@ -411,9 +434,11 @@ const REGIONS = [
         ['Customer Service:', '+63 918 854 2751'],
       ]),
       D('Mazda', 'Mazda Tarlac', 'McArthur Highway, San Sebastian, Tarlac City, Tarlac, Philippines 2300', [
+        ['Landline:', '+63 45 923 9509'],
+        ['Sales:', '+63 918 854 2325 | +63 918 854 2184'],
+        ['Service Head:', '+63 918 854 2419'],
+        ['Customer Relation:', '+63 999 221 8013'],
         ['Business Manager:', '+63 918 854 2302'],
-        ['Sales:', '+63 918 854 2344 | +63 45 491 1598'],
-        ['Service:', '+63 918 854 2419'],
       ]),
     ],
   },

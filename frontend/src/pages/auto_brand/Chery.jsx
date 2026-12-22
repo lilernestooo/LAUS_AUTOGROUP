@@ -48,7 +48,12 @@ const brand = {
   dealer: {
     name: 'Chery Pampanga',
     address: ['Jose Abad Santos Ave, Bacolor, Pampanga , 2001'],
-    phones: [{ label: 'Sales:', numbers: ['0918 854 2256'] }],
+    phones: [
+      { label: 'Sales:', numbers: ['0919 065 0051', '0919 065 6710', '0919 065 6711', '0999 226 6049', '0998 862 7899'] },
+      { label: 'Service:', numbers: ['0918 854 2943'] },
+      { label: 'Customer Relation:', numbers: ['0918 854 2263'] },
+      { label: 'Business Manager:', numbers: ['0918 854 2256'] },
+    ],
     //email: 'emdelrosario@lausgroup.com.ph',
     facebook: {
       name: 'Chery Bacolor Pampanga',
