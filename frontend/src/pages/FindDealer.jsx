@@ -118,9 +118,13 @@ const REGIONS = [
     id: 'Isabela',
     dealers: [
       D('Ford', 'Ford Isabela', 'City Road, Dubinan East, Santiago City, Isabela, Philippines 3311', [
-        ['Sales:', '+63 928 550 0803'],
         ['Trunk Line:', '+63 78 305 0337'],
-        ['Service:', '+63 918 854 2398 | +63 917 551 5853'],
+        ['Sales:', '+63 918 854 2782'],
+        ['Service:', '+63 998 587 8244'],
+        ['Customer Relation:', '+63 918 854 2398'],
+        ['Parts:', '+63 919 065 0025'],
+        ['Business Manager:', '+63 928 550 0803'],
+        ['Deputy Business Manager:', '+63 918 854 2374'],
       ]),
       D('Kia', 'Kia Isabela', 'City Road, Dubinan East, Santiago City, Isabela, Philippines 3311', [
         ['Sales:', '+63 919 065 8755'],
