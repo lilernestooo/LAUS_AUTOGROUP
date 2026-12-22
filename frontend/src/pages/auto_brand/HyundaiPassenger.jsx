@@ -44,7 +44,7 @@ const brand = {
                 { label: 'Service:', numbers: ['0998 584 7987', '0918 854 2996'] },
                 { label: 'Parts:', numbers: ['0918 854 2130'] },
             ],
-            email:'ktdelossantos@lausgroup.com.ph',
+            //email:'ktdelossantos@lausgroup.com.ph',
             facebook: 'https://www.facebook.com/HyundaiBaliwagOfficiaI/',
             fbHeight: 360,
         },
@@ -52,7 +52,7 @@ const brand = {
             name: 'Hyundai Bataan',
             address: ['Roman Highway, Culis, Hermosa, Bataan', '(19.60 mi) Hermosa, Bataan'],
             phones: [{ label: 'Sales:', numbers: ['(045) 981 4411', '0918 854 2256'] }],
-            email:'csjusto@lausgroup.com.ph',
+            //email:'csjusto@lausgroup.com.ph',
             facebook: 'https://www.facebook.com/HyundaiBataanOfficial/',
             fbHeight: 340,
         },
@@ -65,7 +65,7 @@ const brand = {
                 { label: 'Trunk Line:', numbers: ['+63 75 522 8888'] },
                 { label: 'Service:', numbers: ['+63 918 854 2432'] },
             ],
-            email:'jmdeguzman.lgc@lausgroup.com.ph',
+            //email:'jmdeguzman.lgc@lausgroup.com.ph',
             facebook: 'https://www.facebook.com/Hyundai.Dagupan/',
             fbHeight: 360,
         },
@@ -76,7 +76,7 @@ const brand = {
                 //{ label: 'Mobile Number:', numbers: ['0918 854 2376'] },
                 { label: 'Sales:', numbers: ['0919 065 0018'] },
             ],
-            email: 'ktdelossantos@lausgroup.com.ph',
+            //email: 'ktdelossantos@lausgroup.com.ph',
             facebook: 'https://www.facebook.com/Hyundai.iSpaceMalolos/',
             fbHeight: 360,
         },
@@ -117,12 +117,12 @@ const PhoneIcon = () => (
         <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z" />
     </svg>
 )
-const MailIcon = () => (
+/*const MailIcon = () => (
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="5" width="18" height="14" rx="2" />
         <path d="M3 7l9 6 9-6" />
     </svg>
-)
+)*/
 
 function InfoRow({ icon, label, children }) {
     return (
@@ -209,7 +209,7 @@ function DealerBlock({ dealer, first }) {
                         </InfoRow>
                     ))}
 
-                    {dealer.email && (
+                    {/*{dealer.email && (
                         <InfoRow icon={<MailIcon />} label="E-mail">
                             <a
                                 href={`mailto:${dealer.email}`}
@@ -218,7 +218,7 @@ function DealerBlock({ dealer, first }) {
                                 {dealer.email}
                             </a>
                         </InfoRow>
-                    )}
+                    )}*/}
                 </div>
             </Reveal>
 

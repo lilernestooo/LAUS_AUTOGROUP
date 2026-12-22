@@ -49,7 +49,7 @@ const brand = {
             address: ['Mc Arthur Hiway, Corner San Pablo Street,', 'Brgy. Claro M Recto, Angeles City, 2009'],
             phones: [
                 { label: 'Sales:', numbers: ['0918 854 2111'] },
-                { label: 'Email:', numbers: ['kyreyes@lausgroup.com.ph'] },
+                //{ label: 'Email:', numbers: ['kyreyes@lausgroup.com.ph'] },
             ],
             facebook: 'https://www.facebook.com/lynkandcoautoangeles',
             fbHeight: 130,
@@ -75,12 +75,12 @@ const ClockIcon = () => (
         <path d="M12 7v5l3 2" />
     </svg>
 )
-const MailIcon = () => (
+/*const MailIcon = () => (
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="5" width="18" height="14" rx="2" />
         <path d="M3 7l9 6 9-6" />
     </svg>
-)
+)*/
 
 function InfoRow({ icon, label, children }) {
     return (
@@ -277,41 +277,29 @@ function DealerBlock({ dealer, first }) {
                         ))}
                     </InfoRow>
 
-                    {dealer.phones.map((group, gi) => {
-                        // a group labelled "Email:" gets the mail icon and a mailto link
-                        const isEmail = /^e-?mail/i.test(group.label)
-                        return (
-                            <InfoRow
-                                key={`${group.label}-${gi}`}
-                                icon={isEmail ? <MailIcon /> : <PhoneIcon />}
-                                label={isEmail ? 'E-mail' : group.label.replace(':', '')}
-                            >
-                                {(group.numbers ?? []).map((n) =>
-                                    isEmail ? (
-                                        <a
-                                            key={n}
-                                            href={`mailto:${n}`}
-                                            className="block text-[13px] font-medium text-[#222] transition-colors [overflow-wrap:anywhere] hover:text-lag-red"
-                                        >
-                                            {n}
-                                        </a>
-                                    ) : isPhone(n) ? (
-                                        <a
-                                            key={n}
-                                            href={telHref(n)}
-                                            className="block font-medium text-[#222] transition-colors hover:text-lag-red"
-                                        >
-                                            {n}
-                                        </a>
-                                    ) : (
-                                        <span key={n} className="block">
-                                            {n}
-                                        </span>
-                                    )
-                                )}
-                            </InfoRow>
-                        )
-                    })}
+                    {dealer.phones.map((group, gi) => (
+                        <InfoRow
+                            key={`${group.label}-${gi}`}
+                            icon={<PhoneIcon />}
+                            label={group.label.replace(':', '')}
+                        >
+                            {group.numbers.map((n) =>
+                                isPhone(n) ? (
+                                    <a
+                                        key={n}
+                                        href={telHref(n)}
+                                        className="block font-medium text-[#222] transition-colors hover:text-lag-red"
+                                    >
+                                        {n}
+                                    </a>
+                                ) : (
+                                    <span key={n} className="block">
+                                        {n}
+                                    </span>
+                                )
+                            )}
+                        </InfoRow>
+                    ))}
 
                     {dealer.hours &&
                         dealer.hours.map((h) => (

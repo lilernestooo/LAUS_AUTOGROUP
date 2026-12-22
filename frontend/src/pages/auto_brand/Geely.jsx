@@ -45,7 +45,7 @@ const brand = {
             address: ['Marcos Highway, Poblacion, Tuba,', 'Benguet'],
             phones: [{ label: 'Sales:', numbers: ['0999 229 6756'] }],
             hours: dealerHours,
-            email:'sdlachica@lausgroup.com.ph',
+            //email:'sdlachica@lausgroup.com.ph',
             facebook: 'https://www.facebook.com/GeelyBaguio/',
             fbHeight: 330,
         },
@@ -54,7 +54,7 @@ const brand = {
             address: ['Jose Abad Santos Avenue, Macabacle,', 'Bacolor, Pampanga'],
             phones: [{ label: 'Sales:', numbers: ['0918-854-2766'] }],
             hours: dealerHours,
-            email:'mmusman@lausgroup.com.ph',
+            //email:'mmusman@lausgroup.com.ph',
             facebook: 'https://www.facebook.com/geelypampanga',
             fbHeight: 130,
         },
@@ -63,7 +63,7 @@ const brand = {
             address: ['National Highway, Tabtabungao, Rosario', 'La Union'],
             phones: [{ label: 'Sales:', numbers: ['0920 950 7486'] }],
             hours: dealerHours,
-            email:'mmusman@lausgroup.com.ph',
+            //email:'mmusman@lausgroup.com.ph',
             facebook: 'https://www.facebook.com/GeelyLaUnion/',
             fbHeight: 330,
         },
@@ -87,12 +87,12 @@ const ClockIcon = () => (
         <path d="M12 7v5l3 2" />
     </svg>
 )
-const MailIcon = () => (
+/*const MailIcon = () => (
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="5" width="18" height="14" rx="2" />
         <path d="M3 7l9 6 9-6" />
     </svg>
-)
+)*/
 
 function InfoRow({ icon, label, children }) {
     return (
@@ -200,7 +200,7 @@ function DealerBlock({ dealer, first }) {
                             </InfoRow>
                         ))}
 
-                    {dealer.email && (
+                    {/*{dealer.email && (
                         <InfoRow icon={<MailIcon />} label="E-mail">
                             <a
                                 href={`mailto:${dealer.email}`}
@@ -209,7 +209,7 @@ function DealerBlock({ dealer, first }) {
                                 {dealer.email}
                             </a>
                         </InfoRow>
-                    )}
+                    )}*/}
                 </div>
             </Reveal>
 

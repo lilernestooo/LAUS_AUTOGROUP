@@ -847,7 +847,7 @@ function About() {
           </div>
 
           <a
-            href="#"
+            href="/about"
             className="group/btn relative mt-6 inline-flex overflow-hidden border border-lag-red px-7 py-3 text-sm font-semibold tracking-wide text-lag-red transition-colors duration-300 hover:text-white"
           >
             <span className="absolute inset-0 -translate-x-full bg-lag-red transition-transform duration-500 ease-out group-hover/btn:translate-x-0" />
