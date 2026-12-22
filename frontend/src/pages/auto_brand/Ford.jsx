@@ -110,9 +110,11 @@ const brand = {
       name: 'Ford Ilocos Norte',
       address: ['San Marcos, San Nicolas, Ilocos Norte,', '2901, Philippines'],
       phones: [
-        { label: 'Sales:', numbers: ['+63 918 854 2300'] },
         { label: 'Trunk Line:', numbers: ['+63 77 617 1063'] },
-        { label: 'Service:', numbers: ['+63 918 854 2275'] },
+        { label: 'Sales:', numbers: ['+63 918 854 2276'] },
+        { label: 'Service:', numbers: ['+63 919 062 1429'] },
+        { label: 'Customer Relation:', numbers: ['+63 917 570 5992'] }, 
+        { label: 'Branch Manager:', numbers: ['+63 918 854 2300'] },
       ],
       //email: 'jdduya@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/fordilocosnorte/',
@@ -129,20 +131,22 @@ const brand = {
       facebook: 'https://www.facebook.com/FordIsabelaPage/',
       fbHeight: 330,
     },
+    
     {
       name: 'Ford Libis',
       address: ['186 E. Rodriguez Jr. Ave., Bagumbayan,', 'Quezon City, 1110, Philippines'],
       phones: [
-        { label: 'Sales:', numbers: ['09989542814'] },
+        { label: 'Sales:', numbers: ['09188542730', '09188542292'] },
         { label: 'Service:', numbers: ['09985878331'] },
-        { label: 'CRM:', numbers: ['09989542814', '09178983673', '09188542728'] },
-        { label: 'Parts & Accessories:', numbers: ['09188542239'] },
+        { label: 'CRM:', numbers: ['09989542814', '09178983673', '09188542728', '09088746734'] },
+        { label: 'Parts & Accessories:', numbers: ['09188542740', '09188542239'] },
         { label: 'Operations:', numbers: ['09188542724', '09188542730'] },
       ],
       //email: 'kslim@fordlibis.com.ph',
       facebook: 'https://www.facebook.com/OfficialFordLibisPage/',
       fbHeight: 330,
     },
+
     {
       name: 'Ford Metro Baguio',
       address: ['Marcos Highway, Tuba, Benguet', 'Philippines 2603'],
