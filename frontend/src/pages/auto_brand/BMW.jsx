@@ -51,7 +51,7 @@ const brands = {
       { day: 'Saturday', time: '08:30AM – 05:00PM' },
       { day: 'Sunday', time: 'Closed' },
     ],
-    email: 'customercare@premiercarsbmw.com.ph',
+    //email: 'customercare@premiercarsbmw.com.ph',
 
     //inquireHref: '/contact-us?brand=BMW&name=Premier%20Cars%20BMW',
     inquireHref: '/bmw-contact-us',
@@ -108,12 +108,12 @@ const ClockIcon = () => (
     <path d="M12 7v5l3 2" />
   </svg>
 )
-const MailIcon = () => (
+/*const MailIcon = () => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect x="3" y="5" width="18" height="14" rx="2" />
     <path d="M3 7l9 6 9-6" />
   </svg>
-)
+)*/
 
 function InfoRow({ icon, label, children }) {
   return (
@@ -361,14 +361,15 @@ function BrandPage({ brand, slug }) {
                     </InfoRow>
                   )}
 
-                  <InfoRow icon={<MailIcon />} label="E-mail">
+                  {/*<InfoRow icon={<MailIcon />} label="E-mail">
                     <a
                       href={`mailto:${brand.email}`}
                       className="block text-[13px] font-medium text-[#222] transition-colors [overflow-wrap:anywhere] hover:text-lag-red"
                     >
                       {brand.email}
                     </a>
-                  </InfoRow>
+                  </InfoRow>*/}
+
                 </div>
               </Reveal>
 

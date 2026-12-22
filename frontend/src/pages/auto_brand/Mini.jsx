@@ -45,7 +45,7 @@ const brand = {
                 'Jose Abad Santos Avenue',
             ],
             phones: [{ label: 'Contact #:', numbers: ['0919 065 0028'] }],
-            emails: [{ label: 'Email:', address: 'customer.service.mini@lausgroup.com.ph' }],
+            //emails: [{ label: 'Email:', address: 'customer.service.mini@lausgroup.com.ph' }],
             facebook: 'https://www.facebook.com/MINIPampanga/',
             fbHeight: 360,
         },
@@ -70,12 +70,12 @@ const ClockIcon = () => (
         <path d="M12 7v5l3 2" />
     </svg>
 )
-const MailIcon = () => (
+/*const MailIcon = () => (
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="5" width="18" height="14" rx="2" />
         <path d="M3 7l9 6 9-6" />
     </svg>
-)
+)*/
 
 function InfoRow({ icon, label, children }) {
     return (
@@ -182,7 +182,7 @@ function DealerBlock({ dealer, first }) {
                             </InfoRow>
                         ))}
 
-                    {dealer.emails &&
+                    {/*{dealer.emails &&
                         dealer.emails.map((e) => (
                             <InfoRow key={e.address} icon={<MailIcon />} label="E-mail">
                                 <a
@@ -192,7 +192,7 @@ function DealerBlock({ dealer, first }) {
                                     {e.address}
                                 </a>
                             </InfoRow>
-                        ))}
+                        ))}*/}
                 </div>
             </Reveal>
 

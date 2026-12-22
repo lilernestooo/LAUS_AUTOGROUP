@@ -42,7 +42,7 @@ const brand = {
             phones: [
                //{ label: 'Hotline:', numbers: ['0917 189 2242'] },
                 { label: 'Contact No:', numbers: ['0920 972 9027'] },
-                { label: 'Email:', numbers: ['jcdiaz@lausgroup.com.ph'] },
+                //{ label: 'Email:', numbers: ['jcdiaz@lausgroup.com.ph'] },
             ],
         facebook: 'https://www.facebook.com/BAICBacolor',
         fbHeight: 360,

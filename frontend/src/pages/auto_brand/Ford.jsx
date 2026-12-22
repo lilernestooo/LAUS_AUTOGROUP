@@ -71,7 +71,7 @@ const brand = {
           ],
         },
       ],
-      email: 'ngherrera@lausgroup.com.ph',
+      //email: 'ngherrera@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/fordcabanatuanofficial/',
       fbHeight: 330,
     },
@@ -80,27 +80,32 @@ const brand = {
       name: 'Ford Clark',
       address: ['LGC Automotive Services Bldg., M.A.', 'Roxas Highway, Clark Freeport Zone 2009'],
       phones: [
-        { label: 'Sales:', numbers: ['0998-590-0383'] },
-        { label: 'Service:', numbers: ['0998-587-8486'] },
-        { label: 'Customer Relation:', numbers: ['0998-967-2757', '0998-966-8937'] },
-        { label: 'Parts:', numbers: ['0998-967-0826'] },
+        { label: 'Sales:', numbers: ['0998-599-0588 (Smart)'] },
+        { label: 'Service:', numbers: ['0998-587-8486 (Smart)', '0998-967-0827 (Smart)'] },
+        { label: 'Customer Relation:', numbers: ['0998-967-2757 (Smart)', '0998-966-8937 (Smart)'] },
+        { label: 'Parts:', numbers: ['0998-967-0826 (Smart)'] },
+        { label: 'Branch Manager:', numbers: ['0998-590-0383 (Smart)'] },
       ],
-      email: 'tpangeles@lausgroup.com.ph',
+      //email: 'tpangeles@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/FordClarkOfficial/',
       fbHeight: 330,
     },
+
     {
       name: 'Ford Dagupan',
       address: ['Lucao District, Dagupan City, 2400,', 'Philippines'],
       phones: [
-        { label: 'Sales:', numbers: ['+63 918 854 2948'] },
         { label: 'Trunk Line:', numbers: ['+63 75 522 2222'] },
-        { label: 'Service:', numbers: ['+63 918 854 2145', '+63 918 854 2165'] },
+        { label: 'Sales:', numbers: ['+63 918 854 2197'] },
+        { label: 'Service:', numbers: ['+63 918 854 2452'] },
+        { label: 'CRM:', numbers: ['+63 918 854 2145', '+63 918 854 2301'] },
+        { label: 'Branch Manager:', numbers: ['+63 918 854 2948'] },
       ],
-      email: 'dvelasco@lausgroup.com.ph',
+      //email: 'dvelasco@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/FordDagupanPage/',
       fbHeight: 330,
     },
+
     {
       name: 'Ford Ilocos Norte',
       address: ['San Marcos, San Nicolas, Ilocos Norte,', '2901, Philippines'],
@@ -109,7 +114,7 @@ const brand = {
         { label: 'Trunk Line:', numbers: ['+63 77 617 1063'] },
         { label: 'Service:', numbers: ['+63 918 854 2275'] },
       ],
-      email: 'jdduya@lausgroup.com.ph',
+      //email: 'jdduya@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/fordilocosnorte/',
       fbHeight: 330,
     },
@@ -120,7 +125,7 @@ const brand = {
         { label: 'Sales:', numbers: ['+63 928 550 0803'] },
         { label: 'Service:', numbers: ['0917-551-5853', '0918-854-2398'] },
       ],
-      email: 'jmrimando@lausgroup.com.ph',
+      //email: 'jmrimando@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/FordIsabelaPage/',
       fbHeight: 330,
     },
@@ -134,7 +139,7 @@ const brand = {
         { label: 'Parts & Accessories:', numbers: ['09188542239'] },
         { label: 'Operations:', numbers: ['09188542724', '09188542730'] },
       ],
-      email: 'kslim@fordlibis.com.ph',
+      //email: 'kslim@fordlibis.com.ph',
       facebook: 'https://www.facebook.com/OfficialFordLibisPage/',
       fbHeight: 330,
     },
@@ -147,7 +152,7 @@ const brand = {
         { label: 'Tel Number:', numbers: ['02 – 86372044'] },
         { label: 'Trunk Line:', numbers: ['+63 74 423 1641 to 42'] },
       ],
-      email: 'gcverinio@lausgroup.com.ph',
+      //email: 'gcverinio@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/fordmetrobaguio/',
       fbHeight: 330,
     },
@@ -160,7 +165,7 @@ const brand = {
         { label: 'Service:', numbers: ['0918 854 2947', '0918 854 2402', '0918 854 2767'] },
         { label: 'Parts:', numbers: ['+63 918 854 2365', '+63 998 587 8235'] },
       ],
-      email: 'iddelacruz@lausgroup.com.ph',
+      //email: 'iddelacruz@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/fordpampangalausgroup/',
       fbHeight: 330,
     },
@@ -175,7 +180,7 @@ const brand = {
         { label: 'Customer Service:', numbers: ['0919-065-0310'] },
         { label: 'Bodyworks / Insurance:', numbers: ['0939-901-6899'] },
       ],
-      email: 'aclicudine@lausgroup.com.ph',
+      //email: 'aclicudine@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/FordSubicPage/',
       fbHeight: 150,
     },
@@ -187,7 +192,7 @@ const brand = {
         { label: 'Fax:', numbers: ['+63 45 491 3904'] },
         { label: 'Service:', numbers: ['0918-854-2934', '0919-003-6317'] },
       ],
-      email: 'jspagco@lausgroup.com.ph',
+      //email: 'jspagco@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/FordTarlacPage/',
       fbHeight: 150,
     },
@@ -212,12 +217,12 @@ const ClockIcon = () => (
     <path d="M12 7v5l3 2" />
   </svg>
 )
-const MailIcon = () => (
+/*const MailIcon = () => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect x="3" y="5" width="18" height="14" rx="2" />
     <path d="M3 7l9 6 9-6" />
   </svg>
-)
+)*/
 
 function InfoRow({ icon, label, children }) {
   return (
@@ -324,7 +329,7 @@ function DealerBlock({ dealer, first }) {
               </InfoRow>
             ))}
 
-          {dealer.email && (
+          {/*{dealer.email && (
             <InfoRow icon={<MailIcon />} label="E-mail">
               <a
                 href={`mailto:${dealer.email}`}
@@ -333,7 +338,7 @@ function DealerBlock({ dealer, first }) {
                 {dealer.email}
               </a>
             </InfoRow>
-          )}
+          )}*/}
         </div>
       </Reveal>
 

@@ -59,7 +59,7 @@ const brand = {
         { label: 'Sales:', numbers: ['+63 918 854 2708'] },
         { label: 'Ext Lines-Fax:', numbers: ['+63 45 963 9622', '+63 45 961 3937'] },
       ],
-      email: 'immejia@lausgroup.com.ph',
+      //email: 'immejia@lausgroup.com.ph',
       facebook: {
         name: 'Chevrolet Baguio',
         followers: '2,665',
@@ -77,7 +77,7 @@ const brand = {
         { label: 'Fax:', numbers: ['+63 45 860 2000'] },
         { label: 'Service:', numbers: ['+63 918 854 2309'] },
       ],
-      email: 'mvbueno@lausgroup.com.ph',
+     // email: 'mvbueno@lausgroup.com.ph',
       facebook: {
         name: 'Chevrolet Dagupan',
         followers: '5,246',
@@ -102,7 +102,7 @@ const brand = {
         logo: 'fb-ilocos.jpg',
         height: 360,
       },
-      email:'mprana@lausgroup.com.ph',
+      //email:'mprana@lausgroup.com.ph',
     },
     {
       name: 'Chevrolet Pampanga',
@@ -113,7 +113,7 @@ const brand = {
         { label: 'Fax:', numbers: ['+63 45 860 2000'] },
         { label: 'Service:', numbers: ['+63 918 854 2487'] },
       ],
-      email:'sdsalita@lausgroup.com.ph',
+      //email:'sdsalita@lausgroup.com.ph',
       facebook: {
         name: 'Chevrolet Pampanga',
         followers: '5,225',
@@ -137,12 +137,12 @@ const PhoneIcon = () => (
     <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z" />
   </svg>
 )
-const MailIcon = () => (
+/*const MailIcon = () => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect x="3" y="5" width="18" height="14" rx="2" />
     <path d="M3 7l9 6 9-6" />
   </svg>
-)
+)*/
 
 function InfoRow({ icon, label, children }) {
   return (
@@ -230,7 +230,7 @@ function DealerBlock({ dealer, first }) {
             </InfoRow>
           ))}
 
-          {dealer.email && (
+          {/*{dealer.email && (
             <InfoRow icon={<MailIcon />} label="E-mail">
               <a
                 href={`mailto:${dealer.email}`}
@@ -239,7 +239,7 @@ function DealerBlock({ dealer, first }) {
                 {dealer.email}
               </a>
             </InfoRow>
-          )}
+          )}*/}
         </div>
       </Reveal>
 
