@@ -120,6 +120,7 @@ const brand = {
       facebook: 'https://www.facebook.com/fordilocosnorte/',
       fbHeight: 330,
     },
+    
     {
       name: 'Ford Isabela',
       address: ['National Highway, Batal, Santiago City,', 'Isabela 3311, Philippines'],

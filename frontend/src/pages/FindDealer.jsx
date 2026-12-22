@@ -126,6 +126,7 @@ const REGIONS = [
         ['Business Manager:', '+63 928 550 0803'],
         ['Deputy Business Manager:', '+63 918 854 2374'],
       ]),
+      
       D('Kia', 'Kia Isabela', 'City Road, Dubinan East, Santiago City, Isabela, Philippines 3311', [
         ['Sales:', '+63 919 065 8755'],
         ['After Sales:', '+63 919 065 8755 | +63 908 814 6640'],
