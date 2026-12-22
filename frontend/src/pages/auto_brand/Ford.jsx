@@ -120,12 +120,17 @@ const brand = {
       facebook: 'https://www.facebook.com/fordilocosnorte/',
       fbHeight: 330,
     },
+    
     {
       name: 'Ford Isabela',
       address: ['National Highway, Batal, Santiago City,', 'Isabela 3311, Philippines'],
       phones: [
-        { label: 'Sales:', numbers: ['+63 928 550 0803'] },
-        { label: 'Service:', numbers: ['0917-551-5853', '0918-854-2398'] },
+        { label: 'Sales:', numbers: ['+63 918 854 2782'] },
+        { label: 'Service:', numbers: ['+63 998 587 8244'] },
+        { label: 'Customer Relation:', numbers: ['+63 918 854 2398'] },
+        { label: 'Parts:', numbers: ['+63 919 065 0025'] },
+        { label: 'Branch Manager:', numbers: ['+63 928 550 0803'] },
+        { label: 'Deputy Branch Manager:', numbers: ['+63 918 854 2374'] },
       ],
       //email: 'jmrimando@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/FordIsabelaPage/',
