@@ -1,8 +1,8 @@
 // src/config/brands.js
 export const BRAND_FLAGS = {
-  haima:   { enabled: true, hideFrom: '2027-01-01T00:00:00+08:00' },
-  changhe: { enabled: true, hideFrom: '2027-01-01T00:00:00+08:00' },
-  geely:   { enabled: true, hideFrom: '2027-01-01T00:00:00+08:00' },
+  haima:   { enabled: true, hideFrom: '2027-12-01T00:00:00+08:00' },
+  changhe: { enabled: true, hideFrom: '2027-12-01T00:00:00+08:00' },
+  geely:   { enabled: true, hideFrom: '2026-12-31T00:00:00+08:00' },
 }
 
 export function isBrandActive(key) {
