@@ -214,10 +214,10 @@ const REGIONS = [
         'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2990.982042485301!2d120.365331575135!3d16.021403884651043!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3391429595ef8cdd%3A0x5dcc0b7c55fe608c!2sJetour%20Auto%20Calasiao!5e1!3m2!1sen!2sph!4v1797406802164!5m2!1sen!2sph'
       ),
       D('Kia', 'Kia Pangasinan', 'McArthur Highway, Barangay Ambonao, Calasiao, Pangasinan, Philippines 2418', [
-        ['Sales:', '+63 918 854 2426 | +63 918 854 2346'],
-        ['After Sales:', '+63 918 854 2378'],
-        ['Parts:', '+63 925 881 9097'],
-        ['Customer Service:', '+63 918 854 2410'],
+        ['Sales Department:', '+63 918 854 2456 | +63 918 854 2346'],
+        ['Service Department:', '+63 918 854 2378'],
+        //['Parts:', '+63 925 881 9097'],
+        //['Customer Service:', '+63 918 854 2410'],
       ]),
       
       D('Mazda', 'Mazda Dagupan', 'Lucao District, Dagupan City, Philippines 2400', [
