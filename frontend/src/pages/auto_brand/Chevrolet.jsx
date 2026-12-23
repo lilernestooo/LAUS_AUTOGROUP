@@ -72,12 +72,15 @@ const brand = {
       name: 'Chevrolet Dagupan',
       address: ['Dagupan-Binmaley Road, Dagupan,', 'Pangasinan, Philippines, 2400'],
       phones: [
-        { label: 'Sales:', numbers: ['+63 918-854-2423'] },
         { label: 'Trunk Line:', numbers: ['+63 75 523 7777', '+63 75 515 5577'] },
         { label: 'Fax:', numbers: ['+63 45 860 2000'] },
-        { label: 'Service:', numbers: ['+63 918 854 2309'] },
+        { label: 'Sales:', numbers: ['+63 918 854 2423', '+63 918 854 2424'] },
+        { label: 'Service:', numbers: ['+63 918 854 2718', '+63 998 587 8203'] },
+        { label: 'Parts:', numbers: ['+63 918 854 2309'] },
+        { label: 'Customer Relation:', numbers: ['+63 918 854 2422'] },
+        { label: 'Business Manager:', numbers: ['+63 918 854 2370'] },
       ],
-     // email: 'mvbueno@lausgroup.com.ph',
+      //email: 'mvbueno@lausgroup.com.ph',
       facebook: {
         name: 'Chevrolet Dagupan',
         followers: '5,246',

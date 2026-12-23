@@ -20,7 +20,7 @@ const links = [
       { label: 'Ford', to: '/brands/ford' },
       { label: 'Foton', to: '/brands/foton' },
       { label: 'FUSO', to: '/brands/fuso' },
-      { label: 'Geely', to: '/brands/geely' },
+      { label: 'Geely', to: '/brands/geely', brand: 'geely' },
       { label: 'Haima', to: '/brands/haima', brand: 'haima' },
       { label: 'Hyundai', children: [{ label: 'Passenger Cars', to: '/brands/hyundai-passenger-cars' }, { label: 'Trucks and Buses', to: '/brands/hyundai-trucks-and-buses' }] },
       { label: 'iCAUR', comingSoon: true }, 

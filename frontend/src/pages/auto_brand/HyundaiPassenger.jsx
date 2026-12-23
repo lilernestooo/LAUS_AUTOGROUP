@@ -40,9 +40,10 @@ const brand = {
             name: 'Hyundai Baliwag',
             address: ['DRT. Highway, Baliwag, 3006 Bulacan,', 'Philippines'],
             phones: [
-                { label: 'Sales:', numbers: ['0918 854 2376', '0919 065 6402'] },
-                { label: 'Service:', numbers: ['0998 584 7987', '0918 854 2996'] },
-                { label: 'Parts:', numbers: ['0918 854 2130'] },
+                { label: 'Sales:', numbers: ['0919 065 6402'] },
+                { label: 'Service:', numbers: ['0918 854 2650', '0998 584 7987'] },
+                { label: 'Customer Relation:', numbers: ['0918 854 2996'] },
+                { label: 'Business Manager:', numbers: ['0918 854 2376'] },
             ],
             //email:'ktdelossantos@lausgroup.com.ph',
             facebook: 'https://www.facebook.com/HyundaiBaliwagOfficiaI/',

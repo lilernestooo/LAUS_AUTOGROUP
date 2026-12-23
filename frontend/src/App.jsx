@@ -166,7 +166,7 @@ const CONTACTS = [
   { path: 'ford-contact-us', code: 'FRD', label: 'Ford' },
   { path: 'foton-contact-us', code: 'FTN', label: 'Foton' },
   { path: 'fuso-contact-us', code: 'FUSO', label: 'Fuso' },
-  { path: 'geely-contact-us', code: 'GLY', label: 'Geely' },
+  { path: 'geely-contact-us', code: 'GLY', label: 'Geely', brand: 'geely' },
   { path: 'haima-contact-us', code: 'HMA', label: 'Haima', brand: 'haima' },
   { path: 'jeep-contact-us', code: 'JEEP', label: 'Jeep' },
   { path: 'jetour-contact-us', code: 'JTR', label: 'Jetour' }, // JTR is a guess: use the real CRM brand code
@@ -343,8 +343,8 @@ export default function App() {
         <Route path="/brands/foton/:model" element={<FotonModel />} />
         <Route path="/brands/fuso" element={<Fuso />} />
         <Route path="/brands/fuso/:model" element={<FusoModel />} />
-        <Route path="/brands/geely" element={<Geely />} />
-        <Route path="/brands/geely/:model" element={<GeelyModel />} />
+        <Route path="/brands/geely" element={<BrandGate brand="geely"><Geely /></BrandGate>} />
+        <Route path="/brands/geely/:model" element={<BrandGate brand="geely"><GeelyModel /></BrandGate>} />
         <Route path="/brands/haima" element={<BrandGate brand="haima"><Haima /></BrandGate>} />
         <Route path="/brands/haima/:model" element={<BrandGate brand="haima"><HaimaModel /></BrandGate>} />
         <Route path="/brands/hyundai-passenger-cars" element={<HyundaiPassenger />} />

@@ -54,7 +54,11 @@ const brand = {
         {
             name: 'Suzuki Auto Clark',
             address: ['LGC Automotive Services Bldg., M.A.', 'Roxas Highway, Clark Freeport Zone 2009', 'Clark, Philippines'],
-            phones: [{ label: 'Sales:', numbers: ['+63 918 854 2232'] }],
+            phones: [
+                { label: 'Sales:', numbers: ['+63 920 989 6901', '+63 919 065 0046'] },
+                { label: 'After Sales / Parts:', numbers: ['+63 998 565 9104'] },
+                { label: 'Customer Relation:', numbers: ['+63 920 943 9750'] },
+            ],
             facebook: 'https://www.facebook.com/SuzukiAutoClark/',
             fbHeight: 150,
         },
@@ -68,7 +72,12 @@ const brand = {
         {
             name: 'Suzuki Auto Bataan',
             address: ['Mac Arthur Highway, Palihan, Hermosa', 'Bataan, 2111'],
-            phones: [{ label: 'Sales:', numbers: ['+63 918 854 2750'] }],
+            phones: [
+                { label: 'Sales:', numbers: ['+63 918 854 2793', '+63 931 010 4013', '+63 998 579 8935', '+63 949 760 1350', '+63 930 269 0666'] },
+                { label: 'Service Head:', numbers: ['+63 918 854 2749'] },
+                { label: 'Customer Relation:', numbers: ['+63 909 498 4445'] },
+                { label: 'Business Manager:', numbers: ['+63 918 854 2750'] },
+            ],
             facebook: 'https://www.facebook.com/OfficialSuzukiAutoBataan/',
             fbHeight: 150,
         },

@@ -20,7 +20,7 @@ export const BRANDS = [
   { label: 'Ford', to: '/brands/ford', keys: 'ranger everest territory mustang' },
   { label: 'Foton', to: '/brands/foton' },
   { label: 'FUSO', to: '/brands/fuso' },
-  { label: 'Geely', to: '/brands/geely' },
+  { label: 'Geely', to: '/brands/geely', brand: 'geely' },
   { label: 'Haima', to: '/brands/haima', brand: 'haima' },
   { label: 'Hyundai Passenger Cars', to: '/brands/hyundai-passenger-cars' },
   { label: 'Hyundai Trucks and Buses', to: '/brands/hyundai-trucks-and-buses' },
