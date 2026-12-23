@@ -108,10 +108,10 @@ const brand = {
             name: 'Kia Pangasinan',
             address: ['McArthur Highway, Barangay Ambonao,', 'Calasiao, Pangasinan, Philippines,2418'],
             phones: [
-                { label: 'Sales:', numbers: ['+63 918 854 2456', '+63 918 854 2410'] },
+                { label: 'Sales:', numbers: ['+63 918 854 2456', '+63 918 854 2346'] },
                 { label: 'Trunk Line:', numbers: ['+63 75 517 9999', '+63 75 517 1717'] },
-                { label: 'Sales:', numbers: ['+63 918 854 2456', '(075) 517 9999'] },
-                { label: 'Aftersales:', numbers: ['+63 918 854 2378', '+63 918 854 2410'] },
+                { label: 'Service:', numbers: ['+63 918 854 2378'] },
+                //{ label: 'Aftersales:', numbers: ['+63 918 854 2378', '+63 918 854 2410'] },
             ],
             facebook: 'https://www.facebook.com/kiapangasinan/',
             fbHeight: 360,
