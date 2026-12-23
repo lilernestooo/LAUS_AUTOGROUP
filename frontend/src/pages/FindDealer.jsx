@@ -74,10 +74,10 @@ const REGIONS = [
         ['Business Manager:', '+63 918 854 2412'],
       ]),
       D('Hyundai', 'Hyundai Baliwag', 'DRT Highway, Baliwag, Bulacan, Philippines 3006', [
-        ['Sales:', '+63 918 854 2376'],
-        ['After Sales:', '+63 918 854 2650 | +63 998 584 7987'],
-        ['Parts:', '+63 918 854 2130'],
-        ['Customer Service:', '+63 918 854 2996'],
+        ['Sales:', '+63 919 065 6402'],
+        ['Service:', '+63 918 854 2650 | +63 998 584 7987'],
+        ['Customer Relation:', '+63 918 854 2996'],
+        ['Business Manager:', '+63 918 854 2376'],
       ]),
       D('Hyundai', 'Hyundai iSpace Malolos', 'Capitol Building 2, McArthur Highway, Guinhawa, Malolos, Bulacan, Philippines 3000', [
         ['Sales:', '+63 919 065 0018'],
@@ -182,10 +182,12 @@ const REGIONS = [
     id: 'Pangasinan',
     dealers: [
       D('Chevrolet', 'Chevrolet Dagupan', 'Lucao District, Dagupan City, Philippines 2400', [
-        ['Business Manager:', '+63 918 854 2423'],
         ['Trunk Line:', '+63 75 523 7777 | +63 75 515 5577'],
-        ['Sales:', '+63 918 854 2424'],
-        ['Service:', '+63 918 854 2309'],
+        ['Sales:', '+63 918 854 2423 | +63 918 854 2424'],
+        ['Service:', '+63 918 854 2718 | +63 998 587 8203'],
+        ['Parts:', '+63 918 854 2309'],
+        ['Customer Relation:', '+63 918 854 2422'],
+        ['Business Manager:', '+63 918 854 2370'],
       ]),
       D('Ford', 'Ford Dagupan', 'Lucao District, Dagupan City, Philippines 2400', [
         ['Trunk Line:', '+63 75 522 2222'],
@@ -280,13 +282,17 @@ const REGIONS = [
         ['Branch Manager:', '+63 998 590 0383'],
       ]),
       D('Kia', 'Kia Clark', 'LGC Automotive Services Building, M.A. Roxas Avenue, Clark, Pampanga, Philippines', [
-        ['Business Manager:', '+63 998 587 8258'],
+        ['Landline:', '(045) 499 8040'],
+        ['Sales:', '0919 065 0045 | 0998 587 8260 | 0998 587 8259'],
+        ['Service Advisor:', '0998 595 5875'],
+        ['Customer Relation:', '0998 981 0597'],
+        ['Business Manager:', '0998 587 8258'],
       ]),
+
       D('Suzuki', 'Suzuki Auto Clark Satellite', 'LGC Automotive Services Bldg., M.A. Roxas Highway, Clark Freeport Zone 2009, Pampanga', [
-        ['Sales:', '+63 918 854 2967 | +63 918 854 2978'],
-        ['After Sales:', '+63 918 854 2252'],
-        ['Parts:', '+63 918 854 2242'],
-        ['Customer Service:', '+63 918 854 2119'],
+        ['Sales:', '+63 920 989 6901 | +63 919 065 0046'],
+        ['After Sales / Parts:', '+63 998 565 9104'],
+        ['Customer Relation:', '+63 920 943 9750'],
       ]),
       D('Suzuki', 'Suzuki Auto San Fernando', 'Jose Abad Santos Avenue, City of San Fernando, Pampanga, Philippines 2000', [
         ['Sales:', '+63 918 854 2232 | +63 918 854 2431'],
@@ -430,10 +436,10 @@ const REGIONS = [
         ['Service:', 'Local Nos: 108, 107 | +63 918 854 2245'],
       ]),
       D('Ford', 'Ford Tarlac', 'McArthur Highway, San Nicolas, Tarlac City, Tarlac, Philippines 2300', [
-        ['Sales:', '+63 918 854 2322'],
-        ['After Sales:', '+63 998 587 8247'],
-        ['Parts:', '+63 908 814 6356'],
-        ['Customer Service:', '+63 918 854 2934'],
+        ['Sales:', '+63 998 966 8707'],
+        ['Service:', '+63 998 587 8247 | +63 918 854 2466'],
+        ['Customer Relation:', '+63 918 854 2934 | +63 919 003 6317'],
+        ['Operations:', '+63 918 854 2322'],
       ]),
       D('Haima', 'Haima Tarlac', 'MacArthur Highway, Tarlac City, Tarlac, Philippines 2300', [
         ['Sales:', '+63 999 223 0315 | (045) 628-7983'],

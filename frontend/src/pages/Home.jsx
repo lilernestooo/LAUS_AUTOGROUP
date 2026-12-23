@@ -113,7 +113,7 @@ const cars = [
   { name: 'MINI', src: mini }, 
   //{ name: 'Peugeot', src: peugeot },
   { name: 'Lynk & Co', src: Lynk }, 
-  { name: 'Geely', src: geely },
+  { name: 'Geely', src: geely, brand: 'geely' },
   { name: 'Omoda and Jaecoo ', src: omoda }, 
   { name: 'icaur', src: icaur },
   { name: 'BAIC', src: baic, invert: true, small: true }, 

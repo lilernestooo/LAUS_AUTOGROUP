@@ -197,9 +197,10 @@ const brand = {
       name: 'Ford Tarlac',
       address: ['McArthur Highway, San Nicolas, Tarlac', 'City, Tarlac, 2300, Philippines'],
       phones: [
-        { label: 'Sales:', numbers: ['+63 918 854 2322'] },
-        { label: 'Fax:', numbers: ['+63 45 491 3904'] },
-        { label: 'Service:', numbers: ['0918-854-2934', '0919-003-6317'] },
+        { label: 'Sales:', numbers: ['+63 998 966 8707'] },
+        { label: 'Service:', numbers: ['+63 998 587 8247', '+63 918 854 2466'] },
+        { label: 'Customer Relation:', numbers: ['+63 918 854 2934', '+63 919 003 6317'] },
+        { label: 'Operations:', numbers: ['+63 918 854 2322'] },
       ],
       //email: 'jspagco@lausgroup.com.ph',
       facebook: 'https://www.facebook.com/FordTarlacPage/',

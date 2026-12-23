@@ -53,7 +53,7 @@ const cars = [
   { name: 'Haima', src: haima, brand: 'haima' },
   { name: 'MINI', src: mini },
   { name: 'Lynk & Co', src: Lynk },
-  { name: 'Geely', src: geely },
+  { name: 'Geely', src: geely, brand: 'geely' },
   { name: 'Omoda and Jaecoo', src: omoda, invert: true },
   { name: 'icaur', src: icaur },
   { name: 'BAIC', src: baic, invert: true },

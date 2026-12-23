@@ -38,10 +38,12 @@ const brand = {
                 { label: 'Trunkline:', numbers: ['+6344 766 4867'] },
                 { label: 'Sales:', numbers: ['0999 223 0304'] },
                 { label: 'Service:', numbers: ['0918 854 2650'] },
+                { label: 'Parts:', numbers: ['0918 854 21309'] }, 
             ],
             facebook: 'https://www.facebook.com/HyundaiTrucksandBusesBaliwag/',
             fbHeight: 380,
         },
+
         {
             name: 'Hyundai Trucks and Buses Clark',
             address: ['LGC Automotive Services Bldg., M. A.', 'Roxas Highway, Clark Freeport Zone 2009'],

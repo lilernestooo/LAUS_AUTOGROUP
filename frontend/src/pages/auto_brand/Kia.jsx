@@ -57,16 +57,11 @@ const brand = {
             name: 'Kia Clark',
             address: ['LGC Automotive Services Building, M.A.', 'Roxas Avenue Clark, Pampanga,', 'Philippines'],
             phones: [
-                { label: 'Landline:', numbers: ['(045) 4998040'] },
-                { label: 'Sales:', numbers: ['0998 587 8258'] },
-                { label: 'Fax:', numbers: ['+63 45 860 2000'] },
-                { label: 'Aftersales:', numbers: ['0998 595 5875'] },
-            ],
-            hours: [
-                {
-                    label: 'Operating Hours:',
-                    lines: ['Showroom', '8:30am to 5:30pm (Monday to Friday)', '8:30am to 5:00pm (Saturday)'],
-                },
+                { label: 'Landline:', numbers: ['(045) 499 8040'] },
+                { label: 'Sales:', numbers: ['0919 065 0045', '0998 587 8260', '0998 587 8259'] },
+                { label: 'Servive Advisor:', numbers: ['0998 595 5875'] },
+                { label: 'Customer Relation:', numbers: ['0998 981 0597'] },
+                { label: 'Business Manager:', numbers: ['0998 587 8258'] },
             ],
             facebook: 'https://www.facebook.com/KiaClarkOfficial/',
             fbHeight: 340,
