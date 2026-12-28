@@ -24,6 +24,10 @@ const carmix = {
   phoneGroups: [
     { label: 'Trunk Line:', numbers: ['+63 45 861 4775', '+63 45 961 7746'] },
     { label: 'Ext Lines-Fax:', numbers: ['+63 45 963 9622', '+63 45 961 3937'] },
+    { label: 'Sales Manager:', numbers: ['+63 918 854 2477'] },
+    { label: 'Sales Admin:', numbers: ['+63 999 223 2438'] },
+    { label: 'Business Manager:', numbers: ['+63 918 854 2215'] },
+    { label: 'Business Manager / Consultant:', numbers: ['+63 918 854 2231'] },
   ],
   //email: 'edolalia@lausgroup.com.ph',
     //inquireHref: '/contact-us?brand=MIX&name=Carmix', 

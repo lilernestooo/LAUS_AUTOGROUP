@@ -44,7 +44,11 @@ const brand = {
                 'Centre Boulevard, LausGroup Complex,',
                 'Jose Abad Santos Avenue',
             ],
-            phones: [{ label: 'Contact #:', numbers: ['0919 065 0028'] }],
+            phones: [
+                { label: 'Sales:', numbers: ['0919 065 0041'] },
+                { label: 'Service:', numbers: ['0919 065 0029'] },
+                { label: 'Customer Relation:', numbers: ['0919 065 0028'] },
+            ],
             //emails: [{ label: 'Email:', address: 'customer.service.mini@lausgroup.com.ph' }],
             facebook: 'https://www.facebook.com/MINIPampanga/',
             fbHeight: 360,

@@ -45,12 +45,9 @@ const brand = {
             name: 'FUSO Carworld Pampanga',
             address: ['FUSO CARWORLD PAMPANGA BUILDING, JOSE ABAD SANTOS AVENUE, MACABACLE, BACOLOR PAMPANGA – 2001'],
             phones: [
-                { label: 'Mobile Number:', numbers: ['0998 587 8280'] },
                 { label: 'Landline Number:', numbers: ['045 6494836'] },
-            ],
-            hours: [
-                { label: 'Sales Hours:', rows: weekHours },
-                { label: 'Service Hours:', rows: weekHours },
+                { label: 'Sales:', numbers: ['0998 587 8280', '0998 587 8275', '0998 587 8485', '0920 980 3844', '0920 980 3903'] },
+                { label: 'Service & Parts:', numbers: ['0928 514 5728', '0998 587 8278', '0998 587 8277', '0918 854 2957'] },
             ],
             //email: 'ngjocson@lausgroup.com.ph',
             facebook: 'https://www.facebook.com/FusoCWI/',
