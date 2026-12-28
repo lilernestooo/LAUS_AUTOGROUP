@@ -26,6 +26,18 @@ const REGIONS = [
       D('Chevrolet', 'Chevrolet Baguio', '125 Marcos Highway, Brgy. Poblacion, Tuba, Benguet, Philippines 2603', [
         ['Mobile No:', '+63 918 854 2708'],
       ]),
+      D(
+        'Geely',
+        'Geely Baguio',
+        'Marcos Highway, Poblacion, Tuba, Benguet, Philippines',
+        [
+          ['Sales:', '0999 229 6756'],
+          ['Sales Hours:', 'Monday – Friday: 08:30AM – 05:30PM | Saturday: 08:30AM – 05:00PM | Sunday: Closed'],
+          ['Parts Hours:', 'Monday – Friday: 08:30AM – 05:30PM | Saturday: 08:30AM – 05:00PM | Sunday: Closed'],
+        ],
+        undefined, // no email
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.41751162439!2d120.55818757380442!3d16.38852833081362!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3391a1c0eec11aed%3A0xc85c9b44bd88ed3f!2sGeely%20Baguio!5e1!3m2!1sen!2sph!4v1798438712759!5m2!1sen!2sph'
+      ),
     ],
   },
   {
@@ -175,6 +187,18 @@ const REGIONS = [
       D('Changhe', 'Changhe La Union', 'National Highway, Tabtabungao, Rosario, La Union, Philippines', [
         ['Sales:', '+63 918 854 2640 | (072) 619-4493'],
       ]),
+      D(
+        'Geely',
+        'Geely La Union',
+        'National Highway, Tabtabungao, Rosario, La Union, Philippines',
+        [
+          ['Sales:', '0920 950 7486'],
+          ['Sales Hours:', 'Monday – Friday: 08:30AM – 05:30PM | Saturday: 08:30AM – 05:00PM | Sunday: Closed'],
+          ['Parts Hours:', 'Monday – Friday: 08:30AM – 05:30PM | Saturday: 08:30AM – 05:00PM | Sunday: Closed'],
+        ],
+        undefined, // no email
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2987.9518297610816!2d120.46232657379993!3d16.222327335323733!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x339173d1827c8187%3A0x9de1505fff0a710a!2sGeely%20La%20Union!5e1!3m2!1sen!2sph!4v1798438955575!5m2!1sen!2sph'
+      ),
     ],
   },
   {
