@@ -39,8 +39,21 @@ const REGIONS = [
       D('Hyundai', 'Hyundai Bataan', 'Roman Highway, Culis, Hermosa, Bataan, Philippines', [
         ['Sales:', '+63 919 065 6405'],
       ]),
+            D(
+        'Suzuki',
+        'Suzuki Auto Bataan',
+        'Mac Arthur Highway, Palihan, Hermosa, Bataan, Philippines 2111',
+        [
+          ['Sales:', '+63 918 854 2793 | +63 931 010 4013 | +63 998 579 8935 | +63 949 760 1350 | +63 930 269 0666'],
+          ['Service Head:', '+63 918 854 2749'],
+          ['Customer Relation:', '+63 909 498 4445'],
+          ['Business Manager:', '+63 918 854 2750'],
+        ],
+        undefined, // no email
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3007.9381120563557!2d120.46857237376952!3d14.848339370965801!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396688327afd6d1%3A0xd776554df95e278e!2sSuzuki%20Auto%20Bataan!5e1!3m2!1sen!2sph!4v1798425114210!5m2!1sen!2sph'
+      ),
     ],
-  },
+    },
   {
     id: 'Bulacan',
     dealers: [
@@ -79,6 +92,19 @@ const REGIONS = [
         ['Customer Relation:', '+63 918 854 2996'],
         ['Business Manager:', '+63 918 854 2376'],
       ]),
+      D(
+        'Hyundai',
+        'Hyundai Trucks and Buses Baliwag',
+        'DRT Highway, Baliwag, Bulacan, Philippines',
+        [
+          ['Trunk Line:', '+63 44 766 4867'],
+          ['Sales:', '+63 999 223 0304'],
+          ['Service:', '+63 918 854 2650'],
+          ['Parts:', '+63 918 854 21309'], 
+        ],
+        undefined, // no email
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3006.278687731381!2d120.90043807377211!3d14.967103168001398!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x339701689347e507%3A0x9171020e7b4ca145!2sHyundai%20Trucks%20and%20Buses%20Baliwag!5e1!3m2!1sen!2sph!4v1798425259952!5m2!1sen!2sph'
+      ),
       D('Hyundai', 'Hyundai iSpace Malolos', 'Capitol Building 2, McArthur Highway, Guinhawa, Malolos, Bulacan, Philippines 3000', [
         ['Sales:', '+63 919 065 0018'],
       ]),
@@ -245,11 +271,23 @@ const REGIONS = [
         ['Parts:', '+63 918 854 2172 | +63 918 854 2189 | +63 918 854 2179'],
         ['Customer Service:', '+63 939 984 2153 | +63 919 008 9872 | +63 918 854 2916'],
       ]),
+        D(
+        'Carmix',
+        'Carmix Pampanga',
+        'Jose Abad Santos Avenue, City of San Fernando, Pampanga, Philippines 2000',
+        [
+          ['Trunk Line:', '+63 45 861 4775 | +63 45 961 7746'],
+          ['Sales Manager:', '+63 918 854 2477'],
+          ['Sales Admin:', '+63 999 223 2438'],
+          ['Business Manager:', '+63 918 854 2215'],
+          ['Business Manager / Consultant:', '+63 918 854 2231'],
+        ],
+        undefined, // no email
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3005.327589036124!2d120.6751701737733!3d15.034759266302444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f71491b6b3df%3A0xd7deabdb78da7cdd!2sCarmix%20Pampanga!5e1!3m2!1sen!2sph!4v1798419671752!5m2!1sen!2sph'
+      ),
       D('FUSO', 'Carworld FUSO Pampanga', 'FUSO Carworld Pampanga Building, Jose Abad Santos Avenue, Macabacle, Bacolor, Pampanga, Philippines 2001', [
-        ['Sales:', '+63 998 587 8280'],
-        ['After Sales:', '+63 998 587 8277'],
-        ['Parts:', '+63 918 854 2957'],
-        ['Customer Service:', '+63 998 587 8278'],
+        ['Sales:', '+63 998 587 8280 | +63 998 587 8275 | +63 998 587 8485 | +63 920 980 3844 | +63 920 980 3903'],
+        ['Service & Parts:', '+63 928 514 5728 | +63 998 587 8278 | +63 998 587 8277 | +63 918 854 2957'],
       ]),
       D('Ford', 'Ford Pampanga', 'Jose Abad Santos Avenue, City of San Fernando, Pampanga, Philippines 2000', [
         ['Sales:', '+63 998 587 8331 | +63 918 854 2767'],
@@ -304,17 +342,16 @@ const REGIONS = [
         ['Sales:', '045 963 7777 | +63 918 854 2431'],
       ], 'customercare@premiercarsbmw.com.ph'),
       D('MINI', 'MINI Pampanga', 'Levy P. Laus Corporate Centre, Event Centre Boulevard, LausGroup Complex, Jose Abad Santos Avenue, San Fernando, Pampanga 2000', [
-        ['Business Manager:', '+63 919 065 0041'],
-        ['Sales:', '+63 919 065 0041 | +63 919 065 0027'],
-        ['After Sales:', '+63 919 065 0029'],
-        ['Parts:', '+63 908 889 4095'],
-        ['Customer Service:', '+63 919 065 0028'],
+        ['Sales:', '+63 919 065 0041'],
+        ['Service:', '+63 919 065 0029'],
+        ['Customer Relation:', '+63 919 065 0028'],
       ]),
       D('Haima', 'Haima Pampanga', 'Jose Abad Santos Avenue, City of San Fernando, Pampanga, Philippines 2000', [
-        ['Sales:', '+63 918 854 2215'],
+        ['Sales Admin:', '+63 998 591 5540'],
         ['After Sales:', '+63 999 885 0919'],
-        ['Parts:', '+63 998 591 5541'],
-        ['Customer Service:', '+63 918 854 2975'],
+        ['Service:', '+63 918 854 2975'],
+        ['Parts / Customer Relation:', '+63 998 591 5541'],
+        ['Business Manager:', '+63 918 854 2215'],
       ]),
       D('Geely', 'Geely Pampanga', 'Jose Abad Santos Avenue, Macabacle, Bacolor, Pampanga', [
         ['Sales:', '0918 854 2766'],
@@ -338,18 +375,33 @@ const REGIONS = [
         'Jose Abad Santos Avenue (JASA), Brgy. Cabalantian, Bacolor, Pampanga',
         [
           ['Hotline:', '0917 189 2242'],
-          ['Mobile No:', '0920 972 9027'],
+          ['Contact No:', '0920 972 9027'],
         ],
         undefined, // no email
         'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3005.5340692533673!2d120.6656305737722!3d15.020096666671085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f700676d1613%3A0xf809e4e02e89f396!2sBAIC%20Bacolor!5e1!3m2!1sen!2sph!4v1797209597797!5m2!1sen!2sph'
       ),
-            D(
+      D(
         'Omoda & Jaecoo',
         'Omoda & Jaecoo Clark',
         'LGC Automotive Services Bldg., Manuel A. Roxas Highway, Clark Freeport Zone, Pampanga 2009',
         [['Mobile No:', '0919 062 0753']],
         undefined, // no email
         'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3003.42655631183!2d120.56350187377603!3d15.169105062908288!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f30063b658b9%3A0x2db407d448660596!2sOmoda%20%26%20Jaecoo%20Clark!5e1!3m2!1sen!2sph!4v1797209953468!5m2!1sen!2sph'
+      ),
+      D(
+        'Omoda & Jaecoo',
+        'Omoda & Jaecoo San Fernando',
+        '2MRM+55X, Jose Abad Santos Ave, San Fernando, 2000 Pampanga', 
+        [
+          ['Sales Head:', '+63 999 223 0313'],
+          ['Sales Admin:', '+63 998 591 5540'],
+          ['After Sales:', '+63 999 885 0919'],
+          ['Service:', '+63 918 854 2975'],
+          ['Parts / Customer Relation:', '+63 998 591 5541'],
+          ['Business Manager:', '+63 918 854 2215'],
+        ],
+        undefined, // no email
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3005.246663295546!2d120.6804226737731!3d15.040502166158213!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f700439a6125%3A0x35e062cdb610954d!2sOmoda%20Jaecoo%20San%20Fernando!5e1!3m2!1sen!2sph!4v1798422556240!5m2!1sen!2sph'
       ),
       D(
         'Jetour',

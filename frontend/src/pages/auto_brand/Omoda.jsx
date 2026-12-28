@@ -25,20 +25,34 @@ const omoda = {
     { name: 'Jaecoo J5 SHS', slug: null, image: 'J5 SHS.png' },
     { name: 'Jaecoo J6', slug: null, image: 'J6.png' },
   ],
-  dealer: {
-    name: 'Omoda & Jaecoo Clark',
-    address: [
-      'Laus Automotive Services Building, M.A Roxas Highway, Clark Freeport Zone, Clark, Philippines', 
-    ],
-    phoneGroups: [
-      { label: 'Sales:', numbers: ['+63 919 062 0753'] }, // replace with the real number
-    ],
-    facebook: {
+  dealers: [
+    {
       name: 'Omoda & Jaecoo Clark',
-      href: 'https://www.facebook.com/omodajaecooclark',
-      height: 150,
+      address: [
+        'Laus Automotive Services Building, M.A Roxas Highway, Clark Freeport Zone, Clark, Philippines',
+      ],
+      phoneGroups: [
+        { label: 'Sales:', numbers: ['+63 919 062 0753'] },
+      ],
+      facebook: {
+        name: 'Omoda & Jaecoo Clark',
+        href: 'https://www.facebook.com/omodajaecooclark',
+        height: 150,
+      },
     },
-  },
+    {
+      name: 'Omoda & Jaecoo San Fernando',
+      address: ['2MRM+55X, Jose Abad Santos Ave, San Fernando, 2000 Pampanga'],
+      phoneGroups: [
+        { label: 'Sales Head:', numbers: ['+63 999 223 0313'] },
+        { label: 'Sales Admin:', numbers: ['+63 998 591 5540'] },
+        { label: 'After Sales:', numbers: ['+63 999 885 0919'] },
+        { label: 'Service:', numbers: ['+63 918 854 2975'] },
+        { label: 'Parts / Customer Relation:', numbers: ['+63 998 591 5541'] },
+        { label: 'Business Manager:', numbers: ['+63 918 854 2215'] },
+      ],
+    },
+  ],
 }
 
 /* ---------- SIDEBAR HELPERS ---------- */
@@ -53,18 +67,6 @@ const PhoneIcon = () => (
     <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z" />
   </svg>
 )
-const ClockIcon = () => (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="12" r="9" />
-    <path d="M12 7v5l3 2" />
-  </svg>
-)
-/*const MailIcon = () => (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="3" y="5" width="18" height="14" rx="2" />
-    <path d="M3 7l9 6 9-6" />
-  </svg>
-)*/
 
 function InfoRow({ icon, label, children }) {
   return (
@@ -241,10 +243,60 @@ function Lightbox({ models, index, onChange, onClose }) {
   )
 }
 
+/* ---------- ONE DEALER IN THE SIDEBAR ---------- */
+function DealerBlock({ dealer: d, first }) {
+  return (
+    <div className={first ? '' : 'mt-8 border-t border-neutral-200 pt-8'}>
+      <Reveal direction="right">
+        <h2 className="text-2xl leading-9 font-normal text-[#222] md:text-3xl">{d.name}</h2>
+        <div className="mt-4 mb-6 h-1 w-16 rounded bg-lag-red" />
+      </Reveal>
+
+      <Reveal direction="right" delay={100}>
+        <div className="divide-y divide-neutral-100 border-t-4 border-lag-red bg-white p-4 shadow-[0_6px_24px_-10px_rgba(0,0,0,0.2)] ring-1 ring-black/5">
+          <InfoRow icon={<PinIcon />} label="Address">
+            {d.address.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </InfoRow>
+
+          {d.phoneGroups.map((g) => (
+            <InfoRow key={g.label} icon={<PhoneIcon />} label={g.label.replace(':', '')}>
+              {g.numbers.map((n) => (
+                <a
+                  key={n}
+                  href={`tel:${n.replace(/[^\d+]/g, '')}`}
+                  className="block font-medium text-[#222] transition-colors hover:text-lag-red"
+                >
+                  {n}
+                </a>
+              ))}
+            </InfoRow>
+          ))}
+        </div>
+      </Reveal>
+
+      {d.facebook && (
+        <Reveal direction="up" delay={150}>
+          <div className="mt-6 overflow-hidden rounded-xl bg-white shadow-[0_6px_24px_-10px_rgba(0,0,0,0.25)] ring-1 ring-black/5 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)] hover:ring-lag-red/40">
+            <FacebookPage
+              href={d.facebook.href}
+              title={d.facebook.name}
+              height={d.facebook.height || 340}
+            />
+          </div>
+        </Reveal>
+      )}
+    </div>
+  )
+}
+
+/* ---------- THE PAGE ---------- */
 export default function Omoda() {
-  const [zoomed, setZoomed] = useState(null) 
+  const [zoomed, setZoomed] = useState(null)
   const logo = getImg(omoda.logo)
-  const d = omoda.dealer
 
   const shown = omoda.models
 
@@ -315,7 +367,7 @@ export default function Omoda() {
                   </ul>
                 </div>
 
-                {/* model grid: replays the reveal when the category changes */}
+                {/* model grid */}
                 <div className="min-h-[300px] p-3 md:p-4">
                   {shown.length === 0 ? (
                     <p className="py-16 text-center text-[#888]">No models in this category yet.</p>
@@ -353,73 +405,12 @@ export default function Omoda() {
             </Reveal>
           </div>
 
-          {/* ================= SIDEBAR ================= */}
-          <aside className="lg:col-span-3 lg:border-l lg:border-neutral-200 lg:pl-8">
-            <div className="lg:sticky lg:top-28">
-              <Reveal direction="right">
-                <h1 className="text-2xl leading-9 font-normal text-[#222] md:text-3xl">{d.name}</h1>
-                <div className="mt-4 mb-6 h-1 w-16 rounded bg-lag-red" />
-              </Reveal>
-
-              <Reveal direction="right" delay={100}>
-                <div className="divide-y divide-neutral-100 border-t-4 border-lag-red bg-white p-4 shadow-[0_6px_24px_-10px_rgba(0,0,0,0.2)] ring-1 ring-black/5">
-                  <InfoRow icon={<PinIcon />} label="Address">
-                    {d.address.map((line) => (
-                      <span key={line} className="block">
-                        {line}
-                      </span>
-                    ))}
-                  </InfoRow>
-
-                  {d.phoneGroups.map((g) => (
-                    <InfoRow key={g.label} icon={<PhoneIcon />} label={g.label.replace(':', '')}>
-                      {g.numbers.map((n) => (
-                        <a
-                          key={n}
-                          href={`tel:${n.replace(/[^\d+]/g, '')}`}
-                          className="block font-medium text-[#222] transition-colors hover:text-lag-red"
-                        >
-                          {n}
-                        </a>
-                      ))}
-                    </InfoRow>
-                  ))}
-
-                  {d.hours &&
-                    d.hours.map((h) => (
-                      <InfoRow key={h.label} icon={<ClockIcon />} label={h.label.replace(':', '')}>
-                        {h.lines.map((line) => (
-                          <span key={line} className="block text-[13px]">
-                            {line}
-                          </span>
-                        ))}
-                      </InfoRow>
-                    ))}
-
-                  {/*{d.email && (
-                    <InfoRow icon={<MailIcon />} label="E-mail">
-                      <a
-                        href={`mailto:${d.email}`}
-                        className="block text-[13px] font-medium text-[#222] transition-colors [overflow-wrap:anywhere] hover:text-lag-red"
-                      >
-                        {d.email}
-                      </a>
-                    </InfoRow>
-                  )}*/}
-                </div>
-              </Reveal>
-
-              {d.facebook && (
-                <Reveal direction="up" delay={150}>
-                  <div className="mt-6 overflow-hidden rounded-xl bg-white shadow-[0_6px_24px_-10px_rgba(0,0,0,0.25)] ring-1 ring-black/5 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)] hover:ring-lag-red/40">
-                    <FacebookPage
-                      href={d.facebook.href}
-                      title={d.facebook.name}
-                      height={d.facebook.height || 340}
-                    />
-                  </div>
-                </Reveal>
-              )}
+          {/* ================= SIDEBAR: DEALERS (scrolls inside itself) ================= */}
+          <aside className="lg:col-span-3 lg:border-l lg:border-neutral-200 lg:pl-4">
+            <div className="lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-x-hidden lg:overflow-y-auto lg:p-2">
+              {omoda.dealers.map((dealer, i) => (
+                <DealerBlock key={dealer.name} dealer={dealer} first={i === 0} />
+              ))}
             </div>
           </aside>
         </div>
